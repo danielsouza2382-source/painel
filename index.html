@@ -601,7 +601,7 @@ try{const o=JSON.parse(localStorage.getItem(GHK)||'{}');if(o&&o.repo&&o.token)GH
 let BASE={},SHA={},dirty=new Set(),delq=new Set(),skip={};
 let statusS='local',syncing=false,again=false,stT=null,lastSync=0,errMsg='';
 const SS={local:['Só neste aparelho','var(--gray)'],sync:['Sincronizando…','var(--fac)'],ok:['Sincronizado','var(--fin)'],off:['Sem internet','var(--gray)'],err:['Erro ao sincronizar','var(--bad)'],auth:['Reconectar GitHub','var(--bad)']};
-function setStatus(s){statusS=s;const el=$('#sync');el.dataset.s=s;el.style.setProperty('--c',SS[s][1]);el.querySelector('.t').textContent=SS[s][0];el.title=SS[s][0]}
+function setStatus(s){statusS=s;const el=$('#sync');el.dataset.s=s;el.style.setProperty('--c',SS[s][1]);const lbl=s==='off'&&(dirty.size||delq.size)?'Offline · salvo aqui':SS[s][0];el.querySelector('.t').textContent=lbl;el.title=lbl}
 function loadState(){
   try{const o=JSON.parse(localStorage.getItem(STK)||'null');
     if(o&&typeof o==='object'){if(o.docs&&typeof o.docs==='object')Object.assign(DOCS,o.docs);BASE=o.base||{};SHA=o.sha||{};dirty=new Set(o.dirty||[]);delq=new Set(o.delq||[])}
@@ -1449,14 +1449,27 @@ function settingsForm(){
   <div class="row2"><label class="fld"><span>Semana começa</span><select name="ws"><option value="0">no domingo</option><option value="1" ${+c.ws===1?'selected':''}>na segunda</option></select></label><div class="fld"><span>Agenda mostra das … às</span><div class="row2" style="gap:6px"><select name="h0" aria-label="Início">${Array.from({length:13},(_,i)=>`<option value="${i}" ${i===(+c.h0||0)?'selected':''}>${pad(i)}h</option>`).join('')}</select><select name="h1" aria-label="Fim">${Array.from({length:13},(_,i)=>i+12).map(i=>`<option value="${i}" ${i===(+c.h1||24)?'selected':''}>${pad(i)}h</option>`).join('')}</select></div></div></div>
   <div class="acts"><button type="button" class="btn ghost" data-act="mclose">Cancelar</button><button class="btn">Salvar</button></div></form>
   <hr><h3>Sincronização</h3>${GH.token?`<p class="mu" style="font-size:14.5px">Conectado ao repositório privado <b style="color:var(--ink)">${h(GH.repo)}</b>.${t?' Última sincronização às '+t+'.':''} Cada alteração é enviada na hora, e as dos outros aparelhos chegam a cada 20 segundos.</p><div class="acts left"><button type="button" class="btn sm" data-act="ghlink">Conectar outro aparelho</button><button type="button" class="btn ghost sm" data-act="syncnow">Sincronizar agora</button><button type="button" class="btn ghost sm" data-act="ghoff">Desconectar</button></div>`:`<p class="mu" style="font-size:14.5px">Os dados estão só neste aparelho. Conecte ao seu repositório privado do GitHub para usar no celular e no computador.</p><div class="acts left"><button type="button" class="btn sm" data-act="ghconnect">Conectar ao GitHub</button></div>`}
+  <hr><h3>Usar sem internet</h3><p class="mu" style="font-size:14.5px">O painel abre e funciona sem internet: tudo o que você muda fica guardado neste aparelho e é enviado sozinho quando a conexão voltar.${dirty.size||delq.size?` <b style="color:var(--ink)">Há alterações guardadas aqui esperando envio.</b>`:''} Para o aparelho não apagar a cópia guardada, instale o painel como app.</p>${installBtn()}
   <hr><h3>Backup</h3><div class="acts left"><button type="button" class="btn ghost sm" data-act="bkcopy">Copiar backup</button><button type="button" class="btn ghost sm" data-act="bkrest">Restaurar backup</button><button type="button" class="btn danger sm" data-act="reset">Apagar tudo</button></div>`);
 }
+let instEv=null;
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function installBtn(){
+  if(isStandalone())return '<p class="hint" style="margin:0">Instalado como app neste aparelho.</p>';
+  if(instEv)return '<div class="acts left"><button type="button" class="btn sm" data-act="install">Instalar app</button></div>';
+  if(isIOS())return '<p class="hint" style="margin:0">No iPhone/iPad: no Safari, toque em Compartilhar › <b>Adicionar à Tela de Início</b>. Depois abra pelo ícone e conecte com o link de conexão (o app instalado guarda os dados separado do Safari).</p>';
+  return '<p class="hint" style="margin:0">No Chrome/Edge: menu › <b>Instalar app</b> (ou o ícone de instalar na barra de endereço).</p>';
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
+addEventListener('appinstalled',()=>{instEv=null;toast('App instalado!')});
 function ghForm(first,msg){
   const own=/\.github\.io$/.test(location.hostname)?location.hostname.split('.')[0]:'',repo=GH.repo||(own?own+'/painel-dados':'');
   open(`<form data-form="gh"><h2>${first?'Seu painel pessoal':'Sincronizar com o GitHub'}</h2>
   <p class="mu" style="margin-top:-6px">${first?'Agenda, dinheiro, faculdade, trabalho e hábitos num lugar só. ':''}Conecte seu repositório privado do GitHub para os dados ficarem iguais no celular e no computador.</p>
-  <label class="fld"><span>Repositório de dados (privado)</span><input type="text" name="repo" required value="${h(repo)}" placeholder="seu-usuario/painel-dados" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-  <label class="fld"><span>Token do GitHub</span><input type="password" name="token" required placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <details class="how"><summary>Tenho um link de conexão</summary><p>Copie o link em Ajustes › Conectar outro aparelho (num aparelho já conectado) e cole aqui. Útil no app instalado na tela inicial.</p><label class="fld"><span>Link de conexão</span><input type="text" name="link" placeholder="https://…#conectar=…" autocomplete="off" autocapitalize="off" spellcheck="false"></label></details>
+  <label class="fld"><span>Repositório de dados (privado)</span><input type="text" name="repo" value="${h(repo)}" placeholder="seu-usuario/painel-dados" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <label class="fld"><span>Token do GitHub</span><input type="password" name="token" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
   <details class="how"${first?'':' open'}><summary>Como criar o token (uma vez só)</summary><ol>
   <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
   <li>Nome: <b>Painel</b>. Validade: a mais longa disponível.</li>
@@ -1582,7 +1595,9 @@ SUB.welcome=(fd,f,sb)=>{
 };
 SUB.gh=async(fd,f)=>{
   const b=f.querySelector('button:not([type])'),m=f.querySelector('.ghmsg');b.disabled=true;b.textContent='Conectando…';m.textContent='';
-  try{afterConnect(await connect(fd.get('repo'),fd.get('token')))}catch(e){m.textContent=e.message;b.disabled=false;b.textContent='Conectar'}
+  let repo=fd.get('repo'),token=fd.get('token');const lk=String(fd.get('link')||'').trim();
+  if(lk){const i=lk.indexOf('conectar=');let o=null;try{o=i>=0?JSON.parse(ub64(lk.slice(i+9).split(/[&\s]/)[0])):null}catch(e){}if(!o||!o.r||!o.t){m.textContent='Esse link de conexão não é válido. Copie de novo em Ajustes › Conectar outro aparelho.';b.disabled=false;b.textContent='Conectar';return}repo=o.r;token=o.t}
+  try{afterConnect(await connect(repo,token))}catch(e){m.textContent=e.message;b.disabled=false;b.textContent='Conectar'}
 };
 SUB.restore=fd=>{
   let o;try{o=JSON.parse(fd.get('j'))}catch(e){return toast('Esse texto não é um backup válido.')}
@@ -1650,6 +1665,7 @@ function resetAll(){
 /* ---------- actions ---------- */
 const ACT={
   mclose:closeModal,
+  install:()=>{if(!instEv)return;instEv.prompt();instEv.userChoice.finally(()=>{instEv=null;closeModal()})},
   nudx:el=>{const st=nkLoad();if(!st.hid.includes(el.dataset.id))st.hid.push(el.dataset.id);nkSave(st);render()},
   nudn:()=>{const st=nkLoad();st.off=(st.off||0)+3;nkSave(st);chatSig='';render()},
   gofin:()=>go('financas'),
@@ -1778,7 +1794,9 @@ setInterval(()=>{if(document.visibilityState!=='visible'||$('#ov').classList.con
 loadState();renderNav();setStatus(GH.token?'sync':'local');render();
 setInterval(()=>{if(document.visibilityState==='visible')sync()},20000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync();else persistNow()});
-addEventListener('online',()=>sync());addEventListener('offline',()=>{if(GH.token)setStatus('off')});
+addEventListener('online',()=>{if(GH.token&&(dirty.size||delq.size))toast('Internet de volta: enviando o que ficou guardado…');sync()});
+let offWarned=false;addEventListener('offline',()=>{if(GH.token)setStatus('off');if(!offWarned){offWarned=true;toast('Sem internet. Pode continuar usando: tudo fica salvo aqui e sincroniza depois.')}});
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>{if(!p)navigator.storage.persist()})}catch(e){}
 addEventListener('pagehide',persistNow);
 if(location.hash.startsWith('#conectar=')){
   const raw=location.hash.slice(10);history.replaceState(null,'',location.pathname+location.search+'#hoje');

@@ -2,7 +2,7 @@
 
 Agenda (dia, semana e mês), finanças e investimentos, faculdade, idiomas (inglês e espanhol), trabalho e hábitos num site só, com gráficos em cada aba, que funciona no celular e no computador e pode ser instalado como app.
 
-O site é este repositório publicado pelo GitHub Pages. **Os seus dados não ficam aqui**: ficam no repositório privado `painel-dados`, um arquivo por área (`data/agenda…`, `data/fin-2026.json` etc.). Cada alteração é enviada na hora, e as dos outros aparelhos chegam a cada 20 segundos. Sem internet, o painel continua funcionando e envia tudo quando a conexão volta.
+O site é este repositório publicado pelo GitHub Pages. **Os seus dados não ficam aqui**: ficam no repositório privado `painel-dados`, um arquivo por área (`data/agenda…`, `data/fin-2026.json` etc.). Cada alteração é enviada na hora, e as dos outros aparelhos chegam a cada 20 segundos. Sem internet, o painel abre e continua funcionando (tudo fica salvo no aparelho) e envia as alterações sozinho quando a conexão volta. Com internet lenta, abre a cópia guardada em até 3 segundos.
 
 ## Primeira configuração (uma vez só)
 
@@ -14,7 +14,7 @@ O site é este repositório publicado pelo GitHub Pages. **Os seus dados não fi
 
 ## Outros aparelhos
 
-No aparelho já conectado, vá em **Ajustes › Conectar outro aparelho** e aponte a câmera do celular para o QR code. O link contém o token: não compartilhe.
+No aparelho já conectado, vá em **Ajustes › Conectar outro aparelho** e aponte a câmera do celular para o QR code, ou copie o link e cole em “Tenho um link de conexão” (necessário no app instalado no iPhone, que guarda os dados separado do Safari). O link contém o token: não compartilhe.
 
 ## Instalar como app
 
