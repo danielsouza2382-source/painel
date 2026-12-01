@@ -485,7 +485,7 @@ button.blk:not([aria-disabled]):hover{filter:brightness(1.08)}
 .tlli.done .cb,.wlrow.done .cb{background:var(--ag);border-color:var(--ag);color:#fff}
 .w .tlli{border-color:color-mix(in srgb,var(--tone) 18%,var(--ln))}
 .tday{align-self:center;flex:none}
-.todoq{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:8px;margin-top:10px}.todoq .btn{padding:0;min-height:46px}
+.todoq{display:grid;grid-template-columns:minmax(0,1fr) 118px 46px;gap:8px;margin-top:10px}.todoq .btn{padding:0;min-height:46px}
 .wlrow{display:flex;gap:10px;align-items:center}.wlrow .cb{width:24px;height:24px}.wlrow .wli{flex:1;min-width:0}
 .wlrow.done .wli{opacity:.55}.wlrow.done .wli span{text-decoration:line-through}
 .mchip.done{text-decoration:line-through;opacity:.55}
@@ -494,6 +494,11 @@ button.blk:not([aria-disabled]):hover{filter:brightness(1.08)}
 .evc{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:6px;border:1.5px solid color-mix(in srgb,var(--c) 70%,var(--ink));background:var(--sf);display:grid;place-items:center;z-index:2}
 .evc::after{content:"";position:absolute;inset:-8px}.evc .ic{width:13px;height:13px;stroke-width:3}
 .ev.done{opacity:.6}.ev.done .evb b{text-decoration:line-through}.ev.done .evc{background:var(--c);border-color:var(--c);color:#fff}
+.ptag{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:99px;font-size:13px;font-weight:750;line-height:1;background:color-mix(in srgb,var(--pc) 15%,var(--sf));color:var(--ink);border:1px solid color-mix(in srgb,var(--pc) 50%,transparent);flex:none;white-space:nowrap;vertical-align:1px}
+.ptag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pc)}
+.pdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pc);margin-right:5px;flex:none;vertical-align:1px;box-shadow:0 0 0 1.5px var(--sf)}
+.tl-b b{flex-wrap:wrap;row-gap:4px}.tlli.done .ptag{opacity:.6}
+@media(max-width:420px){.todoq{grid-template-columns:minmax(0,1fr) 46px}.todoq select{grid-column:1/-1;grid-row:2}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -821,10 +826,14 @@ const evDone=(e,day)=>Array.isArray(e.dn)&&e.dn.includes(day);
 function toggleEvDone(id,day){const f=findEv(id);if(!f)return null;const e=f.ev;if(!Array.isArray(e.dn))e.dn=[];const i=e.dn.indexOf(day);if(i>=0)e.dn.splice(i,1);else e.dn.push(day);const lim=addD(T(),-120);e.dn=e.dn.filter(x=>x>=lim||x===e.d);save(f.k);return i<0}
 function oldTodos(){const t=T(),lim=addD(t,-14),out=[];for(const k in DOCS)if(/^ag-\d{4}$/.test(k))for(const e of (DOCS[k].events||[]))if(e&&e.todo&&e.d<t&&e.d>=lim&&!evDone(e,e.d))out.push(e);return out.sort((a,b)=>b.d.localeCompare(a.d))}
 const evCb=(e,day)=>{const dn=evDone(e,day);return `<button class="cb" data-act="evdone" data-id="${h(e.id)}" data-day="${day}" aria-label="${dn?'Desmarcar':'Marcar como feito'}: ${h(e.t)}" aria-pressed="${dn}">${dn?ic('check'):''}</button>`};
-const evLi=day=>e=>`<li class="wlrow ${evDone(e,day)?'done':''}">${evCb(e,day)}<button class="wli" data-act="evopen" data-id="${h(e.id)}" data-day="${day}"><time>${e.all?(e.todo?'tarefa':'dia'):h(e.s)}</time><i class="dot" style="--c:${cc(e.c)}"></i><span>${h(e.t)}${e.e&&!e.all?` <small>até ${h(e.e)}</small>`:''}</span></button></li>`;
+const PRK={a:0,m:1,b:2};
+const ptag=p=>PRI[p]?`<span class="ptag" style="--pc:${PRI[p][1]}">${PRI[p][0]}</span>`:'';
+const pdot=p=>PRI[p]?`<i class="pdot" style="--pc:${PRI[p][1]}" aria-label="prioridade ${PRI[p][0].toLowerCase()}"></i>`:'';
+const byPri=(a,b)=>(PRK[a.p]??3)-(PRK[b.p]??3);
+const evLi=day=>e=>`<li class="wlrow ${evDone(e,day)?'done':''}">${evCb(e,day)}<button class="wli" data-act="evopen" data-id="${h(e.id)}" data-day="${day}"><time>${e.all?(e.todo?'tarefa':'dia'):h(e.s)}</time><i class="dot" style="--c:${cc(e.c)}"></i><span>${h(e.t)}${e.e&&!e.all?` <small>até ${h(e.e)}</small>`:''} ${ptag(e.p)}</span></button></li>`;
 const tkLi=t=>`<li><button class="wli" data-act="popen" data-src="${t.src}" data-id="${h(t.id)}"><time>prazo</time><i class="dot" style="--c:${t.c}"></i><span style="${t.done?'text-decoration:line-through;opacity:.6':''}">${h(t.t)}</span></button></li>`;
 function adChips(day){
-  return eventsOn(day).filter(e=>e.all).map(e=>`<button class="chip ${evDone(e,day)?'done':''}" style="--c:${cc(e.c)}" data-act="evopen" data-id="${h(e.id)}" data-day="${day}">${evDone(e,day)?ic('check'):''}${h(e.t)}</button>`).join('')
+  return eventsOn(day).filter(e=>e.all).sort(byPri).map(e=>`<button class="chip ${evDone(e,day)?'done':''}" style="--c:${cc(e.c)}" data-act="evopen" data-id="${h(e.id)}" data-day="${day}">${evDone(e,day)?ic('check'):pdot(e.p)}${h(e.t)}</button>`).join('')
    +tasksDue(day).map(t=>`<button class="chip ${t.done?'done':''}" style="--c:${t.c}" data-act="popen" data-src="${t.src}" data-id="${h(t.id)}">${ic('check')}${h(t.t)}</button>`).join('');
 }
 
@@ -851,15 +860,16 @@ function setDash(fn){const d=dashCfg();fn(d);cfg().dash={order:d.order,size:d.si
 const apOf=m=>(inv().ap||[]).filter(a=>a&&typeof a.d==='string'&&a.d.startsWith(m)).reduce((x,a)=>x+(+a.v||0),0);
 const WR={};
 WR.agenda=()=>{
-  const t=T(),evs=eventsOn(t),ws=weekStart(t),nm=nowMin();
+  const t=T(),ws=weekStart(t),nm=nowMin(),ev0=eventsOn(t),evs=ev0.filter(e=>e.all).sort(byPri).concat(ev0.filter(e=>!e.all));
   const strip=[0,1,2,3,4,5,6].map(i=>{const d=addD(ws,i),n=eventsOn(d).length+tasksDue(d).filter(x=>!x.done).length;return `<button class="wsd ${d===t?'td':''}" data-act="agday" data-day="${d}" aria-label="${fLong(d)}"><span>${WD[dow(d)]}</span><b>${pd(d).getDate()}</b><span class="dots">${'<i></i>'.repeat(Math.min(n,4))}</span></button>`}).join('');
   const rows=evs.length?evs.map(e=>{const st=mins(e.s);let en=e.e?mins(e.e):st+60;if(en<=st)en=1440;const dn=evDone(e,t),past=!e.all&&en<=nm&&!dn,now=!e.all&&st<=nm&&nm<en&&!dn;
-    return `<li class="tlli ${dn?'done':''}">${evCb(e,t)}<button class="tlr ${now?'nowr':''}" data-act="evopen" data-id="${h(e.id)}" data-day="${t}"><span class="tl-t">${e.all?(e.todo?'Hoje<small>tarefa</small>':'Dia<small>inteiro</small>'):h(e.s)+(e.e?`<small>até ${h(e.e)}</small>`:'')}</span><span class="tl-b"><b><i class="dot" style="--c:${cc(e.c)}"></i><span class="tt">${h(e.t)}</span></b><span class="mu">${dn?'feito · ':now?'<em class="nowt">agora</em> · ':past?'já passou, marque se fez · ':''}${cn(e.c)}${e.n?' · '+h(e.n):''}</span></span></button></li>`}).join('')
+    return `<li class="tlli ${dn?'done':''}">${evCb(e,t)}<button class="tlr ${now?'nowr':''}" data-act="evopen" data-id="${h(e.id)}" data-day="${t}"><span class="tl-t">${e.all?(e.todo?'Hoje<small>tarefa</small>':'Dia<small>inteiro</small>'):h(e.s)+(e.e?`<small>até ${h(e.e)}</small>`:'')}</span><span class="tl-b"><b><i class="dot" style="--c:${cc(e.c)}"></i><span class="tt">${h(e.t)}</span>${ptag(e.p)}</b><span class="mu">${dn?'feito · ':now?'<em class="nowt">agora</em> · ':past?'já passou, marque se fez · ':''}${cn(e.c)}${e.n?' · '+h(e.n):''}</span></span></button></li>`}).join('')
     :`<li class="empty">Nada marcado para hoje.</li>`;
   const ndn=evs.filter(e=>evDone(e,t)).length,ot=oldTodos();
   const prog=evs.length?`<div class="mrow" style="margin-top:2px"><span><b>${ndn}</b> de ${evs.length} feitos hoje</span>${ndn===evs.length?'<span class="pos" style="font-weight:700">tudo feito!</span>':''}</div><div class="bar thin" style="--c:var(--ag);margin-bottom:6px"><i style="width:${(ndn/evs.length*100).toFixed(1)}%"></i></div>`:'';
-  const late=ot.length?`<div class="nxt"><h4>Ficou pendente</h4><ul class="tl">${ot.slice(0,5).map(e=>`<li class="tlli">${evCb(e,e.d)}<button class="tlr" data-act="evopen" data-id="${h(e.id)}" data-day="${e.d}"><span class="tl-t"><small style="margin:0">${dd(e.d,t)===1?'ontem':fShort(e.d)}</small></span><span class="tl-b"><b><span class="tt">${h(e.t)}</span></b></span></button><button class="btn sm ghost tday" data-act="todomv" data-id="${h(e.id)}">Para hoje</button></li>`).join('')}</ul></div>`:'';
-  const quick=`<form data-form="todo" class="todoq"><input type="text" name="t" maxlength="120" placeholder="Adicionar tarefa para hoje…" autocomplete="off" aria-label="Nova tarefa para hoje"><button class="btn" aria-label="Adicionar tarefa">${ic('plus')}</button></form>`;
+  ot.sort((a,b)=>byPri(a,b)||b.d.localeCompare(a.d));
+  const late=ot.length?`<div class="nxt"><h4>Ficou pendente</h4><ul class="tl">${ot.slice(0,5).map(e=>`<li class="tlli">${evCb(e,e.d)}<button class="tlr" data-act="evopen" data-id="${h(e.id)}" data-day="${e.d}"><span class="tl-t"><small style="margin:0">${dd(e.d,t)===1?'ontem':fShort(e.d)}</small></span><span class="tl-b"><b><span class="tt">${h(e.t)}</span>${ptag(e.p)}</b></span></button><button class="btn sm ghost tday" data-act="todomv" data-id="${h(e.id)}">Para hoje</button></li>`).join('')}</ul></div>`:'';
+  const quick=`<form data-form="todo" class="todoq"><input type="text" name="t" maxlength="120" placeholder="Adicionar tarefa para hoje…" autocomplete="off" aria-label="Nova tarefa para hoje"><select name="p" aria-label="Prioridade da tarefa"><option value="">Prioridade</option>${Object.entries(PRI).map(([k,[n]])=>`<option value="${k}" ${ui.todoP===k?'selected':''}>${n}</option>`).join('')}</select><button class="btn" aria-label="Adicionar tarefa">${ic('plus')}</button></form>`;
   const nx=[1,2,3].map(i=>{const d=addD(t,i),ev=eventsOn(d);return `<button class="nxd" data-act="agday" data-day="${d}"><b>${i===1?'Amanhã':cap(WDF[dow(d)])}</b><span>${ev.length?ev.slice(0,3).map(e=>(e.all?'':h(e.s)+' ')+h(e.t)).join(' · ')+(ev.length>3?' …':''):'livre'}</span></button>`}).join('');
   return{links:'<button class="lnk" data-act="goag">Ver semana</button>',body:`<div class="wstrip">${strip}</div>${prog}<ul class="tl">${rows}</ul>${quick}${late}<div class="nxt"><h4>Próximos dias</h4>${nx}</div>`};
 };
@@ -925,7 +935,8 @@ function nudges(){
   const nx=evs.find(e=>mins(e.s)>nm),cur=evs.find(e=>{if(evDone(e,t))return false;const s=mins(e.s);let en=e.e?mins(e.e):s+60;if(en<=s)en=1440;return s<=nm&&nm<en});
   const unm=evs.filter(e=>{if(evDone(e,t))return false;const s=mins(e.s);let en=e.e?mins(e.e):s+60;if(en<=s)en=1440;return en<=nm});
   if(unm.length&&hr>=12)add('unm',hr>=19?67:47,`Ficou sem marcar: <b>${h(unm[0].t)}</b> (${h(unm[0].s)})${unm.length>1?' e mais '+(unm.length-1):''}. Já fez?`,{l:'Marcar feito',a:'evdone',d:{id:unm[0].id,day:t}});
-  const tdo=eventsOn(t).filter(e=>e.all&&!evDone(e,t));
+  const tdo=eventsOn(t).filter(e=>e.all&&!evDone(e,t)).sort(byPri),hip=eventsOn(t).filter(e=>e.p==='a'&&!evDone(e,t));
+  if(hip.length&&hr>=6)add('hip',hr>=15?74:56,`Prioridade alta hoje: ${hip.slice(0,2).map(e=>'<b>'+h(e.t)+'</b>').join(' e ')}${hip.length>2?' e mais '+(hip.length-2):''}. Começa por ${hip.length>1?'elas':'ela'}?`,{l:'Marcar '+hip[0].t,a:'evdone',d:{id:hip[0].id,day:t}});
   if(tdo.length&&hr>=17)add('tdo',hr>=20?63:45,`Na lista de hoje ainda falta${tdo.length>1?'m':''}: ${tdo.slice(0,2).map(e=>'<b>'+h(e.t)+'</b>').join(' e ')}${tdo.length>2?' e mais '+(tdo.length-2):''}.`,{l:'Marcar '+tdo[0].t,a:'evdone',d:{id:tdo[0].id,day:t}});
   const otd=oldTodos();if(otd.length)add('otd',54,`Ficou pendente${dd(otd[0].d,t)===1?' de ontem':''}: <b>${h(otd[0].t)}</b>. Traz para hoje?`,{l:'Para hoje',a:'todomv',d:{id:otd[0].id}});
   {const all=eventsOn(t);if(all.length>=2&&all.every(e=>evDone(e,t)))add('agok',53,`Agenda de hoje toda concluída. Dia bem aproveitado!`)}
@@ -1021,7 +1032,7 @@ function dayCol(day,h0,h1){
     const st=Math.max(it.s,h0*60),en=Math.min(Math.max(it.en,it.s+20),h1*60);
     const top=(st-h0*60)/60*HH,ht=Math.max((en-st)/60*HH-2,22),e=it.e;
     const dn=evDone(e,day);
-    s+=`<div class="ev ${dn?'done':''}" style="--c:${cc(e.c)};top:${top}px;height:${ht}px;left:calc(${it.c/it.n*100}% + 2px);width:calc(${100/it.n}% - 4px)"><button class="evb" data-act="evopen" data-id="${h(e.id)}" data-day="${day}"><b>${h(e.t)}</b>${ht>34?`<span>${h(e.s)}${e.e?'–'+h(e.e):''}</span>`:''}</button><button class="evc" data-act="evdone" data-id="${h(e.id)}" data-day="${day}" aria-label="${dn?'Desmarcar':'Marcar como feito'}: ${h(e.t)}" aria-pressed="${dn}">${dn?ic('check'):''}</button></div>`;
+    s+=`<div class="ev ${dn?'done':''}" style="--c:${cc(e.c)};top:${top}px;height:${ht}px;left:calc(${it.c/it.n*100}% + 2px);width:calc(${100/it.n}% - 4px)"><button class="evb" data-act="evopen" data-id="${h(e.id)}" data-day="${day}"><b>${pdot(e.p)}${h(e.t)}</b>${ht>34?`<span>${h(e.s)}${e.e?'–'+h(e.e):''}</span>`:''}</button><button class="evc" data-act="evdone" data-id="${h(e.id)}" data-day="${day}" aria-label="${dn?'Desmarcar':'Marcar como feito'}: ${h(e.t)}" aria-pressed="${dn}">${dn?ic('check'):''}</button></div>`;
   }
   if(isT){const m=nowMin();if(m>=h0*60&&m<=h1*60)s+=`<div class="nowl" style="top:${(m-h0*60)/60*HH}px"></div>`}
   return s+'</div>';
@@ -1055,7 +1066,7 @@ VR.agenda=()=>{
     let g=wdOrder().map(i=>`<div class="mh">${WD[i]}</div>`).join('');
     for(let i=0;i<weeks*7;i++){
       const x=addD(start,i),ev=eventsOn(x),tk=tasksDue(x).filter(k=>!k.done),all=ev.length+tk.length;
-      const chips=ev.slice(0,3).map(e=>`<span class="mchip ${evDone(e,x)?'done':''}" style="--c:${cc(e.c)}">${e.all?'':h(e.s)+' '}${h(e.t)}</span>`).join('')+(ev.length<3?tk.slice(0,3-ev.length).map(k=>`<span class="mchip" style="--c:${k.c}">✓ ${h(k.t)}</span>`).join(''):'');
+      const chips=ev.slice(0,3).map(e=>`<span class="mchip ${evDone(e,x)?'done':''}" style="--c:${cc(e.c)}">${pdot(e.p)}${e.all?'':h(e.s)+' '}${h(e.t)}</span>`).join('')+(ev.length<3?tk.slice(0,3-ev.length).map(k=>`<span class="mchip" style="--c:${k.c}">✓ ${h(k.t)}</span>`).join(''):'');
       g+=`<div class="mc ${pd(x).getMonth()!==mo?'out':''} ${x===t?'td':''} ${x===ui.agSel?'sel':''}" data-act="agsel" data-day="${x}" role="button" tabindex="0" aria-label="${fLong(x)}"><span class="mn">${pd(x).getDate()}</span>${mob?`<span class="mdots">${ev.slice(0,3).map(e=>`<i style="--c:${cc(e.c)}"></i>`).join('')}${tk.length&&ev.length<3?'<i style="--c:var(--fac)"></i>':''}</span>`:chips+(all>3?`<span class="mmore">+${all-3}</span>`:'')}</div>`;
     }
     body=`<div class="mg">${g}</div>`+dayPanel(ui.agSel);
@@ -1382,6 +1393,7 @@ function evForm(id,day,start,occ){
   <div class="row2"><label class="fld"><span>${r?'Começa em':'Data'}</span><input type="date" name="d" required value="${h(d)}"></label><label class="tog"><input type="checkbox" name="all" ${e&&e.all?'checked':''}> Dia inteiro</label></div>
   <div class="row2 f-time"><label class="fld"><span>Início</span><input type="time" name="s" value="${h(s)}"></label><label class="fld"><span>Fim</span><input type="time" name="e" value="${h(en)}"></label></div>
   <div class="fld"><span class="lbl">Categoria</span><div class="opts">${Object.entries(CATS).map(([k,[n,cl]])=>`<label class="opt" style="--c:${cl}"><input type="radio" name="c" value="${k}" ${k===c||(!CATS[c]&&k==='outro')?'checked':''}><span><i class="dot"></i>${n}</span></label>`).join('')}</div></div>
+  <div class="fld"><span class="lbl">Prioridade</span><div class="opts">${[['','Nenhuma','var(--gray)']].concat(Object.entries(PRI).map(([k,[n,c]])=>[k,n,c])).map(([k,n,cl])=>`<label class="opt" style="--c:${cl}"><input type="radio" name="p" value="${k}" ${(e&&e.p||'')===k?'checked':''}><span>${k?'<i class="dot"></i>':''}${n}</span></label>`).join('')}</div></div>
   <label class="fld"><span>Repetir</span><select name="r">${[['','Não repete'],['d','Todo dia'],['w','Toda semana'],['m','Todo mês']].map(([k,n])=>`<option value="${k}" ${k===r?'selected':''}>${n}</option>`).join('')}</select></label>
   <div class="fld f-wd"><span class="lbl">Em quais dias</span><div class="opts">${wdOrder().map(i=>`<label class="opt"><input type="checkbox" name="wd" value="${i}" ${days.includes(i)?'checked':''}><span>${WD[i]}</span></label>`).join('')}</div></div>
   <label class="fld f-until"><span>Repetir até (opcional)</span><input type="date" name="until" value="${h(e&&e.until||'')}"></label>
@@ -1502,12 +1514,14 @@ SUB.ev=fd=>{
   if(old){if(o.r&&Array.isArray(old.ev.ex))o.ex=old.ev.ex;if(Array.isArray(old.ev.dn))o.dn=old.ev.dn.slice();if(old.ev.todo)o.todo=true;
     const dday=fd.get('occ')||old.ev.d,want=!!fd.get('dn');o.dn=(o.dn||[]).filter(x=>x!==dday);if(want)o.dn.push(dday);if(!o.dn.length)delete o.dn;
     DOCS[old.k].events.splice(old.i,1);save(old.k)}
+  if(PRI[fd.get('p')])o.p=fd.get('p');
   const k=o.r?'ag-rec':'ag-'+o.d.slice(0,4);agDoc(k).events.push(o);save(k);
   fin(old?'Evento atualizado':'Evento criado');
 };
 SUB.todo=fd=>{
   const tt=str(fd,'t');if(!tt)return;const t=T(),k='ag-'+t.slice(0,4);
-  agDoc(k).events.push({id:nid(),t:tt,d:t,all:true,todo:true,s:'',e:'',c:'pessoal',n:''});save(k);
+  const p=PRI[fd.get('p')]?fd.get('p'):'';const o={id:nid(),t:tt,d:t,all:true,todo:true,s:'',e:'',c:'pessoal',n:''};if(p)o.p=p;
+  agDoc(k).events.push(o);save(k);
   refocus='form[data-form=todo] input[name=t]';render();toast('Tarefa adicionada');
 };
 SUB.fac=fd=>{
