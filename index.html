@@ -521,6 +521,18 @@ button.blk:not([aria-disabled]):hover{filter:brightness(1.08)}
 .ctops{padding:4px 16px}.ctops ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px;font-size:14px}.ctops summary{padding:12px 0}
 .sect{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:26px 0 4px}
 form[data-od="0"] .f-sg,form[data-od="0"] .f-od{display:none}
+.conf{margin:16px 0}
+.cfres{padding:12px 14px;border-radius:14px;border:1px solid var(--ln);background:var(--sf2);display:grid;gap:4px}
+.cfres>p:not(.hint){margin:0;font-size:17px;font-weight:650}.cfres .opts{margin-top:8px}
+.cfres.bad{background:color-mix(in srgb,var(--bad) 9%,var(--sf));border-color:color-mix(in srgb,var(--bad) 30%,var(--ln))}
+.cfres.ok{background:color-mix(in srgb,var(--fin) 9%,var(--sf));border-color:color-mix(in srgb,var(--fin) 30%,var(--ln))}
+.cfres.up{background:color-mix(in srgb,var(--c1) 9%,var(--sf));border-color:color-mix(in srgb,var(--c1) 30%,var(--ln))}
+.cfnow,.cfhist{margin-top:16px}.cfnow h4,.cfhist h4{margin:0 0 8px;font-size:14px;font-weight:750;color:var(--mu)}
+.cfr{display:grid;grid-template-columns:5.5em minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:14px;margin-bottom:6px}.cfr>b{text-align:right;white-space:nowrap}
+.cfb{position:relative;height:12px}.cfb i{position:absolute;top:0;bottom:0;border-radius:4px}.cfb .l{right:50%;background:var(--bad)}.cfb .r{left:50%;background:var(--fin)}.cfb .z{left:50%;width:1px;top:-3px;bottom:-3px;background:var(--mu)}
+form[data-m=bank] .cf-total,form[data-m=total] .cf-bank{display:none}
+.cfbk{border:1px solid color-mix(in srgb,var(--bk) 35%,var(--ln));background:color-mix(in srgb,var(--bk) 6%,var(--sf));border-radius:14px;padding:6px 12px 0;margin:0 0 10px}
+.cfbk legend{display:flex;align-items:center;gap:7px;font-weight:800;padding:0 4px}.cfbk .fld{margin-bottom:10px}.cfsg{margin:4px 0 8px}.cfsg .opt span{padding:6px 11px;font-size:14px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -573,7 +585,7 @@ const fLong=s=>{const d=pd(s),w=d.getDay();return WDF[w]+(w>0&&w<6?'-feira':'')+
 const money=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
 const R=v=>money.format(+v||0);
 const pct=v=>(v>=0?'+':'')+v.toFixed(1).replace('.',',')+'%';
-const parseMoney=s=>{s=String(s||'').replace(/[R$\s]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const v=parseFloat(s);return isFinite(v)?Math.round(v*100)/100:NaN};
+const parseMoney=s=>{s=String(s||'').replace(/[R$\s]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');const v=parseFloat(s);return isFinite(v)?Math.round(v*100)/100:NaN};
 const mfmt=v=>(+v||0).toFixed(2).replace('.',',');
 const plural=(n,s,p)=>n+' '+(n===1?s:p);
 const str=(fd,k)=>String(fd.get(k)||'').trim();
@@ -907,7 +919,7 @@ WR.money=()=>{
   ${ctas().banks.length?(()=>{const ct=ctTot();return `<div class="mst"><span>Saldo real agora</span><b class="${ct.real<0?'neg':''}">${R(ct.real)}</b><small>conta ${R(ct.bal)} − faturas ${R(ct.fat)}</small></div>`})():`<div class="mst"><span>Sobra do mês</span><b class="${free<0?'neg':''}">${R(free)}</b><small>entradas ${R(s.i)}</small></div>`}
   <div class="mst"><span>Patrimônio investido</span><b>${R(iv.cur)}</b><small class="${iv.g>=0?'pos':'neg'}">${iv.ap?pct(iv.p)+' de rendimento':'cadastre em Finanças'}</small></div></div>
   ${(()=>{const byc={};txMonth(m).filter(x=>x.k!=='in').forEach(x=>{byc[x.cat||'Outros']=(byc[x.cat||'Outros']||0)+(+x.v||0)});const cs=Object.entries(byc).sort((a,b)=>b[1]-a[1]).slice(0,4);return cs.length?`<div class="nxt"><h4>Maiores gastos do mês</h4>${cs.map(([k,v])=>`<div class="skr"><span><i class="dot" style="--c:${catCol('out',k)}"></i>${h(k)}</span><div class="bar thin"><i style="width:${(v/cs[0][1]*100).toFixed(1)}%;--c:${catCol('out',k)}"></i></div><b>${R(v)}</b></div>`).join('')}</div>`:''})()}
-  <div class="opts" style="margin-top:14px"><button class="btn sm ghost" data-act="txnew">${ic('plus')}Lançar gasto</button><button class="btn sm ghost" data-act="apnew">${ic('plus')}Aportar</button></div>`};
+  <div class="opts" style="margin-top:14px"><button class="btn sm ghost" data-act="txnew">${ic('plus')}Lançar gasto</button><button class="btn sm ghost" data-act="apnew">${ic('plus')}Aportar</button><button class="btn sm ghost" data-act="cfnew">${ic('check')}Conferir saldo</button></div>`};
 };
 WR.fin=()=>{
   const t=T(),m=t.slice(0,7),M=[-5,-4,-3,-2,-1,0].map(k=>{const mm=addM(m,k);return{mm,...sums(txMonth(mm)),ap:apOf(mm)}});
@@ -968,6 +980,10 @@ function nudges(){
     if(B.length&&(!ups.length||dd(ups[0],t)>=7))add('ctold',42,`${ups.length?'Faz '+dd(ups[0],t)+' dias que você não atualiza':'Você ainda não colocou'} os saldos e faturas dos bancos. Bora atualizar para o saldo real ficar certo?`,{l:'Atualizar',a:'gofin'});
     const ct=ctTot(),av=Math.max(0,ct.real-(+ctas().keep||0));
     if(B.length&&ct.known&&av>=100&&inv().items.length)add('avail',38,`Descontando faturas e cheque especial, sobram <b>${R(av)}</b> livres. Que tal investir uma parte?`,{l:'Aportar',a:'apnew'});}
+  {const C=chks(),P=cfPeriods(),lc=C[C.length-1],lp=P[P.length-1];
+    if(!lc){if(Object.keys(DOCS).some(k=>/^fin-/.test(k)&&(DOCS[k].tx||[]).length))add('cf0',33,`Que tal conferir quanto você tem de verdade agora? Assim eu passo a mostrar o dinheiro que sai sem ser anotado.`,{l:'Conferir saldo',a:'cfnew'})}
+    else{const n=dd(lc.d,t);if(n>=7)add('cfold',44,`Faz ${n} dias da última conferência do saldo. Quanto você tem agora?`,{l:'Conferir saldo',a:'cfnew'});
+      if(lp&&lp.un<-20&&dd(lp.b.d,t)<=10)add('cfleak',58,`Na conferência de ${fShort(lp.b.d)}, <b>${R(-lp.un)}</b> saíram sem ser anotados. Lembra o que foi?`,{l:'Lançar',a:'cfcat',d:{id:lp.b.id}})}}
   const otd=oldTodos();if(otd.length)add('otd',54,`Ficou pendente${dd(otd[0].d,t)===1?' de ontem':''}: <b>${h(otd[0].t)}</b>. Traz para hoje?`,{l:'Para hoje',a:'todomv',d:{id:otd[0].id}});
   {const all=eventsOn(t);if(all.length>=2&&all.every(e=>evDone(e,t)))add('agok',53,`Agenda de hoje toda concluída. Dia bem aproveitado!`)}
   if(hr>=5&&nx&&mins(nx.s)-nm<=120)add('prox',91,`Daqui a <b>${minTxt(mins(nx.s)-nm)}</b>: ${h(nx.t)} (${h(nx.s)}).`,{l:'Ver',a:'evopen',d:{id:nx.id,day:t}});
@@ -1144,12 +1160,13 @@ function bankCard(b){
 }
 function contasHTML(){
   const C=ctas(),B=C.banks.filter(Boolean);
-  if(!B.length)return `<section class="card ctset"><header><h3>Seus bancos e cartões</h3></header><p class="mu" style="margin-top:0">Cadastre suas contas e cartões para ver o seu saldo de verdade: o que tem em conta menos o que você deve nas faturas e no cheque especial. É isso que mostra quanto dá para guardar.</p><div class="opts"><button class="btn" data-act="bkquick">${ic('plus')}Santander, Nubank e Itaú</button><button class="btn ghost" data-act="bknew">${ic('plus')}Outro banco</button></div></section>`;
+  if(!B.length)return `<section class="card ctset"><header><h3>Seus bancos e cartões</h3></header><p class="mu" style="margin-top:0">Cadastre suas contas e cartões para ver o seu saldo de verdade: o que tem em conta menos o que você deve nas faturas e no cheque especial. É isso que mostra quanto dá para guardar.</p><div class="opts"><button class="btn" data-act="bkquick">${ic('plus')}Santander, Nubank e Itaú</button><button class="btn ghost" data-act="bknew">${ic('plus')}Outro banco</button></div></section>${confHTML()}<h2 class="sect">Mês a mês</h2>`;
   const t=ctTot(),keep=+C.keep||0,avail=Math.max(0,t.real-keep),hist=C.hist.filter(x=>x&&typeof x.d==='string').sort((a,b)=>a.d.localeCompare(b.d)).slice(-90);
   const fatB=B.filter(b=>num(b.fat)&&b.fat>0);
   return `<section class="card cthero"><div class="ctmain"><span class="mu">Saldo real agora</span><b class="big ${t.real<0?'neg':''}">${R(t.real)}</b><small class="mu">${R(t.pos)} nas contas${t.neg>0?' − '+R(t.neg)+' de cheque especial':''} − ${R(t.fat)} de faturas</small>
     <div class="ctav"><span>Disponível para investir</span><b class="${avail>0?'pos':''}">${R(avail)}</b><small class="mu">${keep?`mantendo ${R(keep)} na conta · `:''}<button class="lnk" data-act="ctkeep">${keep?'mudar':'definir quanto manter na conta'}</button></small>${avail>0&&inv().items.length?`<button class="btn sm" data-act="apnew">${ic('plus')}Aportar</button>`:''}</div></div>
     <div class="ctwf"><h4>Como chegamos nesse número</h4>${ctWaterfall(t)}${fatB.length>1?`<h4 style="margin-top:14px">Faturas por banco</h4>${segbar(fatB.map(b=>({name:b.name,v:b.fat,c:bkCol(b)})),R)}`:''}</div></section>
+  ${confHTML()}
   <div class="banks">${B.map(bankCard).join('')}<button class="bkadd" data-act="bknew">${ic('plus')}Adicionar banco</button></div>
   ${hist.length>=2?`<section class="card" style="margin-bottom:16px"><header><h3>Saldo real ao longo do tempo</h3></header>${fig({type:'line',color:'var(--fin)',allowNeg:true,pts:hist.map(x=>({t:pd(x.d).getTime(),v:+x.real||0,lab:pd(x.d).getDate()+' '+MO[pd(x.d).getMonth()]})),fmt:kfmt,label:'Saldo real ao longo do tempo',tip:i=>`<b>${R(hist[i].real)}</b><span>${fShort(hist[i].d)}</span>`+tipRow('var(--fin)','Em conta',R(hist[i].bal))+tipRow('var(--c2)','Faturas',R(hist[i].fat))},190)}</section>`:''}
   ${C.ops.length?`<details class="card ctops" style="margin-bottom:16px"><summary>Últimas movimentações das contas</summary><ul>${C.ops.slice(-12).reverse().map(o=>`<li><span class="mu">${fShort(o.d)}</span> ${h(o.t)}</li>`).join('')}</ul></details>`:''}
@@ -1186,6 +1203,62 @@ function bkTrfForm(id){
   <label class="fld"><span>Valor (R$)</span><input type="text" inputmode="decimal" name="v" required value="${to&&num(to.bal)&&to.bal<0?mfmt(-to.bal):''}" placeholder="0,00" autocomplete="off"></label>
   <p class="hint">Se a conta de destino estiver no cheque especial, a transferência primeiro cobre o que você deve nela.</p>
   <div class="acts"><button type="button" class="btn ghost" data-act="mclose">Cancelar</button><button class="btn">Transferir</button></div></form>`);
+}
+
+/* ---------- conferência de saldo: o que você tem de verdade x o que os lançamentos dizem ---------- */
+const tsOf=id=>{const s=String(id||'');const n=parseInt(s.slice(0,-5),36);return isFinite(n)?n:0};
+const chks=()=>(Array.isArray(ctas().chk)?ctas().chk:[]).filter(c=>c&&typeof c.d==='string'&&num(c.real)).sort((a,b)=>a.d.localeCompare(b.d)||a.ts-b.ts);
+function inPer(d,ts,a,b){const af=!a||d>a.d||(d===a.d&&ts>a.ts),bf=!b||d<b.d||(d===b.d&&ts<=b.ts);return af&&bf}
+function cfFlows(a,b){
+  let i=0,o=0,ap=0,n=0;
+  for(const k of Object.keys(DOCS))if(/^fin-\d{4}$/.test(k))for(const x of (DOCS[k].tx||[])){if(!x||x.rc||typeof x.d!=='string')continue;if(!inPer(x.d,tsOf(x.id),a,b))continue;n++;if(x.k==='in')i+=+x.v||0;else o+=+x.v||0}
+  for(const x of (inv().ap||[])){if(!x||typeof x.d!=='string')continue;if(inPer(x.d,tsOf(x.id),a,b))ap+=+x.v||0}
+  return{i,o,ap,n,net:i-o-ap};
+}
+const cfAdj=c=>{let s=0;for(const k of Object.keys(DOCS))if(/^fin-\d{4}$/.test(k))for(const x of (DOCS[k].tx||[]))if(x&&x.rc===c.id)s+=(x.k==='in'?1:-1)*(+x.v||0);return s};
+function cfPeriods(){const C=chks(),out=[];for(let k=1;k<C.length;k++){const a=C[k-1],b=C[k],f=cfFlows(a,b),exp=a.real+f.net,diff=b.real-exp,adj=cfAdj(b);out.push({a,b,f,exp,diff,adj,un:r2(diff-adj)})}return out}
+function cfWf(start,f,exp,real){
+  const rows=[[`Conferido em ${fShort(start.d)}`,0,start.real,'var(--gray)','=']];let acc=start.real;
+  if(f.i)rows.push(['Entradas lançadas',acc,acc+=f.i,'var(--fin)','+']);
+  if(f.o)rows.push(['Saídas lançadas',acc-f.o,acc,'var(--trab)','−']),acc-=f.o;
+  if(f.ap)rows.push([f.ap>0?'Investido':'Resgatado',f.ap>0?acc-f.ap:acc,f.ap>0?acc:acc-f.ap,'var(--c1)',f.ap>0?'−':'+']),acc-=f.ap;
+  rows.push(['Esperado pelos lançamentos',Math.min(0,exp),Math.max(0,exp),'var(--ink)','=']);
+  if(real!==null)rows.push(['Você informou',Math.min(0,real),Math.max(0,real),real-exp<-0.5?'var(--bad)':'var(--fin)','=']);
+  const lo=Math.min(0,...rows.map(r=>Math.min(r[1],r[2]))),hi=Math.max(1,...rows.map(r=>Math.max(r[1],r[2]))),sc=v=>(v-lo)/(hi-lo)*100;
+  return `<div class="wf">${rows.map(([n,a,b,c,sg])=>{const v=sg==='='?(a<0?a:b):Math.abs(b-a);return `<div class="wfr ${n==='Esperado pelos lançamentos'?'tot':''}"><span>${n}</span><div class="wft">${lo<0?`<i class="wf0" style="left:${sc(0).toFixed(2)}%"></i>`:''}<i class="wfb" style="left:${sc(Math.min(a,b)).toFixed(2)}%;width:${Math.max(.6,sc(Math.max(a,b))-sc(Math.min(a,b))).toFixed(2)}%;--c:${c}" data-tip="${h(`<b>${R(v)}</b><span>${n}</span>`)}"></i></div><b class="${sg==='−'?'neg':''}">${sg==='−'?'− ':sg==='+'?'+ ':''}${R(v)}</b></div>`}).join('')}</div>`;
+}
+const unTxt=u=>Math.abs(u)<1?'Bateu! Tudo o que saiu foi anotado.':u<0?`<b class="neg">${R(-u)}</b> saíram sem ser anotados`:`<b class="pos">${R(u)}</b> a mais do que o esperado`;
+function confHTML(){
+  const C=chks(),P=cfPeriods(),last=C[C.length-1];
+  let body='';
+  if(!last)body=`<p class="mu" style="margin:0">Diga quanto você realmente tem agora, somando todos os bancos e descontando as faturas. Na próxima conferência, o painel compara com tudo o que você lançou no meio do caminho e mostra quanto saiu sem anotar.</p>`;
+  else{
+    const live=cfFlows(last,null),expNow=last.real+live.net,lp=P[P.length-1];
+    if(lp)body+=`<div class="cfres ${lp.un<-0.5?'bad':lp.un>0.5?'up':'ok'}"><span class="mu">Última conferência · ${fShort(lp.b.d)}</span><p>${unTxt(lp.un)}${Math.abs(lp.un)>=1?` entre ${fShort(lp.a.d)} e ${fShort(lp.b.d)}.`:''}</p>${lp.adj?`<small class="mu">${R(Math.abs(lp.adj))} já lançados como ajuste.</small>`:''}
+      ${Math.abs(lp.un)>=1?`<div class="opts"><button class="btn sm" data-act="cfadj" data-id="${h(lp.b.id)}">Lançar como ${lp.un<0?'gasto':'entrada'} não anotad${lp.un<0?'o':'a'}</button><button class="btn sm ghost" data-act="cfcat" data-id="${h(lp.b.id)}">Lançar com categoria…</button></div><p class="hint" style="margin:8px 0 0">Lembrou o que foi? Lance com a data em que aconteceu (entre ${fShort(lp.a.d)} e ${fShort(lp.b.d)}) e a diferença diminui sozinha.</p>`:''}</div>
+      <details class="how" style="margin-top:12px"><summary>Ver a conta dessa conferência</summary>${cfWf(lp.a,lp.f,lp.exp,lp.b.real)}</details>`;
+    body+=`<div class="cfnow"><h4>Desde a última conferência (${fShort(last.d)})</h4>${cfWf(last,live,expNow,null)}<p class="mu" style="margin:8px 0 0;font-size:14px">Se tudo foi anotado, você deveria ter <b style="color:var(--ink)">${R(expNow)}</b> agora. Confira para ver se bate.</p></div>`;
+    if(P.length>=2){const mx=Math.max(1,...P.map(p=>Math.abs(p.un)));body+=`<div class="cfhist"><h4>Diferença em cada conferência</h4>${P.slice(-8).reverse().map(p=>`<div class="cfr"><span>${fShort(p.b.d)}</span><div class="cfb">${p.un<0?`<i class="l" style="width:${(Math.abs(p.un)/mx*50).toFixed(1)}%" data-tip="${h(`<b>${R(-p.un)} sem anotar</b><span>${fShort(p.a.d)} a ${fShort(p.b.d)}</span>`)}"></i>`:''}${p.un>0?`<i class="r" style="width:${(p.un/mx*50).toFixed(1)}%" data-tip="${h(`<b>${R(p.un)} a mais</b><span>${fShort(p.a.d)} a ${fShort(p.b.d)}</span>`)}"></i>`:''}<i class="z"></i></div><b class="${p.un<-0.5?'neg':p.un>0.5?'pos':''}">${Math.abs(p.un)<1?'bateu':(p.un<0?'− ':'+ ')+R(Math.abs(p.un))}</b></div>`).join('')}<p class="hint" style="margin:6px 0 0">Total sem anotar desde ${fShort(C[0].d)}: <b class="neg">${R(-P.reduce((a,p)=>a+Math.min(0,p.un),0))}</b></p></div>`}
+  }
+  return `<section class="card conf"><header><h3>Conferência do saldo</h3><button class="btn sm" data-act="cfnew">${ic('check')}Conferir agora</button></header>${body}
+  ${C.length?`<details class="ctops" style="padding:0;margin-top:10px"><summary>Conferências anteriores (${C.length})</summary><ul>${C.slice(-10).reverse().map(c=>`<li><span class="mu">${fShort(c.d)}</span> ${R(c.real)} <button class="lnk" data-act="cfdel" data-id="${h(c.id)}" aria-label="Apagar conferência de ${fShort(c.d)}">apagar</button></li>`).join('')}</ul></details>`:''}</section>`;
+}
+function cfForm(){
+  const B=ctas().banks.filter(Boolean),t=ctTot();
+  open(`<form data-form="cf" data-m="${B.length?'bank':'total'}"><h2>Quanto você tem agora?</h2><p class="mu" style="margin-top:-6px">Abra os apps dos bancos e digite o que aparece lá agora, sem olhar o que está no painel.</p>
+  ${B.length?`<div class="opts" style="margin-bottom:14px">${[['bank','Banco por banco'],['total','Total de uma vez']].map(([v,n],i)=>`<label class="opt"><input type="radio" name="m" value="${v}" ${i===0?'checked':''}><span>${n}</span></label>`).join('')}</div>`:''}
+  <div class="cf-total"><div class="fld"><span class="lbl">Somando todas as contas, quanto você tem?</span><div class="opts" style="margin-bottom:6px">${[['pos','Positivo','var(--fin)'],['neg','Negativo','var(--bad)']].map(([v,n,c])=>`<label class="opt" style="--c:${c}"><input type="radio" name="tsg" value="${v}" ${v==='pos'?'checked':''}><span>${n}</span></label>`).join('')}</div><input type="text" inputmode="decimal" name="tc" placeholder="0,00" autocomplete="off" aria-label="Total nas contas"></div>
+  <label class="fld"><span>Somando as faturas dos cartões, quanto você deve?</span><input type="text" inputmode="decimal" name="tf" value="${t.fat?mfmt(t.fat):''}" placeholder="0,00" autocomplete="off"></label></div>
+  ${B.length?`<div class="cf-bank">${B.map(b=>`<fieldset class="cfbk" style="--bk:${bkCol(b)}"><legend><i class="bkd"></i>${h(b.name)}</legend>${b.hasOd?`<div class="opts cfsg" role="radiogroup" aria-label="Saldo da conta ${h(b.name)}">${[['pos','Conta positiva','var(--fin)'],['neg','No cheque especial','var(--bad)']].map(([v,n,c])=>`<label class="opt" style="--c:${c}"><input type="radio" name="s_${h(b.id)}" value="${v}" ${(v==='neg')===(num(b.bal)&&b.bal<0)?'checked':''}><span>${n}</span></label>`).join('')}</div>`:''}<div class="row2"><div class="fld"><span>Conta</span><input type="text" inputmode="decimal" name="b_${h(b.id)}" value="${num(b.bal)?mfmt(Math.abs(b.bal)):''}" placeholder="0,00" autocomplete="off"></div><label class="fld"><span>Fatura</span><input type="text" inputmode="decimal" name="f_${h(b.id)}" value="${num(b.fat)?mfmt(b.fat):''}" placeholder="0,00" autocomplete="off"></label></div></fieldset>`).join('')}<p class="hint">Os números já vêm com o que está registrado; troque pelo que o app do banco mostra. Os cartões dos bancos também são atualizados.</p></div>`:''}
+  <div class="acts"><button type="button" class="btn ghost" data-act="mclose">Cancelar</button><button class="btn">Conferir</button></div></form>`);
+}
+function cfResult(c){
+  const C=chks(),i=C.findIndex(x=>x.id===c.id),a=i>0?C[i-1]:null;
+  if(!a)return open(`<h2>Primeira conferência salva</h2><p class="mu" style="margin-top:-6px">Você tem <b style="color:var(--ink)">${R(c.real)}</b> agora (contas menos faturas). A partir daqui, tudo o que você lançar entra na conta; na próxima conferência eu mostro se sobrou ou faltou dinheiro.</p><div class="acts"><button type="button" class="btn" data-act="mclose">Entendi</button></div>`);
+  const f=cfFlows(a,c),exp=a.real+f.net,un=r2(c.real-exp-cfAdj(c));
+  open(`<h2>${Math.abs(un)<1?'Bateu!':un<0?'Saiu dinheiro sem anotar':'Sobrou mais do que o esperado'}</h2><p class="mu" style="margin-top:-6px">${Math.abs(un)<1?`Desde ${fShort(a.d)}, tudo o que entrou e saiu foi anotado. Mandou bem.`:un<0?`Desde ${fShort(a.d)}, <b class="neg">${R(-un)}</b> saíram sem estar nos lançamentos (${f.n} lançamentos no período).`:`Desde ${fShort(a.d)}, você tem <b class="pos">${R(un)}</b> a mais: pode ser uma entrada não anotada ou um gasto lançado em dobro.`}</p>
+  ${cfWf(a,f,exp,c.real)}
+  <div class="acts" style="margin-top:16px">${Math.abs(un)>=1?`<button type="button" class="btn ghost" data-act="cfcat" data-id="${h(c.id)}">Lançar com categoria…</button><button type="button" class="btn" data-act="cfadj" data-id="${h(c.id)}">Lançar ${un<0?'gasto':'entrada'} não anotad${un<0?'o':'a'}</button>`:''}<button type="button" class="btn ${Math.abs(un)>=1?'ghost':''}" data-act="mclose">${Math.abs(un)>=1?'Depois':'Fechar'}</button></div>`);
 }
 
 VR.financas=()=>{
@@ -1538,17 +1611,17 @@ function trabForm(id,st){
   <label class="fld"><span>Notas</span><textarea name="n" maxlength="600">${h(t?t.n:'')}</textarea></label>
   ${actsRow(!!t,'trab',id)}</form>`);
 }
-function txForm(id){
-  const f=id?findTx(id):null,t=f?f.tx:null;if(id&&!t)return;const k=t?(t.k==='in'?'in':'out'):'out';
+function txForm(id,pre){
+  const f=id?findTx(id):null;let t=f?f.tx:null;if(id&&!t)return;if(!t&&pre)t=pre;const k=t?(t.k==='in'?'in':'out'):'out';
   const dflt=ui.finM===T().slice(0,7)?T():ui.finM+'-01';
-  open(`<form data-form="tx" data-k="${k}"><h2>${t?'Editar lançamento':'Novo lançamento'}</h2><input type="hidden" name="id" value="${h(id||'')}">
+  open(`<form data-form="tx" data-k="${k}"><h2>${f?'Editar lançamento':t&&t.rc?'Lançar diferença da conferência':'Novo lançamento'}</h2><input type="hidden" name="id" value="${h(id||'')}"><input type="hidden" name="rc" value="${h(t&&t.rc||'')}">
   <div class="opts" style="margin-bottom:14px">${[['out','Saída (gasto)','var(--trab)'],['in','Entrada','var(--fin)']].map(([v,n,c])=>`<label class="opt" style="--c:${c}"><input type="radio" name="k" value="${v}" ${k===v?'checked':''}><span>${n}</span></label>`).join('')}</div>
   <div class="row2"><label class="fld"><span>Valor (R$)</span><input type="text" inputmode="decimal" name="v" required value="${t?mfmt(t.v):''}" placeholder="0,00" autocomplete="off"></label><label class="fld"><span>Data</span><input type="date" name="d" required value="${h(t?t.d:dflt)}"></label></div>
   <label class="fld"><span>Descrição</span><input type="text" name="desc" maxlength="100" value="${h(t?t.desc:'')}" placeholder="Ex.: Mercado" autocomplete="off"></label>
   <label class="fld cat-out"><span>Categoria</span><select name="cout">${COUT.map(c=>`<option ${t&&t.cat===c?'selected':''}>${c}</option>`).join('')}</select></label>
   <label class="fld cat-in"><span>Categoria</span><select name="cin">${CIN.map(c=>`<option ${t&&t.cat===c?'selected':''}>${c}</option>`).join('')}</select></label>
   ${ctas().banks.length?`<label class="fld"><span>Conta ou cartão</span><select name="acc"><option value="">Não informar</option>${ctas().banks.map(b=>`<option value="${h(b.id)}|c" ${t&&t.acc===b.id&&t.via==='c'?'selected':''}>${h(b.name)} · cartão de crédito</option><option value="${h(b.id)}|d" ${t&&t.acc===b.id&&t.via!=='c'?'selected':''}>${h(b.name)} · conta (débito/Pix)</option>`).join('')}</select></label><p class="hint" style="margin-top:-8px">O saldo ou a fatura desse banco é atualizado junto.</p>`:''}
-  ${actsRow(!!t,'tx',id)}</form>`);
+  ${actsRow(!!f,'tx',id)}</form>`);
 }
 function invForm(id){
   const x=id?inv().items.find(i=>i.id===id):null;if(id&&!x)return;
@@ -1660,6 +1733,7 @@ SUB.tx=fd=>{
   if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return toast('Informe a data.');
   const id=fd.get('id')||nid(),o={id,k,v,d,desc:str(fd,'desc'),cat:k==='in'?fd.get('cin'):fd.get('cout')};
   const acc=String(fd.get('acc')||''),[bid,via]=acc.split('|');if(bid&&findBk(bid)){o.acc=bid;o.via=via==='c'?'c':'d'}
+  if(fd.get('rc'))o.rc=String(fd.get('rc'));
   const old=findTx(id);let ch=false;if(old){ch=txEffect(old.tx,-1)||ch;DOCS[old.k].tx.splice(old.i,1);save(old.k)}
   ch=txEffect(o,1)||ch;if(ch){ctSnap();save('contas')}
   finDoc(d.slice(0,4)).tx.push(o);save('fin-'+d.slice(0,4));
@@ -1732,6 +1806,23 @@ SUB.bktrf=fd=>{
   ctLog(`Transferência ${a.name} → ${b.name}: ${R(v)}`);ctSnap();save('contas');fin('Transferência registrada');
 };
 SUB.ctkeep=fd=>{const v=parseMoney(fd.get('v'));ctas().keep=v>0?r2(v):0;save('contas');fin('Salvo')};
+SUB.cf=fd=>{
+  const C=ctas(),B=C.banks.filter(Boolean),m=fd.get('m')||(B.length?'bank':'total');let bal=0,fat=0;
+  if(m==='bank'&&B.length){
+    for(const b of B){const rb=String(fd.get('b_'+b.id)||'').trim(),rf=String(fd.get('f_'+b.id)||'').trim();let v=rb?Math.abs(parseMoney(rb)):(num(b.bal)?b.bal:0),fv=rf?parseMoney(rf):(num(b.fat)?b.fat:0);
+      if(!isFinite(v)||!isFinite(fv))return toast('Confira os valores de '+b.name+'.');
+      if(rb&&b.hasOd&&fd.get('s_'+b.id)==='neg')v=-v;
+      if(rb)b.bal=r2(v);if(rf)b.fat=r2(fv);if(rb||rf)b.up=T();bal+=num(b.bal)?b.bal:0;fat+=num(b.fat)?b.fat:0}
+    ctLog('Conferência banco a banco');ctSnap();
+  }else{
+    const rc=String(fd.get('tc')||'').trim();if(!rc)return toast('Digite quanto você tem somando as contas.');
+    bal=Math.abs(parseMoney(rc));if(!isFinite(bal))return toast('Valor inválido.');if(fd.get('tsg')==='neg')bal=-bal;
+    const tf=parseMoney(fd.get('tf'));fat=tf>0?tf:0;
+  }
+  if(!Array.isArray(C.chk))C.chk=[];
+  const c={id:nid(),d:T(),ts:Date.now(),real:r2(bal-fat),bal:r2(bal),fat:r2(fat),m};C.chk.push(c);if(C.chk.length>200)C.chk.splice(0,C.chk.length-200);
+  save('contas');render();cfResult(c);
+};
 SUB.hab=fd=>{
   const L=hab().habits,id=fd.get('id'),g=Math.max(1,Math.min(7,+fd.get('goal')||7)),o={name:str(fd,'name'),goal:g,color:col(fd.get('color'))};
   if(!o.name)return;
@@ -1815,6 +1906,9 @@ function seed(name){
   for(let i=0;i<=45;i++){const d=addD(t,-i),y=d.slice(0,4);let k=0;
     for(const b of DOCS.idi.plan.filter(b=>b.days.includes(dow(d))&&b.lang!=='rest')){k++;if(i===0&&k>1)break;if(((i*13+k*7)%10)<(i<14?7:5))idlDoc(y).log.push({id:nid(),d,p:b.id,lang:b.lang,min:b.min,sk:b.sk,n:''})}
     if(i%9===4)idlDoc(y).log.push({id:nid(),d,p:'',lang:'en',min:5,sk:'fala',n:'Shadowing de 5 minutos',q:1})}
+  {const c2={id:nid(),d:addD(t,-6),ts:Date.now()-6*864e5,m:'total'},c1={id:nid(),d:addD(t,-20),ts:Date.now()-20*864e5,m:'total'};
+    c2.real=r2(ctTot().real-cfFlows(c2,null).net);c2.bal=c2.real;c2.fat=0;c1.real=r2(c2.real-cfFlows(c1,c2).net+137.5);c1.bal=c1.real;c1.fat=0;
+    DOCS.contas.chk=[c1,c2]}
   oldKeys.forEach(k=>{if(!(k in DOCS)&&SHA[k])delq.add(k)});
   Object.keys(DOCS).forEach(save);
 }
@@ -1828,6 +1922,11 @@ function resetAll(){
 /* ---------- actions ---------- */
 const ACT={
   mclose:closeModal,
+  cfnew:()=>cfForm(),
+  cfadj:el=>{const p=cfPeriods().find(x=>x.b.id===el.dataset.id);if(!p||Math.abs(p.un)<1)return;const out=p.un<0,y=p.b.d.slice(0,4);
+    finDoc(y).tx.push({id:nid(),k:out?'out':'in',v:r2(Math.abs(p.un)),d:p.b.d,desc:out?'Gasto não anotado (conferência)':'Entrada não anotada (conferência)',cat:'Outros',rc:p.b.id});save('fin-'+y);fin(out?'Lançado como gasto não anotado':'Lançado como entrada não anotada')},
+  cfcat:el=>{const p=cfPeriods().find(x=>x.b.id===el.dataset.id);if(!p||Math.abs(p.un)<1)return;txForm(null,{k:p.un<0?'out':'in',v:r2(Math.abs(p.un)),d:p.b.d,desc:'',cat:'',rc:p.b.id})},
+  cfdel:el=>confirmBox('Apagar esta conferência?','As outras conferências continuam; a comparação passa a usar a anterior.',[['Apagar',()=>{const C=ctas();C.chk=(C.chk||[]).filter(c=>c&&c.id!==el.dataset.id);save('contas');fin('Conferência apagada')},'danger']]),
   bkquick:()=>{const C=ctas();[['Santander',true],['Nubank',false],['Itaú',true]].forEach(([n,od])=>{if(!C.banks.some(b=>b&&b.name.toLowerCase()===n.toLowerCase()))C.banks.push({id:nid(),name:n,color:bkColor(n),hasOd:od})});save('contas');render();toast('Agora toque em Atualizar em cada banco')},
   bknew:()=>bkForm(null),bkupd:el=>bkForm(el.dataset.id),bkpay:el=>bkPayForm(el.dataset.id),bktrf:el=>bkTrfForm(el.dataset.id),
   ctkeep:()=>open(`<form data-form="ctkeep"><h2>Quanto manter na conta</h2><p class="mu" style="margin-top:-6px">Um colchão para as contas do mês. O que passar disso aparece como disponível para investir.</p><label class="fld"><span>Valor (R$)</span><input type="text" inputmode="decimal" name="v" value="${+ctas().keep?mfmt(ctas().keep):''}" placeholder="0,00" autocomplete="off"></label><div class="acts"><button type="button" class="btn ghost" data-act="mclose">Cancelar</button><button class="btn">Salvar</button></div></form>`),
@@ -1945,6 +2044,7 @@ document.addEventListener('change',e=>{
   if(e.target.name==='r')f.dataset.r=e.target.value;
   if(e.target.name==='all')f.classList.toggle('is-all',e.target.checked);
   if(e.target.name==='k')f.dataset.k=e.target.value;
+  if(e.target.name==='m'&&f.dataset.form==='cf')f.dataset.m=e.target.value;
   if(e.target.name==='hasod'){f.dataset.od=e.target.checked?'1':'0';if(!e.target.checked){const p=f.querySelector('input[name=sg][value=pos]');if(p)p.checked=true}}
 });
 document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('[data-drag]');if(!c)return;e.dataTransfer.setData('text/plain',c.dataset.drag);e.dataTransfer.effectAllowed='move'});
