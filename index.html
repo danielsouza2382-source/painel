@@ -70,8 +70,9 @@ a{color:inherit}
  .app{grid-template-columns:minmax(0,1fr)}.side{display:none}.top .gear{display:grid}.top .addb{display:none}
  .main{padding-bottom:150px}.top{padding:calc(14px + env(safe-area-inset-top)) 0 8px}
  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--sf);border-top:1px solid var(--ln);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
- .tb{flex:1 1 0;padding:0;letter-spacing:-.015em;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:650;color:var(--mu);text-decoration:none;min-height:50px;justify-content:center;white-space:nowrap;overflow:hidden}
- .tb i{width:40px;height:28px;border-radius:99px;display:grid;place-items:center}
+ .tb{flex:1 1 0;min-width:0;padding:0;letter-spacing:-.02em;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:clamp(9.5px,2.95vw,12px);font-weight:650;color:var(--mu);text-decoration:none;min-height:50px;justify-content:center;white-space:nowrap;overflow:hidden}
+ .tb i{width:min(40px,100%);height:28px;border-radius:99px;display:grid;place-items:center}
+ .tb span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
  .tb.on{color:var(--ink)}.tb.on i{background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
  .fab{display:grid;position:fixed;right:16px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:25;width:58px;height:58px;border-radius:18px;background:var(--ac);color:var(--onac);place-items:center;box-shadow:0 8px 24px rgb(0 0 0/.22)}
  .fab .ic{width:26px;height:26px;stroke-width:2.2}
@@ -80,7 +81,7 @@ a{color:inherit}
 /* pieces */
 .card{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:18px}
 .card>header{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-.card h2,.card h3{margin:0;font-size:17px;font-weight:750;flex:1;letter-spacing:-.01em}
+.card h2,.card h3{margin:0;font-size:17px;font-weight:750;flex:1 1 auto;letter-spacing:-.01em;min-width:0;overflow-wrap:anywhere}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;font-weight:700;background:var(--ac);color:var(--onac);white-space:nowrap}
 .btn .ic{width:18px;height:18px;stroke-width:2.3}
 .btn.ghost{background:var(--sf2);color:var(--ink);border:1px solid var(--ln)}
@@ -206,14 +207,14 @@ details summary{cursor:pointer;font-weight:700;color:var(--mu);font-size:14px;pa
 @media(max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .kpi{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:16px}
 .kpi>span{font-size:14px;color:var(--mu);font-weight:650}
-.kpi b{display:block;font-size:clamp(19px,2.3vw,28px);font-weight:800;letter-spacing:-.025em;white-space:nowrap;margin:4px 0 2px;overflow:hidden;text-overflow:ellipsis}
+.kpi{container-type:inline-size}.kpi b{display:block;font-size:clamp(15px,13cqi,28px);font-weight:800;letter-spacing:-.025em;margin:4px 0 2px;overflow-wrap:anywhere}
 .kpi small{font-size:13px;color:var(--mu)}
 .kpi.hero{background:var(--fin);border-color:transparent;color:var(--onc)}.kpi.hero>span,.kpi.hero small{color:inherit;opacity:.85}
 .kpi.hero.neg{background:var(--bad)}
 .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
 @media(max-width:900px){.g2{grid-template-columns:minmax(0,1fr)}}
 .cbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;margin-bottom:12px;font-size:14.5px;align-items:center}
-.cbar>span{display:flex;align-items:center;gap:8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cbar>span{display:flex;align-items:center;gap:8px;line-height:1.3;overflow-wrap:anywhere}
 .cbar>b{white-space:nowrap;font-weight:700}
 .cbar .bar{grid-column:1/-1;height:8px;border:0}
 .m6{display:flex;align-items:stretch;gap:8px;height:190px;padding-top:6px}
@@ -228,7 +229,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--mu);font-size:14px;pa
 .tx{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--ln);width:100%;text-align:left}
 .txd+.tx{border-top:0}
 .tx .ti{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,var(--sf));color:var(--c);flex:none;font-weight:800;font-size:15px}
-.tx .txm{flex:1;display:grid}.tx .txm b{font-weight:650}.tx .txm span{font-size:13px;color:var(--mu)}
+.tx .txm{flex:1;display:grid;min-width:0;overflow-wrap:anywhere}.tx .txm b{font-weight:650}.tx .txm span{font-size:13px;color:var(--mu)}
 .tx .tv{font-weight:750;white-space:nowrap}.tv.in{color:var(--fin)}
 .alloc{display:flex;height:16px;border-radius:99px;overflow:hidden;gap:2px;margin:4px 0 10px}
 .alloc i{background:var(--c);min-width:3px}
@@ -243,7 +244,7 @@ tbody tr[data-act]{cursor:pointer}tbody tr[data-act]:hover td{background:var(--s
 .cd{border-radius:18px;padding:16px;text-align:left;display:grid;gap:1px;min-height:140px;align-content:start;background:color-mix(in srgb,var(--fac) 22%,var(--sf));border:1px solid color-mix(in srgb,var(--fac) 35%,transparent)}
 .cd:first-child{background:var(--fac);color:#241a00;border-color:transparent}
 .cd .n{font-size:50px;font-weight:800;line-height:1;letter-spacing:-.04em}
-.cd .u{font-weight:750;font-size:14px}
+.cd .u{font-weight:750;font-size:14px;margin-top:3px}
 .cd strong{font-size:16px;margin-top:10px;line-height:1.25}
 .cd small{font-size:13.5px;opacity:.8}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:thin}
@@ -363,23 +364,24 @@ form[data-k=in] .cat-out,form[data-k=out] .cat-in{display:none}
 @media(max-width:900px){.chartgrid{grid-template-columns:minmax(0,1fr)}}
 .mini h4{margin:0;font-size:15px;font-weight:750}.mini>p{margin:0 0 4px;font-size:13.5px;color:var(--mu)}
 .skr{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:10px;font-size:14.5px}
-.skr>span{display:flex;align-items:center;gap:8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.skr>span{display:flex;align-items:center;gap:8px;line-height:1.3;overflow-wrap:anywhere}
 .skr>b{white-space:nowrap;font-size:14px}
 .skb{display:flex;gap:2px;height:10px;min-width:4px}.skb i{border-radius:99px;background:var(--c)}
 .thin{height:8px;border:0}
 /* faculdade timeline */
 .tlx{overflow-x:auto;padding-bottom:4px}
-.tlw{position:relative;min-width:560px;height:142px;margin:0 18px 0 14px}
-.tlaxis{position:absolute;left:0;right:0;top:100px;height:2px;background:var(--ln)}
-.tltk{position:absolute;top:114px;transform:translateX(-50%);font-size:13px;color:var(--mu);white-space:nowrap;font-weight:650}
+.tlw{position:relative;min-width:700px;height:168px;margin:0 18px 0 14px}
+.tlaxis{position:absolute;left:0;right:0;top:126px;height:2px;background:var(--ln)}
+.tltk{position:absolute;top:140px;transform:translateX(-50%);font-size:13px;color:var(--mu);white-space:nowrap;font-weight:650}
 .tltk::before{content:"";position:absolute;left:50%;top:-10px;width:1px;height:7px;background:var(--ln)}
-.tlm{position:absolute;top:101px;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--sf);z-index:2}
+.tlm{position:absolute;top:127px;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--sf);z-index:2}
 .tlm::after{content:"";position:absolute;inset:-12px}
 .tlm.pv{width:18px;height:18px;border-radius:4px;transform:translate(-50%,-50%) rotate(45deg)}
-.tll{position:absolute;transform:translateX(-50%);font-size:13px;font-weight:750;text-align:center;line-height:1.25;width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tll{position:absolute;transform:translateX(-50%);font-size:13px;font-weight:750;text-align:center;line-height:1.25;width:150px}
+.tll .tlt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .tll small{display:block;color:var(--mu);font-weight:600}
 .tls{position:absolute;width:1px;background:color-mix(in srgb,var(--ink) 25%,transparent)}
-.tlnow{position:absolute;top:84px;height:34px;width:2px;background:var(--now);transform:translateX(-50%)}
+.tlnow{position:absolute;top:110px;height:34px;width:2px;background:var(--now);transform:translateX(-50%)}
 /* idiomas */
 .badge{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:22px;padding:0 6px;border-radius:6px;font-size:13px;font-weight:800;letter-spacing:.02em;flex:none;line-height:1}
 .badge.en{background:var(--en);color:#fff}.badge.es{background:var(--es);color:#1a1206}.badge.rest{background:var(--sf2);color:var(--mu);box-shadow:inset 0 0 0 1px var(--ln)}
@@ -419,7 +421,8 @@ form[data-k=in] .cat-out,form[data-k=out] .cat-in{display:none}
 .blk.mix.on{background:linear-gradient(90deg,var(--en) 50%,var(--es) 50%)}
 .blk.rest{border:0;background:repeating-linear-gradient(45deg,var(--sf) 0 4px,transparent 4px 8px);color:var(--mu);font-weight:600}
 button.blk:not([aria-disabled]):hover{filter:brightness(1.08)}
-.wcf{text-align:center;font-size:13px;font-weight:750}
+.wcf{text-align:center;font-size:13px;font-weight:750;line-height:1.2}
+@media(max-width:480px){.wcf{font-size:12px}.wcf span{display:block;font-size:11px}}
 .heatw{display:grid;grid-template-columns:30px minmax(0,1fr);gap:6px}
 .heatd{display:grid;grid-template-rows:repeat(7,1fr);gap:3px;font-size:13px;color:var(--mu);align-items:center}
 .heat{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px}
@@ -522,6 +525,12 @@ button.blk:not([aria-disabled]):hover{filter:brightness(1.08)}
 .sect{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:26px 0 4px}
 form[data-od="0"] .f-sg,form[data-od="0"] .f-od{display:none}
 .conf{margin:16px 0}
+.aum{border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin-bottom:12px;background:var(--sf2)}
+.aumh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-size:14.5px}.aumh span{color:var(--mu);font-weight:650}.aumh b{font-size:19px}
+.aum .lnk{margin-top:8px;display:inline-block}
+.atag{font-style:normal;font-size:11.5px;font-weight:750;letter-spacing:.02em;padding:1px 7px;border-radius:99px;background:var(--sf2);border:1px solid var(--ln);margin-right:6px;color:var(--mu)}
+.tx.au .ti{background:color-mix(in srgb,var(--c) 18%,var(--sf));color:var(--ink)}
+.aul{list-style:none;margin:0 0 12px;padding:0}.aul li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--ln);font-size:14.5px}.aul li:last-child{border:0}
 .cfres{padding:12px 14px;border-radius:14px;border:1px solid var(--ln);background:var(--sf2);display:grid;gap:4px}
 .cfres>p:not(.hint){margin:0;font-size:17px;font-weight:650}.cfres .opts{margin-top:8px}
 .cfres.bad{background:color-mix(in srgb,var(--bad) 9%,var(--sf));border-color:color-mix(in srgb,var(--bad) 30%,var(--ln))}
@@ -597,7 +606,8 @@ const cc=k=>(CATS[k]||CATS.outro)[1], cn=k=>(CATS[k]||CATS.outro)[0];
 const COUT=['Alimentação','Moradia','Transporte','Faculdade','Saúde','Lazer','Assinaturas','Compras','Outros'];
 const COUTC=['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)','var(--c6)','var(--c7)','var(--c8)','var(--gray)'];
 const CIN=['Salário','Bolsa','Freela','Rendimentos','Presente','Outros'];
-const catCol=(k,c)=>k==='in'?'var(--fin)':COUTC[Math.max(0,COUT.indexOf(c))]||COUTC[8];
+const AUCOL={'Conta e cheque especial':'var(--gray)','Sem detalhe':'var(--gray)'};
+const catCol=(k,c)=>k==='in'?'var(--fin)':AUCOL[c]||COUTC[Math.max(0,COUT.indexOf(c))]||COUTC[8];
 const ITY=['Reserva de emergência','Tesouro Direto','Renda fixa (CDB/LCI/LCA)','Ações','FIIs','Cripto','Previdência','Outros'];
 const ityCol=t=>COUTC[Math.max(0,ITY.indexOf(t))]||'var(--gray)';
 const FT=['Prova','Trabalho','Entrega','Leitura','Estudo','Outro'];
@@ -650,7 +660,7 @@ let pT=null;
 function persistNow(){clearTimeout(pT);try{localStorage.setItem(STK,JSON.stringify({docs:DOCS,base:BASE,sha:SHA,dirty:[...dirty],delq:[...delq]}))}catch(e){toast('Sem espaço para salvar neste aparelho.')}}
 function persist(){clearTimeout(pT);pT=setTimeout(persistNow,200)}
 function ok(){return true}
-function save(id){if(/^idl-/.test(id))LI=null;dirty.add(id);persist();if(GH.token){if(statusS!=='auth')setStatus('sync');clearTimeout(stT);stT=setTimeout(sync,1200)}}
+function save(id){AUTOM=null;if(/^idl-/.test(id))LI=null;dirty.add(id);persist();if(GH.token){if(statusS!=='auth')setStatus('sync');clearTimeout(stT);stT=setTimeout(sync,1200)}}
 const clone=o=>o===undefined?undefined:JSON.parse(JSON.stringify(o));
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 /* three-way merge: base = last version both sides agreed on; local edits win over remote ones on the same field */
@@ -798,8 +808,8 @@ const linkFor=()=>location.origin+location.pathname+'#conectar='+b64u(JSON.strin
 
 /* ---------- ui state ---------- */
 let ui={agMode:'week',agDate:T(),agSel:T(),finM:T().slice(0,7),finF:'all',facSub:'all',trabCol:'todo',vf:'all',vlang:'en',vq:''};
-try{const o=JSON.parse(localStorage.getItem('painel-ui')||'{}');['agMode','finF','facSub','trabCol','vf','vlang'].forEach(k=>{if(typeof o[k]==='string')ui[k]=o[k]})}catch(e){}
-const saveUi=()=>{try{localStorage.setItem('painel-ui',JSON.stringify({agMode:ui.agMode,finF:ui.finF,facSub:ui.facSub,trabCol:ui.trabCol,vf:ui.vf,vlang:ui.vlang}))}catch(e){}};
+try{const o=JSON.parse(localStorage.getItem('painel-ui')||'{}');['agMode','finF','facSub','trabCol','vf','vlang','lastAcc'].forEach(k=>{if(typeof o[k]==='string')ui[k]=o[k]})}catch(e){}
+const saveUi=()=>{try{localStorage.setItem('painel-ui',JSON.stringify({agMode:ui.agMode,finF:ui.finF,facSub:ui.facSub,trabCol:ui.trabCol,vf:ui.vf,vlang:ui.vlang,lastAcc:ui.lastAcc||''}))}catch(e){}};
 const VIEWS=[['hoje','Hoje','home','ink','Hoje'],['agenda','Agenda','cal','ag','Agenda'],['financas','Finanças','wallet','fin','Finanças'],['faculdade','Faculdade','cap','fac','Facul'],['idiomas','Idiomas','globe','lang','Idiomas'],['trabalho','Trabalho','case','trab','Trabalho'],['habitos','Hábitos','target','hab','Hábitos']];
 let view=location.hash.slice(1);if(!VIEWS.some(v=>v[0]===view))view='hoje';
 let needScroll=true,refocus='';
@@ -841,7 +851,8 @@ function rel(due){
   if(n===0)return 'hoje';if(n===1)return 'amanhã';if(n===-1)return 'ontem';
   if(n<0)return 'há '+(-n)+' dias';if(n<7)return WDF[dow(due)];return fShort(due);
 }
-const txMonth=m=>(((DOCS['fin-'+m.slice(0,4)]||{}).tx)||[]).filter(t=>typeof t.d==='string'&&t.d.startsWith(m));
+var AUTOM=null;
+const txMonth=m=>(((DOCS['fin-'+m.slice(0,4)]||{}).tx)||[]).filter(t=>typeof t.d==='string'&&t.d.startsWith(m)).concat(autoTx(m));
 const sums=l=>{let i=0,o=0;for(const t of l)t.k==='in'?i+=+t.v||0:o+=+t.v||0;return{i,o,s:i-o}};
 const invTot=()=>{let ap=0,cur=0;for(const x of inv().items){ap+=+x.applied||0;cur+=+x.current||0}return{ap,cur,g:cur-ap,p:ap?(cur-ap)/ap*100:0}};
 const logOf=id=>{const a=hab().log[id];return Array.isArray(a)?a:[]};
@@ -980,10 +991,11 @@ function nudges(){
     if(B.length&&(!ups.length||dd(ups[0],t)>=7))add('ctold',42,`${ups.length?'Faz '+dd(ups[0],t)+' dias que você não atualiza':'Você ainda não colocou'} os saldos e faturas dos bancos. Bora atualizar para o saldo real ficar certo?`,{l:'Atualizar',a:'gofin'});
     const ct=ctTot(),av=Math.max(0,ct.real-(+ctas().keep||0));
     if(B.length&&ct.known&&av>=100&&inv().items.length)add('avail',38,`Descontando faturas e cheque especial, sobram <b>${R(av)}</b> livres. Que tal investir uma parte?`,{l:'Aportar',a:'apnew'});}
-  {const C=chks(),P=cfPeriods(),lc=C[C.length-1],lp=P[P.length-1];
+  {const C=chks(),P=cfPeriods().filter(p=>!p.b.nb),lc=C[C.length-1],lp=P[P.length-1],A=autoAll()[t.slice(0,7)];
     if(!lc){if(Object.keys(DOCS).some(k=>/^fin-/.test(k)&&(DOCS[k].tx||[]).length))add('cf0',33,`Que tal conferir quanto você tem de verdade agora? Assim eu passo a mostrar o dinheiro que sai sem ser anotado.`,{l:'Conferir saldo',a:'cfnew'})}
-    else{const n=dd(lc.d,t);if(n>=7)add('cfold',44,`Faz ${n} dias da última conferência do saldo. Quanto você tem agora?`,{l:'Conferir saldo',a:'cfnew'});
-      if(lp&&lp.un<-20&&dd(lp.b.d,t)<=10)add('cfleak',58,`Na conferência de ${fShort(lp.b.d)}, <b>${R(-lp.un)}</b> saíram sem ser anotados. Lembra o que foi?`,{l:'Lançar',a:'cfcat',d:{id:lp.b.id}})}}
+    else{const n=dd(lc.d,t);if(n>=7&&!B.length)add('cfold',44,`Faz ${n} dias da última conferência do saldo. Quanto você tem agora?`,{l:'Conferir saldo',a:'cfnew'});
+      if(lp&&lp.un<-20&&dd(lp.b.d,t)<=10)add('cfleak',58,`Na ${perLbl(lp.b)} de ${fShort(lp.b.d)}, <b>${R(-lp.un)}</b> saíram sem detalhe e já contam como saída. Lembra o que foi?`,{l:'Detalhar',a:'cfcat',d:{id:lp.b.id}});
+      if(A&&A.un>=50)add('auin',40,`Entraram <b>${R(A.un)}</b> nos bancos sem lançamento este mês. Foi salário ou Pix?`,{l:'Ver',a:'gofin'})}}
   const otd=oldTodos();if(otd.length)add('otd',54,`Ficou pendente${dd(otd[0].d,t)===1?' de ontem':''}: <b>${h(otd[0].t)}</b>. Traz para hoje?`,{l:'Para hoje',a:'todomv',d:{id:otd[0].id}});
   {const all=eventsOn(t);if(all.length>=2&&all.every(e=>evDone(e,t)))add('agok',53,`Agenda de hoje toda concluída. Dia bem aproveitado!`)}
   if(hr>=5&&nx&&mins(nx.s)-nm<=120)add('prox',91,`Daqui a <b>${minTxt(mins(nx.s)-nm)}</b>: ${h(nx.t)} (${h(nx.s)}).`,{l:'Ver',a:'evopen',d:{id:nx.id,day:t}});
@@ -1134,7 +1146,7 @@ const findBk=id=>ctas().banks.find(b=>b&&b.id===id);
 const upTxt=b=>!b.up?'sem valores ainda':b.up===T()?'atualizado hoje':dd(b.up,T())===1?'atualizado ontem':'atualizado há '+dd(b.up,T())+' dias';
 /* um lançamento com conta/cartão mexe no saldo ou na fatura desse banco */
 function txEffect(tx,sg){
-  if(!tx||!tx.acc)return false;const b=findBk(tx.acc);if(!b)return false;const v=(+tx.v||0)*sg;
+  if(!tx||!tx.acc||tx.rc)return false;const b=findBk(tx.acc);if(!b)return false;if(b.tu&&typeof tx.d==='string'&&tx.d<b.tu)return false;const v=(+tx.v||0)*sg;
   if(tx.via==='c'){if(!num(b.fat))return false;b.fat=r2(b.fat+(tx.k==='in'?-v:v))}
   else{if(!num(b.bal))return false;b.bal=r2(b.bal+(tx.k==='in'?v:-v))}
   return true;
@@ -1166,8 +1178,8 @@ function contasHTML(){
   return `<section class="card cthero"><div class="ctmain"><span class="mu">Saldo real agora</span><b class="big ${t.real<0?'neg':''}">${R(t.real)}</b><small class="mu">${R(t.pos)} nas contas${t.neg>0?' − '+R(t.neg)+' de cheque especial':''} − ${R(t.fat)} de faturas</small>
     <div class="ctav"><span>Disponível para investir</span><b class="${avail>0?'pos':''}">${R(avail)}</b><small class="mu">${keep?`mantendo ${R(keep)} na conta · `:''}<button class="lnk" data-act="ctkeep">${keep?'mudar':'definir quanto manter na conta'}</button></small>${avail>0&&inv().items.length?`<button class="btn sm" data-act="apnew">${ic('plus')}Aportar</button>`:''}</div></div>
     <div class="ctwf"><h4>Como chegamos nesse número</h4>${ctWaterfall(t)}${fatB.length>1?`<h4 style="margin-top:14px">Faturas por banco</h4>${segbar(fatB.map(b=>({name:b.name,v:b.fat,c:bkCol(b)})),R)}`:''}</div></section>
-  ${confHTML()}
   <div class="banks">${B.map(bankCard).join('')}<button class="bkadd" data-act="bknew">${ic('plus')}Adicionar banco</button></div>
+  ${confHTML()}
   ${hist.length>=2?`<section class="card" style="margin-bottom:16px"><header><h3>Saldo real ao longo do tempo</h3></header>${fig({type:'line',color:'var(--fin)',allowNeg:true,pts:hist.map(x=>({t:pd(x.d).getTime(),v:+x.real||0,lab:pd(x.d).getDate()+' '+MO[pd(x.d).getMonth()]})),fmt:kfmt,label:'Saldo real ao longo do tempo',tip:i=>`<b>${R(hist[i].real)}</b><span>${fShort(hist[i].d)}</span>`+tipRow('var(--fin)','Em conta',R(hist[i].bal))+tipRow('var(--c2)','Faturas',R(hist[i].fat))},190)}</section>`:''}
   ${C.ops.length?`<details class="card ctops" style="margin-bottom:16px"><summary>Últimas movimentações das contas</summary><ul>${C.ops.slice(-12).reverse().map(o=>`<li><span class="mu">${fShort(o.d)}</span> ${h(o.t)}</li>`).join('')}</ul></details>`:''}
   <h2 class="sect">Mês a mês</h2>`;
@@ -1180,7 +1192,7 @@ function bkForm(id){
   <label class="tog"><input type="checkbox" name="hasod" ${hod?'checked':''}> Este banco tem cheque especial</label>
   <div class="fld"><span class="lbl">Saldo em conta agora</span><div class="opts f-sg" style="margin-bottom:6px">${[['pos','Positivo','var(--fin)'],['neg','Negativo (cheque especial)','var(--bad)']].map(([v,n,cl])=>`<label class="opt" style="--c:${cl}"><input type="radio" name="sg" value="${v}" ${(bal!==null&&bal<0?'neg':'pos')===v?'checked':''}><span>${n}</span></label>`).join('')}</div><input type="text" inputmode="decimal" name="bal" value="${bal===null?'':mfmt(Math.abs(bal))}" placeholder="0,00" autocomplete="off" aria-label="Saldo em conta"></div>
   <label class="fld"><span>Fatura do cartão agora (quanto você já gastou)</span><input type="text" inputmode="decimal" name="fat" value="${fat===null?'':mfmt(fat)}" placeholder="0,00 — deixe vazio se não usa o cartão" autocomplete="off"></label>
-  <p class="hint">Copie os números do app do banco. Quando você lança um gasto escolhendo este cartão ou conta, o painel já soma aqui sozinho; ao atualizar, vale o número que você digitar.</p>
+  <p class="hint">Copie os números do app do banco. Se a fatura ou o saldo mudarem e a diferença não estiver lançada, ela entra sozinha como saída do mês (no cartão ou na conta). Pagar a fatura ou transferir entre suas contas não conta como gasto.</p>
   <details class="how"><summary>Limites, datas e cor</summary>
   <div class="row2"><label class="fld f-od"><span>Limite do cheque especial</span><input type="text" inputmode="decimal" name="od" value="${b&&+b.od?mfmt(b.od):''}" placeholder="opcional"></label><label class="fld"><span>Limite do cartão</span><input type="text" inputmode="decimal" name="lim" value="${b&&+b.lim?mfmt(b.lim):''}" placeholder="opcional"></label></div>
   <div class="row2"><label class="fld"><span>Fatura fecha dia</span><input type="text" inputmode="numeric" name="fech" value="${b&&+b.fech?+b.fech:''}" placeholder="ex.: 3"></label><label class="fld"><span>Fatura vence dia</span><input type="text" inputmode="numeric" name="venc" value="${b&&+b.venc?+b.venc:''}" placeholder="ex.: 10"></label></div>
@@ -1205,7 +1217,7 @@ function bkTrfForm(id){
   <div class="acts"><button type="button" class="btn ghost" data-act="mclose">Cancelar</button><button class="btn">Transferir</button></div></form>`);
 }
 
-/* ---------- conferência de saldo: o que você tem de verdade x o que os lançamentos dizem ---------- */
+/* ---------- conferência de saldo + saídas automáticas: o que mudou nos bancos e não foi lançado vira saída do mês ---------- */
 const tsOf=id=>{const s=String(id||'');const n=parseInt(s.slice(0,-5),36);return isFinite(n)?n:0};
 const chks=()=>(Array.isArray(ctas().chk)?ctas().chk:[]).filter(c=>c&&typeof c.d==='string'&&num(c.real)).sort((a,b)=>a.d.localeCompare(b.d)||a.ts-b.ts);
 function inPer(d,ts,a,b){const af=!a||d>a.d||(d===a.d&&ts>a.ts),bf=!b||d<b.d||(d===b.d&&ts<=b.ts);return af&&bf}
@@ -1215,50 +1227,100 @@ function cfFlows(a,b){
   for(const x of (inv().ap||[])){if(!x||typeof x.d!=='string')continue;if(inPer(x.d,tsOf(x.id),a,b))ap+=+x.v||0}
   return{i,o,ap,n,net:i-o-ap};
 }
-const cfAdj=c=>{let s=0;for(const k of Object.keys(DOCS))if(/^fin-\d{4}$/.test(k))for(const x of (DOCS[k].tx||[]))if(x&&x.rc===c.id)s+=(x.k==='in'?1:-1)*(+x.v||0);return s};
-function cfPeriods(){const C=chks(),out=[];for(let k=1;k<C.length;k++){const a=C[k-1],b=C[k],f=cfFlows(a,b),exp=a.real+f.net,diff=b.real-exp,adj=cfAdj(b);out.push({a,b,f,exp,diff,adj,un:r2(diff-adj)})}return out}
+function cfPeriods(){
+  const C=chks();if(C.length<2)return[];
+  const P=C.slice(1).map((b,k)=>({a:C[k],b,f:{i:0,o:0,ap:0,n:0},adj:0})),byId={};P.forEach(p=>byId[p.b.id]=p);
+  const at=(d,ts)=>{let lo=0,hi=C.length;while(lo<hi){const md=(lo+hi)>>1,c=C[md];if(c.d>d||(c.d===d&&c.ts>=ts))hi=md;else lo=md+1}return lo};
+  for(const k of Object.keys(DOCS))if(/^fin-\d{4}$/.test(k))for(const x of (DOCS[k].tx||[])){if(!x||typeof x.d!=='string')continue;const v=+x.v||0;
+    if(x.rc){const p=byId[x.rc];if(p)p.adj+=(x.k==='in'?1:-1)*v;continue}
+    const j=at(x.d,tsOf(x.id));if(j<1||j>=C.length)continue;const f=P[j-1].f;f.n++;if(x.k==='in')f.i+=v;else f.o+=v}
+  for(const x of (inv().ap||[])){if(!x||typeof x.d!=='string')continue;const j=at(x.d,tsOf(x.id));if(j<1||j>=C.length)continue;P[j-1].f.ap+=+x.v||0}
+  for(const p of P){p.f.net=p.f.i-p.f.o-p.f.ap;p.exp=p.a.real+p.f.net;p.diff=r2(p.b.real-p.exp);p.un=p.b.nb?0:r2(p.diff-p.adj)}
+  return P;
+}
+const cfAdj=c=>{const p=cfPeriods().find(x=>x.b.id===c.id);return p?p.adj:0};
+/* registra um ponto de conferência (atualização de banco ou conferência) */
+function ckAdd(m,o={}){
+  const C=ctas();if(!Array.isArray(C.chk))C.chk=[];const now=Date.now(),t=ctTot();
+  if(!chks().length&&o.pre!=null&&isFinite(o.pre)&&!o.nb)C.chk.push({id:nid(),d:T(),ts:now-1,real:r2(o.pre),bal:0,fat:0,m:'base',nb:1});
+  const c={id:nid(),d:T(),ts:now,real:r2(o.real!=null?o.real:t.real),bal:r2(o.bal!=null?o.bal:t.bal),fat:r2(o.fat!=null?o.fat:t.fat),m};
+  if(o.nb)c.nb=1;if(o.w)c.w=String(o.w).slice(0,40);
+  if(o.cg){const g={};for(const k in o.cg)if(+o.cg[k]>0)g[k]=r2(+o.cg[k]);if(Object.keys(g).length)c.cg=g}
+  C.chk.push(c);if(C.chk.length>400)C.chk.splice(0,C.chk.length-400);AUTOM=null;return c;
+}
+/* saídas automáticas por mês: soma das diferenças não lançadas; a parte que é crescimento de fatura vai para o cartão */
+function autoAll(){
+  if(AUTOM)return AUTOM;const byM={};
+  for(const p of cfPeriods()){if(p.b.nb)continue;const m=p.b.d.slice(0,7),o=byM[m]||(byM[m]={un:0,cg:{},d:p.b.d,P:[]});o.un+=p.un;o.P.push(p);if(p.b.d>o.d)o.d=p.b.d;
+    const g=p.b.cg||{},gT=Object.values(g).reduce((a,v)=>a+(+v||0),0),cp=Math.min(Math.max(0,-p.un),gT);if(cp>0)for(const k in g)o.cg[k]=(o.cg[k]||0)+cp*(+g[k]||0)/gT}
+  const out={},hasB=ctas().banks.some(Boolean);
+  for(const m in byM){const o=byM[m],L=[],un=r2(o.un);let card=0;
+    if(un<=-1){const tot=-un,cgT=Object.values(o.cg).reduce((a,v)=>a+v,0);card=r2(Math.min(tot,cgT));
+      if(card>=0.01)for(const [k,v] of Object.entries(o.cg)){if(!(v>0))continue;const b=findBk(k),nm=b?b.name:'cartão',val=r2(card*v/cgT);if(val<0.01)continue;const cat='Cartão '+nm;AUCOL[cat]=b?bkCol(b):'var(--c8)';L.push({id:'au-'+m+'-c-'+k,k:'out',v:val,d:o.d,desc:'Gastos no cartão '+nm,cat,au:'c'})}
+      const rest=r2(tot-card);if(rest>=0.01)L.push({id:'au-'+m+'-a',k:'out',v:rest,d:o.d,desc:hasB?'Gastos na conta e cheque especial':'Gastos sem detalhe',cat:hasB?'Conta e cheque especial':'Sem detalhe',au:'a'});
+    }else if(un>=1)L.push({id:'au-'+m+'-i',k:'in',v:un,d:o.d,desc:'Entrou sem lançamento',cat:'Sem detalhe',au:'i'});
+    out[m]={L,P:o.P,un,card}}
+  return AUTOM=out;
+}
+const autoTx=m=>(autoAll()[m]||{L:[]}).L;
+const autoOut=m=>autoTx(m).filter(x=>x.k!=='in').reduce((a,x)=>a+x.v,0);
+const perLbl=b=>b.m==='upd'?`atualização${b.w?' do '+h(b.w):''}`:'conferência';
 function cfWf(start,f,exp,real){
-  const rows=[[`Conferido em ${fShort(start.d)}`,0,start.real,'var(--gray)','=']];let acc=start.real;
+  const rows=[[`${start.m==='upd'?'Atualizado':'Conferido'} em ${fShort(start.d)}`,0,start.real,'var(--gray)','=']];let acc=start.real;
   if(f.i)rows.push(['Entradas lançadas',acc,acc+=f.i,'var(--fin)','+']);
   if(f.o)rows.push(['Saídas lançadas',acc-f.o,acc,'var(--trab)','−']),acc-=f.o;
   if(f.ap)rows.push([f.ap>0?'Investido':'Resgatado',f.ap>0?acc-f.ap:acc,f.ap>0?acc:acc-f.ap,'var(--c1)',f.ap>0?'−':'+']),acc-=f.ap;
   rows.push(['Esperado pelos lançamentos',Math.min(0,exp),Math.max(0,exp),'var(--ink)','=']);
-  if(real!==null)rows.push(['Você informou',Math.min(0,real),Math.max(0,real),real-exp<-0.5?'var(--bad)':'var(--fin)','=']);
+  if(real!==null)rows.push(['Nos bancos',Math.min(0,real),Math.max(0,real),real-exp<-0.5?'var(--bad)':'var(--fin)','=']);
   const lo=Math.min(0,...rows.map(r=>Math.min(r[1],r[2]))),hi=Math.max(1,...rows.map(r=>Math.max(r[1],r[2]))),sc=v=>(v-lo)/(hi-lo)*100;
   return `<div class="wf">${rows.map(([n,a,b,c,sg])=>{const v=sg==='='?(a<0?a:b):Math.abs(b-a);return `<div class="wfr ${n==='Esperado pelos lançamentos'?'tot':''}"><span>${n}</span><div class="wft">${lo<0?`<i class="wf0" style="left:${sc(0).toFixed(2)}%"></i>`:''}<i class="wfb" style="left:${sc(Math.min(a,b)).toFixed(2)}%;width:${Math.max(.6,sc(Math.max(a,b))-sc(Math.min(a,b))).toFixed(2)}%;--c:${c}" data-tip="${h(`<b>${R(v)}</b><span>${n}</span>`)}"></i></div><b class="${sg==='−'?'neg':''}">${sg==='−'?'− ':sg==='+'?'+ ':''}${R(v)}</b></div>`}).join('')}</div>`;
 }
-const unTxt=u=>Math.abs(u)<1?'Bateu! Tudo o que saiu foi anotado.':u<0?`<b class="neg">${R(-u)}</b> saíram sem ser anotados`:`<b class="pos">${R(u)}</b> a mais do que o esperado`;
+const unTxt=u=>Math.abs(u)<1?'Bateu! Tudo o que saiu estava lançado.':u<0?`<b class="neg">${R(-u)}</b> saíram sem detalhe e já contam como saída do mês`:`<b class="pos">${R(u)}</b> a mais do que o esperado`;
+function autoMini(m){
+  const A=autoAll()[m];if(!A||!A.L.length)return '';const out=A.L.filter(x=>x.k!=='in'),tot=out.reduce((a,x)=>a+x.v,0),inn=A.L.find(x=>x.k==='in');
+  return `<div class="aum"><div class="aumh"><span>Em ${MOF[pd(m+'-01').getMonth()]}</span><b>${R(tot)}</b></div>${out.length?segbar(out.map(x=>({name:x.cat,v:x.v,c:catCol('out',x.cat)})),R):''}${inn?`<p class="hint" style="margin:6px 0 0">E <b class="pos">${R(inn.v)}</b> entraram sem lançamento (salário? Pix?).</p>`:''}<button class="lnk" data-act="auopen" data-m="${m}">Como calculei</button></div>`;
+}
 function confHTML(){
-  const C=chks(),P=cfPeriods(),last=C[C.length-1];
-  let body='';
-  if(!last)body=`<p class="mu" style="margin:0">Diga quanto você realmente tem agora, somando todos os bancos e descontando as faturas. Na próxima conferência, o painel compara com tudo o que você lançou no meio do caminho e mostra quanto saiu sem anotar.</p>`;
+  const C=chks(),P=cfPeriods().filter(p=>!p.b.nb),last=C[C.length-1],CF=C.filter(c=>c.m!=='upd'&&c.m!=='base');let body='';
+  if(!last)body=`<p class="mu" style="margin:0">Atualize a fatura ou o saldo de um banco, ou toque em <b style="color:var(--ink)">Conferir agora</b>. A partir daí, o que mudar nos bancos sem estar lançado entra sozinho como saída do mês: no cartão ou na conta (débito, Pix, cheque especial). Pagamento de fatura e transferência entre suas contas não contam como gasto.</p>`;
   else{
+    body+=autoMini(T().slice(0,7));
     const live=cfFlows(last,null),expNow=last.real+live.net,lp=P[P.length-1];
-    if(lp)body+=`<div class="cfres ${lp.un<-0.5?'bad':lp.un>0.5?'up':'ok'}"><span class="mu">Última conferência · ${fShort(lp.b.d)}</span><p>${unTxt(lp.un)}${Math.abs(lp.un)>=1?` entre ${fShort(lp.a.d)} e ${fShort(lp.b.d)}.`:''}</p>${lp.adj?`<small class="mu">${R(Math.abs(lp.adj))} já lançados como ajuste.</small>`:''}
-      ${Math.abs(lp.un)>=1?`<div class="opts"><button class="btn sm" data-act="cfadj" data-id="${h(lp.b.id)}">Lançar como ${lp.un<0?'gasto':'entrada'} não anotad${lp.un<0?'o':'a'}</button><button class="btn sm ghost" data-act="cfcat" data-id="${h(lp.b.id)}">Lançar com categoria…</button></div><p class="hint" style="margin:8px 0 0">Lembrou o que foi? Lance com a data em que aconteceu (entre ${fShort(lp.a.d)} e ${fShort(lp.b.d)}) e a diferença diminui sozinha.</p>`:''}</div>
-      <details class="how" style="margin-top:12px"><summary>Ver a conta dessa conferência</summary>${cfWf(lp.a,lp.f,lp.exp,lp.b.real)}</details>`;
-    body+=`<div class="cfnow"><h4>Desde a última conferência (${fShort(last.d)})</h4>${cfWf(last,live,expNow,null)}<p class="mu" style="margin:8px 0 0;font-size:14px">Se tudo foi anotado, você deveria ter <b style="color:var(--ink)">${R(expNow)}</b> agora. Confira para ver se bate.</p></div>`;
-    if(P.length>=2){const mx=Math.max(1,...P.map(p=>Math.abs(p.un)));body+=`<div class="cfhist"><h4>Diferença em cada conferência</h4>${P.slice(-8).reverse().map(p=>`<div class="cfr"><span>${fShort(p.b.d)}</span><div class="cfb">${p.un<0?`<i class="l" style="width:${(Math.abs(p.un)/mx*50).toFixed(1)}%" data-tip="${h(`<b>${R(-p.un)} sem anotar</b><span>${fShort(p.a.d)} a ${fShort(p.b.d)}</span>`)}"></i>`:''}${p.un>0?`<i class="r" style="width:${(p.un/mx*50).toFixed(1)}%" data-tip="${h(`<b>${R(p.un)} a mais</b><span>${fShort(p.a.d)} a ${fShort(p.b.d)}</span>`)}"></i>`:''}<i class="z"></i></div><b class="${p.un<-0.5?'neg':p.un>0.5?'pos':''}">${Math.abs(p.un)<1?'bateu':(p.un<0?'− ':'+ ')+R(Math.abs(p.un))}</b></div>`).join('')}<p class="hint" style="margin:6px 0 0">Total sem anotar desde ${fShort(C[0].d)}: <b class="neg">${R(-P.reduce((a,p)=>a+Math.min(0,p.un),0))}</b></p></div>`}
+    if(lp)body+=`<div class="cfres ${lp.un<-0.5?'bad':lp.un>0.5?'up':'ok'}"><span class="mu">Última ${perLbl(lp.b)} · ${fShort(lp.b.d)}</span><p>${unTxt(lp.un)}${Math.abs(lp.un)>=1&&lp.un<0?'.':''}</p>${lp.adj?`<small class="mu">${R(Math.abs(lp.adj))} já detalhados.</small>`:''}
+      ${lp.un>=1?`<p class="hint" style="margin:4px 0 0">Foi pagamento de fatura ou transferência? Atualize também a conta de onde saiu o dinheiro e a diferença some. Se foi salário ou Pix recebido, lance a entrada.</p>`:''}
+      ${Math.abs(lp.un)>=1?`<div class="opts"><button class="btn sm ghost" data-act="cfcat" data-id="${h(lp.b.id)}">${lp.un<0?'Detalhar com categoria…':'Lançar entrada…'}</button></div>${lp.un<0?`<p class="hint" style="margin:8px 0 0">Lembrou o que foi? Lance com a data em que aconteceu (${lp.a.d===lp.b.d?'em '+fShort(lp.b.d):'entre '+fShort(lp.a.d)+' e '+fShort(lp.b.d)}) e a saída automática diminui sozinha.</p>`:''}`:''}</div>
+      <details class="how" style="margin-top:12px"><summary>Ver a conta</summary>${cfWf(lp.a,lp.f,lp.exp,lp.b.real)}</details>`;
+    body+=`<div class="cfnow"><h4>Desde a última ${last.m==='upd'?'atualização':'conferência'} (${fShort(last.d)})</h4>${cfWf(last,live,expNow,null)}<p class="mu" style="margin:8px 0 0;font-size:14px">Se tudo foi lançado, você deveria ter <b style="color:var(--ink)">${R(expNow)}</b> agora. Confira para ver se bate.</p></div>`;
+    const PH=P.filter(p=>Math.abs(p.un)>=1||p.b.m!=='upd');
+    if(PH.length>=2){const mx=Math.max(1,...PH.map(p=>Math.abs(p.un)));body+=`<div class="cfhist"><h4>Sem detalhe em cada atualização</h4>${PH.slice(-8).reverse().map(p=>`<div class="cfr"><span>${fShort(p.b.d)}</span><div class="cfb">${p.un<0?`<i class="l" style="width:${(Math.abs(p.un)/mx*50).toFixed(1)}%" data-tip="${h(`<b>${R(-p.un)} sem detalhe</b><span>${perLbl(p.b)} · ${fShort(p.b.d)}</span>`)}"></i>`:''}${p.un>0?`<i class="r" style="width:${(p.un/mx*50).toFixed(1)}%" data-tip="${h(`<b>${R(p.un)} a mais</b><span>${perLbl(p.b)} · ${fShort(p.b.d)}</span>`)}"></i>`:''}<i class="z"></i></div><b class="${p.un<-0.5?'neg':p.un>0.5?'pos':''}">${Math.abs(p.un)<1?'bateu':(p.un<0?'− ':'+ ')+R(Math.abs(p.un))}</b></div>`).join('')}</div>`}
   }
-  return `<section class="card conf"><header><h3>Conferência do saldo</h3><button class="btn sm" data-act="cfnew">${ic('check')}Conferir agora</button></header>${body}
-  ${C.length?`<details class="ctops" style="padding:0;margin-top:10px"><summary>Conferências anteriores (${C.length})</summary><ul>${C.slice(-10).reverse().map(c=>`<li><span class="mu">${fShort(c.d)}</span> ${R(c.real)} <button class="lnk" data-act="cfdel" data-id="${h(c.id)}" aria-label="Apagar conferência de ${fShort(c.d)}">apagar</button></li>`).join('')}</ul></details>`:''}</section>`;
+  return `<section class="card conf"><header><h3>Saídas automáticas</h3><button class="btn sm" data-act="cfnew">${ic('check')}Conferir agora</button></header>${body}
+  ${CF.length?`<details class="ctops" style="padding:0;margin-top:10px"><summary>Conferências (${CF.length})</summary><ul>${CF.slice(-10).reverse().map(c=>`<li><span class="mu">${fShort(c.d)}</span> ${R(c.real)} <button class="lnk" data-act="cfdel" data-id="${h(c.id)}" aria-label="Apagar conferência de ${fShort(c.d)}">apagar</button></li>`).join('')}</ul></details>`:''}</section>`;
+}
+function auModal(m){
+  const A=autoAll()[m],mn=MOF[pd(m+'-01').getMonth()];if(!A)return;
+  const P=A.P.filter(p=>Math.abs(p.un)>=1),neg=[...P].reverse().find(p=>p.un<0),pos=[...P].reverse().find(p=>p.un>0);
+  open(`<h2>Saídas automáticas de ${mn}</h2><p class="mu" style="margin-top:-6px">Cada vez que você atualiza um banco, comparo o saldo total (contas − faturas) com o que estava lançado. O que mudou sem lançamento entra aqui. A parte que foi a fatura subindo fica no cartão; o resto fica na conta (débito, Pix, cheque especial).</p>
+  ${A.L.map(x=>`<div class="cbar"><span><i class="dot" style="--c:${catCol(x.k,x.cat)}"></i>${h(x.desc)}</span><b class="${x.k==='in'?'pos':''}">${x.k==='in'?'+ ':''}${R(x.v)}</b></div>`).join('')||'<p class="mu">Nada sem detalhe neste mês.</p>'}
+  ${P.length?`<h4 style="margin:14px 0 6px;font-size:14px;color:var(--mu)">Atualizações com diferença</h4><ul class="aul">${P.slice(-12).reverse().map(p=>`<li><span>${cap(perLbl(p.b))} · ${fShort(p.b.d)}</span><b class="${p.un<0?'neg':'pos'}">${p.un<0?'− ':'+ '}${R(Math.abs(p.un))}</b></li>`).join('')}</ul>`:''}
+  <p class="hint">Pagamento de fatura e transferência entre suas contas não mudam o saldo total, então não contam como gasto. Se lembrar de um gasto, lance com a data certa e a parte automática diminui.</p>
+  <div class="acts">${neg?`<button type="button" class="btn ghost" data-act="cfcat" data-id="${h(neg.b.id)}">Detalhar com categoria…</button>`:pos?`<button type="button" class="btn ghost" data-act="cfcat" data-id="${h(pos.b.id)}">Lançar entrada…</button>`:''}<button type="button" class="btn" data-act="mclose">Fechar</button></div>`);
 }
 function cfForm(){
   const B=ctas().banks.filter(Boolean),t=ctTot();
-  open(`<form data-form="cf" data-m="${B.length?'bank':'total'}"><h2>Quanto você tem agora?</h2><p class="mu" style="margin-top:-6px">Abra os apps dos bancos e digite o que aparece lá agora, sem olhar o que está no painel.</p>
-  ${B.length?`<div class="opts" style="margin-bottom:14px">${[['bank','Banco por banco'],['total','Total de uma vez']].map(([v,n],i)=>`<label class="opt"><input type="radio" name="m" value="${v}" ${i===0?'checked':''}><span>${n}</span></label>`).join('')}</div>`:''}
-  <div class="cf-total"><div class="fld"><span class="lbl">Somando todas as contas, quanto você tem?</span><div class="opts" style="margin-bottom:6px">${[['pos','Positivo','var(--fin)'],['neg','Negativo','var(--bad)']].map(([v,n,c])=>`<label class="opt" style="--c:${c}"><input type="radio" name="tsg" value="${v}" ${v==='pos'?'checked':''}><span>${n}</span></label>`).join('')}</div><input type="text" inputmode="decimal" name="tc" placeholder="0,00" autocomplete="off" aria-label="Total nas contas"></div>
-  <label class="fld"><span>Somando as faturas dos cartões, quanto você deve?</span><input type="text" inputmode="decimal" name="tf" value="${t.fat?mfmt(t.fat):''}" placeholder="0,00" autocomplete="off"></label></div>
-  ${B.length?`<div class="cf-bank">${B.map(b=>`<fieldset class="cfbk" style="--bk:${bkCol(b)}"><legend><i class="bkd"></i>${h(b.name)}</legend>${b.hasOd?`<div class="opts cfsg" role="radiogroup" aria-label="Saldo da conta ${h(b.name)}">${[['pos','Conta positiva','var(--fin)'],['neg','No cheque especial','var(--bad)']].map(([v,n,c])=>`<label class="opt" style="--c:${c}"><input type="radio" name="s_${h(b.id)}" value="${v}" ${(v==='neg')===(num(b.bal)&&b.bal<0)?'checked':''}><span>${n}</span></label>`).join('')}</div>`:''}<div class="row2"><div class="fld"><span>Conta</span><input type="text" inputmode="decimal" name="b_${h(b.id)}" value="${num(b.bal)?mfmt(Math.abs(b.bal)):''}" placeholder="0,00" autocomplete="off"></div><label class="fld"><span>Fatura</span><input type="text" inputmode="decimal" name="f_${h(b.id)}" value="${num(b.fat)?mfmt(b.fat):''}" placeholder="0,00" autocomplete="off"></label></div></fieldset>`).join('')}<p class="hint">Os números já vêm com o que está registrado; troque pelo que o app do banco mostra. Os cartões dos bancos também são atualizados.</p></div>`:''}
+  open(`<form data-form="cf" data-m="${B.length?'bank':'total'}"><h2>Quanto você tem agora?</h2><p class="mu" style="margin-top:-6px">Abra os apps dos bancos e digite o que aparece lá agora.</p>
+  ${B.length?'':`<div class="cf-total"><div class="fld"><span class="lbl">Somando todas as contas, quanto você tem?</span><div class="opts" style="margin-bottom:6px">${[['pos','Positivo','var(--fin)'],['neg','Negativo','var(--bad)']].map(([v,n,c])=>`<label class="opt" style="--c:${c}"><input type="radio" name="tsg" value="${v}" ${v==='pos'?'checked':''}><span>${n}</span></label>`).join('')}</div><input type="text" inputmode="decimal" name="tc" placeholder="0,00" autocomplete="off" aria-label="Total nas contas"></div>
+  <label class="fld"><span>Somando as faturas dos cartões, quanto você deve?</span><input type="text" inputmode="decimal" name="tf" value="${t.fat?mfmt(t.fat):''}" placeholder="0,00" autocomplete="off"></label></div>`}
+  ${B.length?`<div class="cf-bank">${B.map(b=>`<fieldset class="cfbk" style="--bk:${bkCol(b)}"><legend><i class="bkd"></i>${h(b.name)}</legend>${b.hasOd?`<div class="opts cfsg" role="radiogroup" aria-label="Saldo da conta ${h(b.name)}">${[['pos','Conta positiva','var(--fin)'],['neg','No cheque especial','var(--bad)']].map(([v,n,c])=>`<label class="opt" style="--c:${c}"><input type="radio" name="s_${h(b.id)}" value="${v}" ${(v==='neg')===(num(b.bal)&&b.bal<0)?'checked':''}><span>${n}</span></label>`).join('')}</div>`:''}<div class="row2"><div class="fld"><span>Conta</span><input type="text" inputmode="decimal" name="b_${h(b.id)}" value="${num(b.bal)?mfmt(Math.abs(b.bal)):''}" placeholder="0,00" autocomplete="off" aria-label="Conta ${h(b.name)}"></div><label class="fld"><span>Fatura</span><input type="text" inputmode="decimal" name="f_${h(b.id)}" value="${num(b.fat)?mfmt(b.fat):''}" placeholder="0,00" autocomplete="off"></label></div></fieldset>`).join('')}<p class="hint">Os números já vêm com o que está registrado; troque pelo que o app do banco mostra.</p></div>`:''}
   <div class="acts"><button type="button" class="btn ghost" data-act="mclose">Cancelar</button><button class="btn">Conferir</button></div></form>`);
 }
 function cfResult(c){
-  const C=chks(),i=C.findIndex(x=>x.id===c.id),a=i>0?C[i-1]:null;
-  if(!a)return open(`<h2>Primeira conferência salva</h2><p class="mu" style="margin-top:-6px">Você tem <b style="color:var(--ink)">${R(c.real)}</b> agora (contas menos faturas). A partir daqui, tudo o que você lançar entra na conta; na próxima conferência eu mostro se sobrou ou faltou dinheiro.</p><div class="acts"><button type="button" class="btn" data-act="mclose">Entendi</button></div>`);
-  const f=cfFlows(a,c),exp=a.real+f.net,un=r2(c.real-exp-cfAdj(c));
-  open(`<h2>${Math.abs(un)<1?'Bateu!':un<0?'Saiu dinheiro sem anotar':'Sobrou mais do que o esperado'}</h2><p class="mu" style="margin-top:-6px">${Math.abs(un)<1?`Desde ${fShort(a.d)}, tudo o que entrou e saiu foi anotado. Mandou bem.`:un<0?`Desde ${fShort(a.d)}, <b class="neg">${R(-un)}</b> saíram sem estar nos lançamentos (${f.n} lançamentos no período).`:`Desde ${fShort(a.d)}, você tem <b class="pos">${R(un)}</b> a mais: pode ser uma entrada não anotada ou um gasto lançado em dobro.`}</p>
-  ${cfWf(a,f,exp,c.real)}
-  <div class="acts" style="margin-top:16px">${Math.abs(un)>=1?`<button type="button" class="btn ghost" data-act="cfcat" data-id="${h(c.id)}">Lançar com categoria…</button><button type="button" class="btn" data-act="cfadj" data-id="${h(c.id)}">Lançar ${un<0?'gasto':'entrada'} não anotad${un<0?'o':'a'}</button>`:''}<button type="button" class="btn ${Math.abs(un)>=1?'ghost':''}" data-act="mclose">${Math.abs(un)>=1?'Depois':'Fechar'}</button></div>`);
+  const P=cfPeriods(),p=P.find(x=>x.b.id===c.id);
+  if(!p)return open(`<h2>Primeira conferência salva</h2><p class="mu" style="margin-top:-6px">Você tem <b style="color:var(--ink)">${R(c.real)}</b> agora (contas menos faturas). A partir daqui, o que mudar sem estar lançado entra sozinho como saída do mês.</p><div class="acts"><button type="button" class="btn" data-act="mclose">Entendi</button></div>`);
+  const un=p.un,a=p.a;
+  open(`<h2>${Math.abs(un)<1?'Bateu!':un<0?'Saiu dinheiro sem detalhe':'Sobrou mais do que o esperado'}</h2><p class="mu" style="margin-top:-6px">${Math.abs(un)<1?`Desde ${fShort(a.d)}, tudo o que entrou e saiu estava lançado.`:un<0?`Desde ${fShort(a.d)}, <b class="neg">${R(-un)}</b> saíram sem estar lançados. Já entram como saída automática do mês.`:`Desde ${fShort(a.d)}, você tem <b class="pos">${R(un)}</b> a mais: pode ser uma entrada não lançada ou um gasto lançado em dobro.`}</p>
+  ${cfWf(a,p.f,p.exp,c.real)}
+  <div class="acts" style="margin-top:16px">${Math.abs(un)>=1?`<button type="button" class="btn ghost" data-act="cfcat" data-id="${h(c.id)}">${un<0?'Detalhar com categoria…':'Lançar entrada…'}</button>`:''}<button type="button" class="btn" data-act="mclose">${Math.abs(un)>=1?'Ok':'Fechar'}</button></div>`);
 }
 
 VR.financas=()=>{
@@ -1270,12 +1332,13 @@ VR.financas=()=>{
   const fl=list.filter(x=>ui.finF==='all'||(ui.finF==='in'?x.k==='in':x.k!=='in')).sort((a,b)=>b.d.localeCompare(a.d));
   let txh='',last='';
   for(const x of fl){if(x.d!==last){last=x.d;txh+=`<div class="txd">${cap(fShort(x.d))}</div>`}
+    if(x.au){txh+=`<button class="tx au" data-act="auopen" data-m="${m}"><span class="ti" style="--c:${catCol(x.k,x.cat)}">${h(x.cat.charAt(0))}</span><span class="txm"><b>${h(x.desc)}</b><span><i class="atag">automático</i>pelas atualizações dos bancos</span></span><span class="tv ${x.k==='in'?'in':''}">${x.k==='in'?'+ ':'− '}${R(x.v)}</span></button>`;continue}
     txh+=`<button class="tx" data-act="txopen" data-id="${h(x.id)}"><span class="ti" style="--c:${catCol(x.k,x.cat)}">${h((x.cat||'?').charAt(0))}</span><span class="txm"><b>${h(x.desc||x.cat||'Sem descrição')}</b><span>${h(x.cat||'')}${x.acc&&accName(x)?' · '+h(accName(x)):''}</span></span><span class="tv ${x.k==='in'?'in':''}">${x.k==='in'?'+ ':'− '}${R(x.v)}</span></button>`}
   const items=inv().items,byT={};items.forEach(x=>{byT[x.type||'Outros']=(byT[x.type||'Outros']||0)+(+x.current||0)});
   const tE=Object.entries(byT).sort((a,b)=>b[1]-a[1]),hist=(inv().hist||[]).filter(x=>x&&typeof x.d==='string').sort((a,b)=>a.d.localeCompare(b.d)).slice(-24);
   return contasHTML()+`<div class="tbar"><button class="iconbtn" data-act="finshift" data-k="-1" aria-label="Mês anterior">${ic('left')}</button><h2 style="flex:0 1 auto">${cap(MOF[mi])} ${m.slice(0,4)}</h2><button class="iconbtn" data-act="finshift" data-k="1" aria-label="Próximo mês">${ic('right')}</button></div>
   <p class="sub">${h(find)}</p>
-  <div class="kpis"><div class="kpi hero ${s.s<0?'neg':''}"><span>Resultado do mês</span><b>${R(s.s)}</b><small>entradas − saídas lançadas</small></div><div class="kpi"><span>Entradas</span><b class="pos">${R(s.i)}</b><small>${plural(list.filter(x=>x.k==='in').length,'lançamento','lançamentos')}</small></div><div class="kpi"><span>Saídas</span><b>${R(s.o)}</b><small>${bud?Math.round(bp)+'% do orçamento':plural(list.filter(x=>x.k!=='in').length,'lançamento','lançamentos')}</small></div><div class="kpi"><span>Investido hoje</span><b>${R(iv.cur)}</b><small class="${iv.g>=0?'pos':'neg'}">${iv.ap?(iv.g>=0?'+':'−')+' '+R(Math.abs(iv.g))+' ('+pct(iv.p)+')':'cadastre abaixo'}</small></div></div>
+  <div class="kpis"><div class="kpi hero ${s.s<0?'neg':''}"><span>Resultado do mês</span><b>${R(s.s)}</b><small>entradas − saídas${autoOut(m)>=0.01?', com as automáticas':''}</small></div><div class="kpi"><span>Entradas</span><b class="pos">${R(s.i)}</b><small>${plural(list.filter(x=>x.k==='in'&&!x.au).length,'lançamento','lançamentos')}</small></div><div class="kpi"><span>Saídas</span><b>${R(s.o)}</b><small>${bud?Math.round(bp)+'% do orçamento':plural(list.filter(x=>x.k!=='in'&&!x.au).length,'lançamento','lançamentos')}</small>${autoOut(m)>=0.01?`<small>inclui ${R(autoOut(m))} automáticas</small>`:''}</div><div class="kpi"><span>Investido hoje</span><b>${R(iv.cur)}</b><small class="${iv.g>=0?'pos':'neg'}">${iv.ap?(iv.g>=0?'+':'−')+' '+R(Math.abs(iv.g))+' ('+pct(iv.p)+')':'cadastre abaixo'}</small></div></div>
   <div class="g2"><section class="card"><header><h3>Para onde foi o dinheiro</h3></header>${bud?`<div class="cbar"><span><b>Orçamento do mês</b></span><b>${R(s.o)} de ${R(bud)}</b><div class="bar" style="--c:${bp>100?'var(--bad)':bp>85?'var(--fac)':'var(--fin)'}"><i style="width:${Math.min(100,bp)}%"></i></div></div>`:''}${cats.length?cats.map(([k,v])=>`<div class="cbar"><span><i class="dot" style="--c:${catCol('out',k)}"></i>${h(k)}</span><b>${R(v)} <span class="mu">· ${Math.round(v/s.o*100)}%</span></b><div class="bar" style="--c:${catCol('out',k)}"><i style="width:${v/cats[0][1]*100}%"></i></div></div>`).join(''):'<p class="empty">Sem gastos neste mês.</p>'}</section>
   <section class="card"><header><h3>Últimos 6 meses</h3></header>${fig({type:'cols',cats:m6.map(x=>MO[pd(x.mm+'-01').getMonth()]),hi:5,series:[{name:'Entradas',color:'var(--fin)',vals:m6.map(x=>x.i)},{name:'Saídas',color:'var(--trab)',vals:m6.map(x=>x.o)},{name:'Investido',color:'var(--c1)',vals:m6.map(x=>Math.max(0,apOf(x.mm)))}],fmt:kfmt,label:'Entradas, saídas e valor investido por mês',tip:i=>`<b>${R(m6[i].i-m6[i].o)}</b><span>saldo de ${MOF[pd(m6[i].mm+'-01').getMonth()]}</span>`+tipRow('var(--fin)','Entradas',R(m6[i].i))+tipRow('var(--trab)','Saídas',R(m6[i].o))+tipRow('var(--c1)','Investido',R(apOf(m6[i].mm))),aria:i=>`${MOF[pd(m6[i].mm+'-01').getMonth()]}: entradas ${R(m6[i].i)}, saídas ${R(m6[i].o)}`},210)}<div class="legend"><span><i style="--c:var(--fin)"></i>Entradas</span><span><i style="--c:var(--trab)"></i>Saídas</span><span><i style="--c:var(--c1)"></i>Investido</span></div></section></div>
   <section class="card" style="margin-bottom:16px"><header><h3>Transações</h3><div class="seg">${[['all','Todas'],['in','Entradas'],['out','Saídas']].map(([k,n])=>`<button class="${ui.finF===k?'on':''}" data-act="finf" data-f="${k}">${n}</button>`).join('')}</div><button class="btn sm" data-act="txnew">${ic('plus')}Lançar</button></header>${txh||'<p class="empty">Nada por aqui neste mês.</p>'}</section>
@@ -1295,7 +1358,7 @@ VR.faculdade=()=>{
     let labs='',marks='';const last=[-99,-99];
     up.forEach(x=>{const p=+PX(x.due),c=sm[x.sub]?col(sm[x.sub].color):'var(--gray)';
       marks+=`<button class="tlm ${x.type==='Prova'?'pv':''}" style="left:${p}%;--c:${c}" data-act="popen" data-src="fac" data-id="${h(x.id)}" data-tip="${h(`<b>${h(x.t)}</b><span>${h(x.type||'')}${sm[x.sub]?' · '+h(sm[x.sub].name):''}</span><span>${fShort(x.due)} · ${rel(x.due)}</span>`)}" aria-label="${h(x.t+', '+fShort(x.due))}"></button>`;
-      if(['Prova','Entrega','Trabalho'].includes(x.type)){const L=p<11?p-2.5:p>89?p-19:p-10.7,R_=p<11?p+19:p>89?p+2.5:p+10.7,row=L>last[0]+1?0:L>last[1]+1?1:-1;if(row>=0){last[row]=R_;const top=row?42:2;labs+=`<span class="tls" style="left:${p}%;top:${top+36}px;height:${100-top-36}px"></span><span class="tll" style="left:${p}%;top:${top}px${p<11?';transform:translateX(-14px);text-align:left':p>89?';transform:translateX(calc(-100% + 14px));text-align:right':''}">${h(x.t)}<small>${fShort(x.due)}</small></span>`}}});
+      if(['Prova','Entrega','Trabalho'].includes(x.type)){const L=p<11?p-2.5:p>89?p-19:p-10.7,R_=p<11?p+19:p>89?p+2.5:p+10.7,row=L>last[0]+1?0:L>last[1]+1?1:-1;if(row>=0){last[row]=R_;const bot=row?112:60;labs+=`<span class="tls" style="left:${p}%;top:${bot}px;height:${126-bot}px"></span><span class="tll" style="left:${p}%;bottom:${168-bot}px${p<11?';transform:translateX(-14px);text-align:left':p>89?';transform:translateX(calc(-100% + 14px));text-align:right':''}"><span class="tlt">${h(x.t)}</span><small>${fShort(x.due)}</small></span>`}}});
     tl=`<div class="tlx"><div class="tlw"><div class="tlaxis"></div>${ticks}${labs}${marks}</div></div><div class="legend"><span><i style="--c:var(--ink);transform:rotate(45deg);border-radius:2px"></i>Prova</span><span><i style="--c:var(--ink);border-radius:50%"></i>Outras pendências</span><span class="mu">cor = disciplina</span></div>`}
   const prog=F.subs.map(s=>{const all=F.tasks.filter(x=>x.sub===s.id),dn=all.filter(x=>x.done).length;return `<div class="skr"><span><i class="dot" style="--c:${col(s.color)}"></i>${h(s.name)}</span><div class="bar thin" data-tip="${h(`<b>${dn} de ${all.length}</b><span>${h(s.name)} · concluídas</span>`)}"><i style="width:${all.length?(dn/all.length*100).toFixed(1):0}%;--c:${col(s.color)}"></i></div><b>${dn}/${all.length}</b></div>`}).join('');
   return `<p class="sub">${plural(open.length,'pendência aberta','pendências abertas')}${late?` · <span class="late">${plural(late,'atrasada','atrasadas')}</span>`:''}${provas[0]?` · próxima prova ${dd(t,provas[0].due)===0?'hoje':'em '+plural(dd(t,provas[0].due),'dia','dias')}`:''}</p>
@@ -1362,13 +1425,14 @@ function svgCols(sp,W,H){
   const lw=Math.max(...ticks.map(t=>fmt(t).length))*7.4+12,m={t:10,r:6,b:26,l:lw},iw=W-m.l-m.r,ih=H-m.t-m.b,y=v=>m.t+ih-(v/top)*ih,band=iw/n;
   let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${h(sp.label||'')}">`;
   for(const tk of ticks)s+=`<line class="gl" x1="${m.l}" x2="${W-m.r}" y1="${y(tk).toFixed(1)}" y2="${y(tk).toFixed(1)}"/><text x="${m.l-8}" y="${(y(tk)+4).toFixed(1)}" text-anchor="end">${h(fmt(tk))}</text>`;
+  const LB=sp.cats.map((c,i)=>String(narrow&&sp.short?sp.short[i]:c)),stp=Math.max(1,Math.ceil((Math.max(1,...LB.map(l=>l.length))*7.6+8)/Math.max(1,band)));
   sp.cats.forEach((c,i)=>{
     const cx=m.l+band*i+band/2,k=sp.stack?1:sp.series.length,bw=Math.max(4,Math.min(24,(band*0.62-(k-1)*2)/k));let g='';
     if(sp.stack){let acc=0;const segs=sp.series.map(s=>({s,v:+s.vals[i]||0})).filter(o=>o.v>0);
       segs.forEach((o,j)=>{const y1=y(acc+o.v),y0=y(acc);g+=colBar(cx-bw/2,y1,bw,y0-y1-(j>0?2:0),o.s.color,j===segs.length-1);acc+=o.v})}
     else sp.series.forEach((s,j)=>{const v=+s.vals[i]||0,x=cx-(k*bw+(k-1)*2)/2+j*(bw+2);g+=colBar(x,y(v),bw,y(0)-y(v),s.color,true)});
     if(sp.target&&+sp.target[i]>0){const ty=y(+sp.target[i]).toFixed(1);g+=`<line class="tgt" x1="${(cx-bw/2-5).toFixed(1)}" x2="${(cx+bw/2+5).toFixed(1)}" y1="${ty}" y2="${ty}"/>`}
-    const lab=narrow&&sp.short?sp.short[i]:c;
+    const lab=(n-1-i)%stp===0?LB[i]:'';
     s+=`<g class="hg" tabindex="0" data-tip="${h(sp.tip?sp.tip(i):'<b>'+h(fmt(tot[i]))+'</b><span>'+h(c)+'</span>')}" aria-label="${h(sp.aria?sp.aria(i):c+': '+fmt(tot[i]))}"><rect class="hit" x="${(m.l+band*i).toFixed(1)}" y="${m.t}" width="${band.toFixed(1)}" height="${ih+m.b}"/>${g}<text x="${cx.toFixed(1)}" y="${H-7}" text-anchor="middle" class="${sp.hi===i?'hi':''}">${h(lab)}</text></g>`;
   });
   return s+`<line class="base" x1="${m.l}" x2="${W-m.r}" y1="${y(0)}" y2="${y(0)}"/></svg>`;
@@ -1532,6 +1596,7 @@ function renderNav(){
   $('#tabbar').innerHTML=VIEWS.map(([k,n,i,c,sh])=>`<a class="tb" href="#${k}" data-v="${k}" style="--c:var(--${c})"><i>${ic(i)}</i><span>${sh}</span></a>`).join('');
 }
 function render(){
+  AUTOM=null;
   const tw=document.querySelector('.tgwrap'),st=tw?tw.scrollTop:null,stl=tw?tw.scrollLeft:0;
   document.body.dataset.v=view;
   document.querySelectorAll('.nv[data-v],.tb').forEach(a=>{a.classList.toggle('on',a.dataset.v===view);if(a.dataset.v===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -1620,7 +1685,7 @@ function txForm(id,pre){
   <label class="fld"><span>Descrição</span><input type="text" name="desc" maxlength="100" value="${h(t?t.desc:'')}" placeholder="Ex.: Mercado" autocomplete="off"></label>
   <label class="fld cat-out"><span>Categoria</span><select name="cout">${COUT.map(c=>`<option ${t&&t.cat===c?'selected':''}>${c}</option>`).join('')}</select></label>
   <label class="fld cat-in"><span>Categoria</span><select name="cin">${CIN.map(c=>`<option ${t&&t.cat===c?'selected':''}>${c}</option>`).join('')}</select></label>
-  ${ctas().banks.length?`<label class="fld"><span>Conta ou cartão</span><select name="acc"><option value="">Não informar</option>${ctas().banks.map(b=>`<option value="${h(b.id)}|c" ${t&&t.acc===b.id&&t.via==='c'?'selected':''}>${h(b.name)} · cartão de crédito</option><option value="${h(b.id)}|d" ${t&&t.acc===b.id&&t.via!=='c'?'selected':''}>${h(b.name)} · conta (débito/Pix)</option>`).join('')}</select></label><p class="hint" style="margin-top:-8px">O saldo ou a fatura desse banco é atualizado junto.</p>`:''}
+  ${ctas().banks.length?`<label class="fld"><span>Conta ou cartão</span><select name="acc"><option value="">Não informar</option>${ctas().banks.map(b=>`<option value="${h(b.id)}|c" ${(t?t.acc===b.id&&t.via==='c':ui.lastAcc===b.id+'|c')?'selected':''}>${h(b.name)} · cartão de crédito</option><option value="${h(b.id)}|d" ${(t?t.acc===b.id&&t.via!=='c':ui.lastAcc===b.id+'|d')?'selected':''}>${h(b.name)} · conta (débito/Pix)</option>`).join('')}</select></label><p class="hint" style="margin-top:-8px">${t&&t.rc?'Deixe em “Não informar”: esse dinheiro já saiu do banco.':'O saldo ou a fatura desse banco é atualizado junto, e as saídas automáticas não contam duas vezes.'}</p>`:''}
   ${actsRow(!!f,'tx',id)}</form>`);
 }
 function invForm(id){
@@ -1734,6 +1799,7 @@ SUB.tx=fd=>{
   const id=fd.get('id')||nid(),o={id,k,v,d,desc:str(fd,'desc'),cat:k==='in'?fd.get('cin'):fd.get('cout')};
   const acc=String(fd.get('acc')||''),[bid,via]=acc.split('|');if(bid&&findBk(bid)){o.acc=bid;o.via=via==='c'?'c':'d'}
   if(fd.get('rc'))o.rc=String(fd.get('rc'));
+  else{ui.lastAcc=o.acc?o.acc+'|'+o.via:'';saveUi()}
   const old=findTx(id);let ch=false;if(old){ch=txEffect(old.tx,-1)||ch;DOCS[old.k].tx.splice(old.i,1);save(old.k)}
   ch=txEffect(o,1)||ch;if(ch){ctSnap();save('contas')}
   finDoc(d.slice(0,4)).tx.push(o);save('fin-'+d.slice(0,4));
@@ -1778,7 +1844,7 @@ SUB.ap=fd=>{
   I.ap.push({id:nid(),d,v:sg*v,it:x.id});invSnap();save('inv');fin(sg>0?'Aporte registrado':'Resgate registrado');
 };
 SUB.bk=fd=>{
-  const C=ctas(),id=fd.get('id');let b=id?findBk(id):null;const isNew=!b;
+  const C=ctas(),id=fd.get('id'),preReal=ctTot().real;let b=id?findBk(id):null;const isNew=!b;
   const name=str(fd,'name')||(b?b.name:'');if(!name)return toast('Informe o nome do banco.');
   const hasOd=!!fd.get('hasod'),rb=String(fd.get('bal')||'').trim(),rf=String(fd.get('fat')||'').trim();
   let bal=rb?parseMoney(rb):null,fat=rf?parseMoney(rf):null;
@@ -1791,8 +1857,11 @@ SUB.bk=fd=>{
   const nOr=k=>{const v=parseMoney(fd.get(k));return v>0?r2(v):0},dOr=k=>{const v=parseInt(fd.get(k));return v>=1&&v<=31?v:0};
   b.od=hasOd?nOr('od'):0;b.lim=nOr('lim');b.fech=dOr('fech');b.venc=dOr('venc');
   if(b.bal===undefined)delete b.bal;if(b.fat===undefined)delete b.fat;
-  if(isNew||before.bal!==b.bal||before.fat!==b.fat){b.up=T();const p=[];if(before.bal!==b.bal&&num(b.bal))p.push('conta '+R(b.bal));if(before.fat!==b.fat&&num(b.fat))p.push('fatura '+R(b.fat));ctLog(b.name+(isNew?' adicionado':' atualizado')+(p.length?': '+p.join(', '):''))}
-  ctSnap();save('contas');fin(isNew?'Banco adicionado':'Atualizado');
+  if(isNew||before.bal!==b.bal||before.fat!==b.fat){b.up=T();b.tu=T();const p=[];if(before.bal!==b.bal&&num(b.bal))p.push('conta '+R(b.bal));if(before.fat!==b.fat&&num(b.fat))p.push('fatura '+R(b.fat));ctLog(b.name+(isNew?' adicionado':' atualizado')+(p.length?': '+p.join(', '):''))}
+  ctSnap();let msg=isNew?'Banco adicionado':'Atualizado';
+  if(isNew||before.bal!==b.bal||before.fat!==b.fat){const nb=isNew||num(before.bal)!==num(b.bal)||num(before.fat)!==num(b.fat),cg={};if(!nb&&num(before.fat)&&b.fat>before.fat)cg[b.id]=b.fat-before.fat;
+    const c=ckAdd('upd',{pre:preReal,cg,nb,w:b.name});if(!nb){const p=cfPeriods().find(x=>x.b.id===c.id);if(p&&Math.abs(p.un)>=1)msg=p.un<0?`${R(-p.un)} sem lançamento: entrou como saída do mês`:`${R(p.un)} a mais que o esperado. Falta atualizar outro banco?`}}
+  save('contas');fin(msg);
 };
 SUB.bkpay=fd=>{
   const b=findBk(fd.get('id')),v=parseMoney(fd.get('v'));if(!b)return;if(!(v>0))return toast('Informe o valor pago.');
@@ -1807,20 +1876,18 @@ SUB.bktrf=fd=>{
 };
 SUB.ctkeep=fd=>{const v=parseMoney(fd.get('v'));ctas().keep=v>0?r2(v):0;save('contas');fin('Salvo')};
 SUB.cf=fd=>{
-  const C=ctas(),B=C.banks.filter(Boolean),m=fd.get('m')||(B.length?'bank':'total');let bal=0,fat=0;
-  if(m==='bank'&&B.length){
-    for(const b of B){const rb=String(fd.get('b_'+b.id)||'').trim(),rf=String(fd.get('f_'+b.id)||'').trim();let v=rb?Math.abs(parseMoney(rb)):(num(b.bal)?b.bal:0),fv=rf?parseMoney(rf):(num(b.fat)?b.fat:0);
-      if(!isFinite(v)||!isFinite(fv))return toast('Confira os valores de '+b.name+'.');
+  const C=ctas(),B=C.banks.filter(Boolean);let c;
+  if(B.length){const cg={};
+    for(const b of B){const rb=String(fd.get('b_'+b.id)||'').trim(),rf=String(fd.get('f_'+b.id)||'').trim();let v=rb?Math.abs(parseMoney(rb)):0,fv=rf?parseMoney(rf):0;
+      if(!isFinite(v)||!isFinite(fv)||fv<0)return toast('Confira os valores de '+b.name+'.');
       if(rb&&b.hasOd&&fd.get('s_'+b.id)==='neg')v=-v;
-      if(rb)b.bal=r2(v);if(rf)b.fat=r2(fv);if(rb||rf)b.up=T();bal+=num(b.bal)?b.bal:0;fat+=num(b.fat)?b.fat:0}
-    ctLog('Conferência banco a banco');ctSnap();
+      const of=b.fat;if(rb)b.bal=r2(v);if(rf)b.fat=r2(fv);if(rf&&num(of)&&b.fat>of)cg[b.id]=b.fat-of;if(rb||rf){b.up=T();b.tu=T()}}
+    ctLog('Conferência banco a banco');ctSnap();c=ckAdd('bank',{cg});
   }else{
     const rc=String(fd.get('tc')||'').trim();if(!rc)return toast('Digite quanto você tem somando as contas.');
-    bal=Math.abs(parseMoney(rc));if(!isFinite(bal))return toast('Valor inválido.');if(fd.get('tsg')==='neg')bal=-bal;
-    const tf=parseMoney(fd.get('tf'));fat=tf>0?tf:0;
+    let bal=Math.abs(parseMoney(rc));if(!isFinite(bal))return toast('Valor inválido.');if(fd.get('tsg')==='neg')bal=-bal;
+    const tf=parseMoney(fd.get('tf')),fat=tf>0?tf:0;c=ckAdd('total',{real:bal-fat,bal,fat});
   }
-  if(!Array.isArray(C.chk))C.chk=[];
-  const c={id:nid(),d:T(),ts:Date.now(),real:r2(bal-fat),bal:r2(bal),fat:r2(fat),m};C.chk.push(c);if(C.chk.length>200)C.chk.splice(0,C.chk.length-200);
   save('contas');render();cfResult(c);
 };
 SUB.hab=fd=>{
@@ -1906,7 +1973,7 @@ function seed(name){
   for(let i=0;i<=45;i++){const d=addD(t,-i),y=d.slice(0,4);let k=0;
     for(const b of DOCS.idi.plan.filter(b=>b.days.includes(dow(d))&&b.lang!=='rest')){k++;if(i===0&&k>1)break;if(((i*13+k*7)%10)<(i<14?7:5))idlDoc(y).log.push({id:nid(),d,p:b.id,lang:b.lang,min:b.min,sk:b.sk,n:''})}
     if(i%9===4)idlDoc(y).log.push({id:nid(),d,p:'',lang:'en',min:5,sk:'fala',n:'Shadowing de 5 minutos',q:1})}
-  {const c2={id:nid(),d:addD(t,-6),ts:Date.now()-6*864e5,m:'total'},c1={id:nid(),d:addD(t,-20),ts:Date.now()-20*864e5,m:'total'};
+  {const c2={id:nid(),d:addD(t,-6),ts:Date.now()-6*864e5,m:'bank',cg:{[DOCS.contas.banks[1].id]:90}},c1={id:nid(),d:addD(t,-20),ts:Date.now()-20*864e5,m:'bank'};
     c2.real=r2(ctTot().real-cfFlows(c2,null).net);c2.bal=c2.real;c2.fat=0;c1.real=r2(c2.real-cfFlows(c1,c2).net+137.5);c1.bal=c1.real;c1.fat=0;
     DOCS.contas.chk=[c1,c2]}
   oldKeys.forEach(k=>{if(!(k in DOCS)&&SHA[k])delq.add(k)});
@@ -1922,6 +1989,7 @@ function resetAll(){
 /* ---------- actions ---------- */
 const ACT={
   mclose:closeModal,
+  auopen:el=>auModal(el.dataset.m),
   cfnew:()=>cfForm(),
   cfadj:el=>{const p=cfPeriods().find(x=>x.b.id===el.dataset.id);if(!p||Math.abs(p.un)<1)return;const out=p.un<0,y=p.b.d.slice(0,4);
     finDoc(y).tx.push({id:nid(),k:out?'out':'in',v:r2(Math.abs(p.un)),d:p.b.d,desc:out?'Gasto não anotado (conferência)':'Entrada não anotada (conferência)',cat:'Outros',rc:p.b.id});save('fin-'+y);fin(out?'Lançado como gasto não anotado':'Lançado como entrada não anotada')},
@@ -1998,7 +2066,7 @@ const ACT={
     confirmBox('Excluir?',src==='hab'?'O hábito e todo o histórico dele serão apagados.':'Esta ação não pode ser desfeita.',[['Excluir',()=>{
       if(!ok())return;
       if(src==='tx'){const f=findTx(id);if(f){if(txEffect(f.tx,-1)){ctSnap();save('contas')}DOCS[f.k].tx.splice(f.i,1);save(f.k)}}
-      else if(src==='bk'){const C=ctas(),i=C.banks.findIndex(b=>b&&b.id===id);if(i>=0){ctLog(C.banks[i].name+' removido');C.banks.splice(i,1);ctSnap();save('contas')}}
+      else if(src==='bk'){const C=ctas(),i=C.banks.findIndex(b=>b&&b.id===id);if(i>=0){const nm=C.banks[i].name;ctLog(nm+' removido');C.banks.splice(i,1);ctSnap();if(chks().length)ckAdd('upd',{nb:true,w:nm});save('contas')}}
       else{const [doc,arr]=map[src],d=DOCS[doc];if(d&&Array.isArray(d[arr])){const i=d[arr].findIndex(x=>x.id===id);if(i>=0)d[arr].splice(i,1);if(src==='hab'&&d.log)delete d.log[id];if(src==='inv')invSnap();save(doc)}}
       fin('Excluído');
     },'danger']]);
