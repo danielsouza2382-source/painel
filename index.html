@@ -525,6 +525,15 @@ button.blk:not([aria-disabled]):hover{filter:brightness(1.08)}
 .sect{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:26px 0 4px}
 form[data-od="0"] .f-sg,form[data-od="0"] .f-od{display:none}
 .conf{margin:16px 0}
+.meta{border:1px solid color-mix(in srgb,var(--c1) 30%,var(--ln));background:color-mix(in srgb,var(--c1) 6%,var(--sf));border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.meta.hit{border-color:color-mix(in srgb,var(--fin) 40%,var(--ln));background:color-mix(in srgb,var(--fin) 7%,var(--sf))}
+.mempty{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}.mempty p{margin:4px 0 0;font-size:14px}.mempty>div{flex:1 1 220px}
+.mhd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:750;color:var(--mu);font-size:14.5px}
+.mval{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:6px 0 8px}.mval>b{font-size:26px;font-weight:800;letter-spacing:-.02em}.mval .mu{font-size:15px}
+.mtag{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:750;padding:3px 10px;border-radius:99px;border:1px solid var(--ln);background:var(--sf);white-space:nowrap}
+.mtag .ic{width:15px;height:15px}.mtag.ok{color:var(--fin);border-color:color-mix(in srgb,var(--fin) 45%,var(--ln))}.mtag.no{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,var(--ln))}.mtag.go{color:var(--ink)}
+.meta .bar{height:12px}.mrep{margin:10px 0 0;font-size:14.5px}.mfe{margin:6px 0 10px;font-size:14.5px}
+.mh4{margin:16px 0 8px;font-size:14px;font-weight:750;color:var(--mu)}
 .aum{border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin-bottom:12px;background:var(--sf2)}
 .aumh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-size:14.5px}.aumh span{color:var(--mu);font-weight:650}.aumh b{font-size:19px}
 .aum .lnk{margin-top:8px;display:inline-block}
@@ -926,7 +935,8 @@ WR.money=()=>{
   const t=T(),m=t.slice(0,7),s=sums(txMonth(m)),ap=apOf(m),iv=invTot(),bud=+cfg().budget||0,bp=bud?s.o/bud*100:0,free=s.i-s.o-ap,rate=s.i>0?ap/s.i*100:0;
   return{links:'<a class="lnk" href="#financas">Detalhes</a>',body:`<div class="mstats">
   <div class="mst"><span>Gastos</span><b>${R(s.o)}</b>${bud?`<div class="bar thin" style="--c:${bp>100?'var(--bad)':bp>85?'var(--fac)':'var(--fin)'}"><i style="width:${Math.min(100,bp).toFixed(1)}%"></i></div><small class="${bp>100?'late':''}">${Math.round(bp)}% do orçamento</small>`:'<small>sem orçamento definido</small>'}</div>
-  <div class="mst"><span>Investido no mês</span><b class="pos">${R(ap)}</b><small>${s.i>0?Math.round(rate)+'% do que entrou':'aportes deste mês'}</small></div>
+  ${(()=>{const M=metaOf(m);if(!M)return `<div class="mst"><span>Investido no mês</span><b class="pos">${R(ap)}</b><small>${s.i>0?Math.round(rate)+'% do que entrou':'aportes deste mês'}</small><button class="lnk" data-act="metaset" data-m="${m}" style="font-size:13px">definir meta</button></div>`;
+    return `<div class="mst"><span>Investido no mês</span><b class="pos">${R(ap)}</b><div class="bar thin" style="--c:var(--c1)"><i style="width:${Math.min(100,M.prog*100).toFixed(1)}%"></i></div><small>${M.hit?'meta batida · ':''}${M.goal>0?`de ${R(M.goal)} da meta`:'meta em % das entradas'}${s.i>0?' · '+Math.round(rate)+'% do que entrou':''}</small></div>`})()}
   ${ctas().banks.length?(()=>{const ct=ctTot();return `<div class="mst"><span>Saldo real agora</span><b class="${ct.real<0?'neg':''}">${R(ct.real)}</b><small>conta ${R(ct.bal)} − faturas ${R(ct.fat)}</small></div>`})():`<div class="mst"><span>Sobra do mês</span><b class="${free<0?'neg':''}">${R(free)}</b><small>entradas ${R(s.i)}</small></div>`}
   <div class="mst"><span>Patrimônio investido</span><b>${R(iv.cur)}</b><small class="${iv.g>=0?'pos':'neg'}">${iv.ap?pct(iv.p)+' de rendimento':'cadastre em Finanças'}</small></div></div>
   ${(()=>{const byc={};txMonth(m).filter(x=>x.k!=='in').forEach(x=>{byc[x.cat||'Outros']=(byc[x.cat||'Outros']||0)+(+x.v||0)});const cs=Object.entries(byc).sort((a,b)=>b[1]-a[1]).slice(0,4);return cs.length?`<div class="nxt"><h4>Maiores gastos do mês</h4>${cs.map(([k,v])=>`<div class="skr"><span><i class="dot" style="--c:${catCol('out',k)}"></i>${h(k)}</span><div class="bar thin"><i style="width:${(v/cs[0][1]*100).toFixed(1)}%;--c:${catCol('out',k)}"></i></div><b>${R(v)}</b></div>`).join('')}</div>`:''})()}
@@ -996,6 +1006,9 @@ function nudges(){
     else{const n=dd(lc.d,t);if(n>=7&&!B.length)add('cfold',44,`Faz ${n} dias da última conferência do saldo. Quanto você tem agora?`,{l:'Conferir saldo',a:'cfnew'});
       if(lp&&lp.un<-20&&dd(lp.b.d,t)<=10)add('cfleak',58,`Na ${perLbl(lp.b)} de ${fShort(lp.b.d)}, <b>${R(-lp.un)}</b> saíram sem detalhe e já contam como saída. Lembra o que foi?`,{l:'Detalhar',a:'cfcat',d:{id:lp.b.id}});
       if(A&&A.un>=50)add('auin',40,`Entraram <b>${R(A.un)}</b> nos bancos sem lançamento este mês. Foi salário ou Pix?`,{l:'Ver',a:'gofin'})}}
+  {const m=t.slice(0,7),M=metaOf(m),day=+t.slice(8),mn=mName(m);
+    if(M&&M.goal>0){if(!M.hit&&day>=20){const av=metaAvail(m);add('metfal',day>=26?60:46,`Faltam <b>${R(M.falta)}</b> para a meta de investimento de ${mn}${av?`; você tem ${R(av.v)} ${av.txt}`:''}.`,inv().items.length?{l:'Aportar',a:'apnew',d:{v:M.falta}}:{l:'Ver',a:'gofin'})}}
+    else if(!M&&inv().items.length&&day<=10)add('met0',21,`Quer definir uma meta de investimento para ${mn}?`,{l:'Definir meta',a:'metaset',d:{m}})}
   const otd=oldTodos();if(otd.length)add('otd',54,`Ficou pendente${dd(otd[0].d,t)===1?' de ontem':''}: <b>${h(otd[0].t)}</b>. Traz para hoje?`,{l:'Para hoje',a:'todomv',d:{id:otd[0].id}});
   {const all=eventsOn(t);if(all.length>=2&&all.every(e=>evDone(e,t)))add('agok',53,`Agenda de hoje toda concluída. Dia bem aproveitado!`)}
   if(hr>=5&&nx&&mins(nx.s)-nm<=120)add('prox',91,`Daqui a <b>${minTxt(mins(nx.s)-nm)}</b>: ${h(nx.t)} (${h(nx.s)}).`,{l:'Ver',a:'evopen',d:{id:nx.id,day:t}});
@@ -1036,7 +1049,7 @@ function nudges(){
   if(bud){if(bp>100)add('orc',71,`Os gastos de ${mo} passaram do orçamento: <b>${Math.round(bp)}%</b>. Segura até o fim do mês?`,{l:'Ver gastos',a:'gofin'});
     else if(bp>85)add('orc',62,`Você já usou <b>${Math.round(bp)}%</b> do orçamento e ainda faltam ${dim-day} dias no mês.`,{l:'Ver gastos',a:'gofin'});
     else if(day>=15&&s.o>0)add('orc',28,`Gastos sob controle: ${Math.round(bp)}% do orçamento até agora.`);}
-  if(inv().items.length){if(ap>0)add('ap',34,`Você já investiu <b>${R(ap)}</b> em ${mo}${s.i>0?` (${Math.round(ap/s.i*100)}% do que entrou)`:''}.`);
+  if(inv().items.length){if(ap>0){const M=metaOf(t.slice(0,7));if(M&&M.goal>0){if(M.hit)add('ap',36,`Meta de investimento de ${mo} batida: <b>${R(ap)}</b> investidos${s.i>0?` (${Math.round(ap/s.i*100)}% das entradas)`:''}.`);else if(+t.slice(8)<20)add('ap',34,`Você já investiu <b>${R(ap)}</b> de ${R(M.goal)} da meta de ${mo}.`)}else add('ap',34,`Você já investiu <b>${R(ap)}</b> em ${mo}${s.i>0?` (${Math.round(ap/s.i*100)}% do que entrou)`:''}.`)}
     else if(day>=5)add('ap',40,`Ainda não teve aporte em ${mo}. Que tal separar um pouco hoje, nem que seja pouco?`,{l:'Aportar',a:'apnew'});}
   // fallback
   const frases=['Um passo pequeno hoje já conta. Constância vence intensidade.','Escolhe uma coisa da lista e resolve só ela. O resto fica mais leve.','Cuida do sono: ele é o melhor revisor de matéria que existe.','Se o dia apertar, faz a versão de 5 minutos. Melhor que zero.'];
@@ -1323,6 +1336,61 @@ function cfResult(c){
   <div class="acts" style="margin-top:16px">${Math.abs(un)>=1?`<button type="button" class="btn ghost" data-act="cfcat" data-id="${h(c.id)}">${un<0?'Detalhar com categoria…':'Lançar entrada…'}</button>`:''}<button type="button" class="btn" data-act="mclose">${Math.abs(un)>=1?'Ok':'Fechar'}</button></div>`);
 }
 
+/* ---------- meta mensal de investimento ---------- */
+const metas=()=>{const I=inv();if(!Array.isArray(I.metas))I.metas=[];return I.metas};
+function metaRaw(m){
+  const L=(Array.isArray(inv().metas)?inv().metas:[]).filter(x=>x&&typeof x.from==='string');
+  const o=L.filter(x=>x.only&&x.from===m).sort((a,b)=>(a.ts||0)-(b.ts||0)).pop();if(o)return o.k==='none'?null:o;
+  const c=L.filter(x=>!x.only&&x.from<=m).sort((a,b)=>a.from.localeCompare(b.from)||(a.ts||0)-(b.ts||0)).pop();
+  return c&&c.k!=='none'&&+c.v>0?c:null;
+}
+function metaOf(m){
+  const r=metaRaw(m);if(!r)return null;const s=sums(txMonth(m)),goal=r2(r.k==='p'?s.i*r.v/100:+r.v),ap=r2(apOf(m));
+  return{k:r.k,v:+r.v,only:!!r.only,goal,i:s.i,o:s.o,ap,pctI:s.i>0?goal/s.i*100:null,prog:goal>0?ap/goal:0,hit:goal>0&&ap>=goal-0.005,falta:r2(Math.max(0,goal-ap)),acima:r2(Math.max(0,ap-goal))};
+}
+const mName=m=>MOF[pd(m+'-01').getMonth()];
+function metaAvail(m){
+  if(m!==T().slice(0,7))return null;
+  if(ctas().banks.some(Boolean)){const t=ctTot();return{v:Math.max(0,t.real-(+ctas().keep||0)),txt:'disponível para investir agora'}}
+  const s=sums(txMonth(m));return{v:Math.max(0,s.i-s.o-apOf(m)),txt:'de sobra no mês'};
+}
+function metaHTML(m){
+  const M=metaOf(m),mn=mName(m),cur=m===T().slice(0,7),past=m<T().slice(0,7);
+  if(!M)return `<div class="meta mempty"><div><b>Meta de investimento</b><p class="mu">Defina quanto quer investir por mês (um valor fixo ou uma porcentagem das entradas) e acompanhe se bateu.</p></div><button class="btn sm" data-act="metaset" data-m="${m}">${ic('plus')}Definir meta</button></div>`;
+  const noIn=M.k==='p'&&!(M.i>0),pc=Math.min(100,M.prog*100);
+  const st=M.hit?`<span class="mtag ok">${ic('check')}Meta batida</span>`:noIn?'':past?`<span class="mtag no">Não bateu</span>`:`<span class="mtag go">Faltam ${R(M.falta)}</span>`;
+  const rep=noIn?`A meta é ${String(M.v).replace('.',',')}% das entradas. Lance as entradas de ${mn} para calcular o valor.`
+    :M.k==='p'?`${String(M.v).replace('.',',')}% das entradas de ${mn} (${R(M.i)}) = <b>${R(M.goal)}</b>.`
+    :M.i>0?`A meta representa <b>${Math.round(M.pctI)}%</b> das suas entradas de ${mn} (${R(M.i)}).`:`Ainda não há entradas lançadas em ${mn}.`;
+  // how the month's income is split
+  let split='';if(M.i>0){const o=Math.min(M.o,M.i),a=Math.min(Math.max(0,M.ap),Math.max(0,M.i-o)),f=Math.min(M.falta,Math.max(0,M.i-o-a)),l=Math.max(0,M.i-o-a-f);
+    split=`<h4 class="mh4">Para onde vão as entradas de ${mn}</h4>${segbar([{name:'Gastos',v:o,c:'var(--trab)'},{name:'Investido',v:a,c:'var(--c1)'},{name:'Falta para a meta',v:f,c:'color-mix(in srgb,var(--c1) 28%,var(--sf))',tc:'var(--ink)'},{name:'Livre',v:l,c:'var(--gray)'}].filter(x=>x.v>=0.01),R)}${M.o+Math.max(0,M.ap)>M.i+0.5?`<p class="hint" style="margin:6px 0 0">Gastos e aportes passaram das entradas em ${R(M.o+Math.max(0,M.ap)-M.i)}: essa parte saiu do saldo que você já tinha.</p>`:''}`}
+  const av=!M.hit&&cur?metaAvail(m):null;
+  const feas=av?`<p class="mfe">${av.v>=M.falta?`Você tem <b class="pos">${R(av.v)}</b> ${av.txt}: dá para bater a meta.`:`Você tem <b>${R(av.v)}</b> ${av.txt}; ${av.v>0?`faltariam ${R(M.falta-av.v)}.`:'por enquanto não sobra para a meta.'}`}</p>`:'';
+  // last 6 months
+  const H=[-5,-4,-3,-2,-1,0].map(k=>{const mm=addM(m,k),x=metaOf(mm);return{mm,ap:Math.max(0,apOf(mm)),goal:x?x.goal:0,hit:x?x.hit:null}}),HG=H.filter(x=>x.goal>0),hits=HG.filter(x=>x.hit).length;
+  const chart=HG.length>=2||H.filter(x=>x.ap>0).length>=2?`<h4 class="mh4">Investido x meta, últimos 6 meses</h4>${fig({type:'cols',cats:H.map(x=>MO[pd(x.mm+'-01').getMonth()]),hi:5,series:[{name:'Investido',color:'var(--c1)',vals:H.map(x=>x.ap)}],target:H.map(x=>x.goal),fmt:kfmt,label:'Valor investido por mês comparado com a meta',tip:i=>`<b>${cap(mName(H[i].mm))}</b>`+tipRow('var(--c1)','Investido',R(H[i].ap))+(H[i].goal?tipRow('var(--ink)','Meta',R(H[i].goal))+`<span>${H[i].hit?'bateu':H[i].mm>=T().slice(0,7)?'faltam '+R(H[i].goal-H[i].ap):'faltaram '+R(H[i].goal-H[i].ap)}</span>`:'<span>sem meta</span>'),aria:i=>`${mName(H[i].mm)}: investido ${R(H[i].ap)}${H[i].goal?', meta '+R(H[i].goal)+(H[i].hit?', bateu':', não bateu'):''}`},170)}<div class="legend"><span><i style="--c:var(--c1)"></i>Investido</span><span><i class="lk" style="--c:var(--ink)"></i>Meta</span></div>${HG.length?`<p class="hint" style="margin:4px 0 0">Bateu a meta em ${hits} de ${plural(HG.length,'mês','meses')} com meta.</p>`:''}`:'';
+  return `<div class="meta ${M.hit?'hit':''}"><div class="mhd"><span>Meta de ${mn}${M.only?' (só este mês)':''}</span><button class="lnk" data-act="metaset" data-m="${m}">editar</button></div>
+  <div class="mval"><b>${R(M.ap)}</b><span class="mu">de ${noIn?'—':R(M.goal)}</span>${st}</div>
+  <div class="bar mbar" style="--c:${M.hit?'var(--fin)':'var(--c1)'}"><i style="width:${pc.toFixed(1)}%"></i></div>
+  ${M.acima>=1?`<p class="hint" style="margin:6px 0 0">${R(M.acima)} acima da meta.</p>`:''}
+  <p class="mrep">${rep}</p>${feas}
+  ${!M.hit&&cur&&M.falta>0&&inv().items.length?`<button class="btn sm" data-act="apnew" data-v="${M.falta}">${ic('plus')}Aportar ${R(M.falta)}</button>`:''}
+  ${split}${chart}</div>`;
+}
+function metaForm(m){
+  const r=metaRaw(m),mn=mName(m),s=sums(txMonth(m)),k=r?r.k:'v';
+  open(`<form data-form="meta" data-k="${k}"><h2>Meta de investimento</h2><input type="hidden" name="m" value="${m}">
+  <p class="mu" style="margin-top:-6px">Quanto você quer investir por mês?</p>
+  <div class="opts" style="margin-bottom:14px">${[['v','Valor fixo'],['p','% das entradas']].map(([v,n])=>`<label class="opt"><input type="radio" name="k" value="${v}" ${k===v?'checked':''}><span>${n}</span></label>`).join('')}</div>
+  <label class="fld mk-v"><span>Valor por mês (R$)</span><input type="text" inputmode="decimal" name="vv" value="${r&&r.k==='v'?mfmt(r.v):''}" placeholder="500,00" autocomplete="off"></label>
+  <label class="fld mk-p"><span>Porcentagem das entradas (%)</span><input type="text" inputmode="decimal" name="vp" value="${r&&r.k==='p'?String(r.v).replace('.',','):''}" placeholder="15" autocomplete="off"></label>
+  <p class="hint mk-p" style="margin-top:-6px">${s.i>0?`Em ${mn} entraram ${R(s.i)}: cada 10% são ${R(s.i/10)}. O valor acompanha as entradas do mês.`:'O valor é calculado sobre as entradas lançadas no mês.'}</p>
+  ${s.i>0?`<p class="hint mk-v" style="margin-top:-6px">Em ${mn} entraram ${R(s.i)}.</p>`:''}
+  <div class="fld"><span class="lbl">Vale para</span><div class="opts">${[['f',`${cap(mn)} em diante`],['o',`Só ${mn}`]].map(([v,n])=>`<label class="opt"><input type="radio" name="sc" value="${v}" ${(r&&r.only?'o':'f')===v?'checked':''}><span>${n}</span></label>`).join('')}</div></div>
+  <div class="acts">${r?`<button type="button" class="btn ghost danger" data-act="metadel" data-m="${m}">Remover</button>`:''}<button type="button" class="btn ghost" data-act="mclose">Cancelar</button><button class="btn">Salvar</button></div></form>`);
+}
+
 VR.financas=()=>{
   const m=ui.finM,list=txMonth(m),s=sums(list),c=cfg(),iv=invTot(),mi=pd(m+'-01').getMonth(),bud=+c.budget||0,bp=bud?s.o/bud*100:0;
   const find=!list.length?'Nenhuma transação neste mês ainda. Use “Adicionar” para lançar gastos e receitas.':bud?(bp>100?`Gastos ${Math.round(bp-100)}% acima do orçamento de ${R(bud)}.`:`Você usou ${Math.round(bp)}% do orçamento de ${R(bud)}${s.s>=0?` e sobraram ${R(s.s)}.`:'.'}`):(s.s>=0?`Sobraram ${R(s.s)} neste mês.`:`Você gastou ${R(-s.s)} a mais do que recebeu.`);
@@ -1342,7 +1410,7 @@ VR.financas=()=>{
   <div class="g2"><section class="card"><header><h3>Para onde foi o dinheiro</h3></header>${bud?`<div class="cbar"><span><b>Orçamento do mês</b></span><b>${R(s.o)} de ${R(bud)}</b><div class="bar" style="--c:${bp>100?'var(--bad)':bp>85?'var(--fac)':'var(--fin)'}"><i style="width:${Math.min(100,bp)}%"></i></div></div>`:''}${cats.length?cats.map(([k,v])=>`<div class="cbar"><span><i class="dot" style="--c:${catCol('out',k)}"></i>${h(k)}</span><b>${R(v)} <span class="mu">· ${Math.round(v/s.o*100)}%</span></b><div class="bar" style="--c:${catCol('out',k)}"><i style="width:${v/cats[0][1]*100}%"></i></div></div>`).join(''):'<p class="empty">Sem gastos neste mês.</p>'}</section>
   <section class="card"><header><h3>Últimos 6 meses</h3></header>${fig({type:'cols',cats:m6.map(x=>MO[pd(x.mm+'-01').getMonth()]),hi:5,series:[{name:'Entradas',color:'var(--fin)',vals:m6.map(x=>x.i)},{name:'Saídas',color:'var(--trab)',vals:m6.map(x=>x.o)},{name:'Investido',color:'var(--c1)',vals:m6.map(x=>Math.max(0,apOf(x.mm)))}],fmt:kfmt,label:'Entradas, saídas e valor investido por mês',tip:i=>`<b>${R(m6[i].i-m6[i].o)}</b><span>saldo de ${MOF[pd(m6[i].mm+'-01').getMonth()]}</span>`+tipRow('var(--fin)','Entradas',R(m6[i].i))+tipRow('var(--trab)','Saídas',R(m6[i].o))+tipRow('var(--c1)','Investido',R(apOf(m6[i].mm))),aria:i=>`${MOF[pd(m6[i].mm+'-01').getMonth()]}: entradas ${R(m6[i].i)}, saídas ${R(m6[i].o)}`},210)}<div class="legend"><span><i style="--c:var(--fin)"></i>Entradas</span><span><i style="--c:var(--trab)"></i>Saídas</span><span><i style="--c:var(--c1)"></i>Investido</span></div></section></div>
   <section class="card" style="margin-bottom:16px"><header><h3>Transações</h3><div class="seg">${[['all','Todas'],['in','Entradas'],['out','Saídas']].map(([k,n])=>`<button class="${ui.finF===k?'on':''}" data-act="finf" data-f="${k}">${n}</button>`).join('')}</div><button class="btn sm" data-act="txnew">${ic('plus')}Lançar</button></header>${txh||'<p class="empty">Nada por aqui neste mês.</p>'}</section>
-  <section class="card"><header><h3>Investimentos</h3><span class="mu" style="font-size:13.5px">aportes em ${MOF[mi]}: <b style="color:var(--ink)">${R(apOf(m))}</b></span>${items.length?`<button class="btn sm ghost" data-act="apnew">${ic('plus')}Aportar</button>`:''}<button class="btn sm" data-act="invnew">${ic('plus')}Investimento</button></header>${items.length?`<div class="g2" style="margin-bottom:6px"><div><h4 style="margin:0 0 4px;font-size:15px">Como está dividido</h4>${segbar(tE.map(([k,v])=>({name:k,v,c:ityCol(k),tc:['Renda fixa (CDB/LCI/LCA)','Ações','FIIs'].includes(k)?'#1a1206':'#fff'})),R)}</div><div><h4 style="margin:0 0 4px;font-size:15px">Evolução do total investido</h4>${hist.length>=2?fig({type:'line',color:'var(--fin)',pts:hist.map(x=>({t:pd(x.d).getTime(),v:+x.cur||0,lab:pd(x.d).getDate()+' '+MO[pd(x.d).getMonth()]})),fmt:kfmt,label:'Evolução do patrimônio investido',tip:i=>`<b>${R(hist[i].cur)}</b><span>${fShort(hist[i].d)} · aplicado ${R(hist[i].ap)}</span>`},170):'<p class="hint">O gráfico aparece a partir da segunda vez que você atualizar os valores.</p>'}</div></div>
+  <section class="card"><header><h3>Investimentos</h3><span class="mu" style="font-size:13.5px">aportes em ${MOF[mi]}: <b style="color:var(--ink)">${R(apOf(m))}</b></span>${items.length?`<button class="btn sm ghost" data-act="apnew">${ic('plus')}Aportar</button>`:''}<button class="btn sm" data-act="invnew">${ic('plus')}Investimento</button></header>${metaHTML(m)}${items.length?`<div class="g2" style="margin-bottom:6px"><div><h4 style="margin:0 0 4px;font-size:15px">Como está dividido</h4>${segbar(tE.map(([k,v])=>({name:k,v,c:ityCol(k),tc:['Renda fixa (CDB/LCI/LCA)','Ações','FIIs'].includes(k)?'#1a1206':'#fff'})),R)}</div><div><h4 style="margin:0 0 4px;font-size:15px">Evolução do total investido</h4>${hist.length>=2?fig({type:'line',color:'var(--fin)',pts:hist.map(x=>({t:pd(x.d).getTime(),v:+x.cur||0,lab:pd(x.d).getDate()+' '+MO[pd(x.d).getMonth()]})),fmt:kfmt,label:'Evolução do patrimônio investido',tip:i=>`<b>${R(hist[i].cur)}</b><span>${fShort(hist[i].d)} · aplicado ${R(hist[i].ap)}</span>`},170):'<p class="hint">O gráfico aparece a partir da segunda vez que você atualizar os valores.</p>'}</div></div>
   <table class="stack"><thead><tr><th>Investimento</th><th>Tipo</th><th class="num">Aplicado</th><th class="num">Valor atual</th><th class="num">Rendimento</th></tr></thead><tbody>${items.map(x=>{const g=(+x.current||0)-(+x.applied||0),p=+x.applied?g/x.applied*100:0;return `<tr data-act="invopen" data-id="${h(x.id)}"><td><b>${h(x.name)}</b></td><td>${h(x.type||'')}</td><td class="num">${R(x.applied)}</td><td class="num">${R(x.current)}</td><td class="num ${g>=0?'pos':'neg'}">${R(g)} (${pct(p)})</td></tr>`}).join('')}</tbody><tfoot><tr><td>Total</td><td></td><td class="num">${R(iv.ap)}</td><td class="num">${R(iv.cur)}</td><td class="num ${iv.g>=0?'pos':'neg'}">${R(iv.g)} (${pct(iv.p)})</td></tr></tfoot></table><p class="hint" style="margin:10px 0 0">Toque num investimento para atualizar o valor atual.</p>`:'<p class="empty">Cadastre seus investimentos (reserva, Tesouro, CDB, ações…) para acompanhar o total e o rendimento.</p>'}</section>`;
 };
 VR.faculdade=()=>{
@@ -1548,12 +1616,12 @@ VR.idiomas=()=>{
   <div class="g2">${heatC}${skC}</div>
   <div class="lgrid"><div class="colst">${cron}</div><div class="colst">${voc}${rules}</div></div>`;
 };
-function apForm(itId){
+function apForm(itId,pv){
   const L=inv().items;if(!L.length){toast('Cadastre primeiro um investimento.');return invForm()}
   open(`<form data-form="ap" data-k="ap"><h2>Aportar ou resgatar</h2>
   <div class="opts" style="margin-bottom:14px">${[['ap','Aporte','var(--fin)'],['rs','Resgate','var(--trab)']].map(([v,n,c])=>`<label class="opt" style="--c:${c}"><input type="radio" name="k" value="${v}" ${v==='ap'?'checked':''}><span>${n}</span></label>`).join('')}</div>
   <label class="fld"><span>Investimento</span><select name="it">${L.map(x=>`<option value="${h(x.id)}" ${x.id===itId?'selected':''}>${h(x.name)}</option>`).join('')}</select></label>
-  <div class="row2"><label class="fld"><span>Valor (R$)</span><input type="text" inputmode="decimal" name="v" required placeholder="0,00" autocomplete="off"></label><label class="fld"><span>Data</span><input type="date" name="d" required value="${T()}" max="${T()}"></label></div>
+  <div class="row2"><label class="fld"><span>Valor (R$)</span><input type="text" inputmode="decimal" name="v" required placeholder="0,00" autocomplete="off" value="${pv>0?mfmt(pv):''}"></label><label class="fld"><span>Data</span><input type="date" name="d" required value="${T()}" max="${T()}"></label></div>
   <p class="hint">O valor entra (ou sai) do total aplicado e do valor atual do investimento, e aparece no gráfico de gastos x investimentos.</p>
   <div class="acts"><button type="button" class="btn ghost" data-act="mclose">Cancelar</button><button class="btn">Salvar</button></div></form>`);
 }
@@ -1837,6 +1905,13 @@ SUB.vocq=(fd,f)=>{
   const I=idi(),o={id:nid(),d:T(),lang:fd.get('lang')==='es'?'es':'en',w:str(fd,'w'),tr:str(fd,'tr'),ex:'',src:''};if(!o.w)return;
   I.vocab.push(o);ui.vlang=o.lang;saveUi();save('idi');refocus='form[data-form=vocq] input[name=w]';render();toast('“'+o.w+'” anotada');
 };
+SUB.meta=fd=>{
+  const m=/^\d{4}-\d{2}$/.test(fd.get('m')||'')?fd.get('m'):T().slice(0,7),k=fd.get('k')==='p'?'p':'v';
+  const v=k==='p'?parseFloat(String(fd.get('vp')||'').replace('%','').replace(',','.').trim()):parseMoney(fd.get('vv'));
+  if(!isFinite(v)||v<=0)return toast(k==='p'?'Digite a porcentagem.':'Digite o valor da meta.');if(k==='p'&&v>100)return toast('A porcentagem vai até 100%.');
+  const L=metas(),only=fd.get('sc')==='o';for(let i=L.length-1;i>=0;i--)if(L[i]&&L[i].from===m&&!!L[i].only===only)L.splice(i,1);
+  const o={id:nid(),from:m,k,v:r2(v),ts:Date.now()};if(only)o.only=true;L.push(o);save('inv');fin('Meta salva');
+};
 SUB.ap=fd=>{
   const v=parseMoney(fd.get('v'));if(!(v>0))return toast('Informe um valor maior que zero.');
   const I=inv(),x=I.items.find(i=>i.id===fd.get('it'));if(!x)return;const sg=fd.get('k')==='rs'?-1:1,d=/^\d{4}-\d{2}-\d{2}$/.test(fd.get('d')||'')&&fd.get('d')<=T()?fd.get('d'):T();
@@ -1969,6 +2044,7 @@ function seed(name){
   DOCS.inv={items:[{id:nid(),name:'Reserva de emergência',type:'Reserva de emergência',applied:3000,current:3185.4,up:t},{id:nid(),name:'Tesouro Selic 2029',type:'Tesouro Direto',applied:1500,current:1612.2,up:t},{id:nid(),name:'CDB 110% do CDI',type:'Renda fixa (CDB/LCI/LCA)',applied:1000,current:1048.9,up:t},{id:nid(),name:'Fundo imobiliário',type:'FIIs',applied:600,current:588.3,up:t},{id:nid(),name:'Ações (carteira)',type:'Ações',applied:400,current:437.1,up:t}]};
   DOCS.inv.hist=[5,4,3,2,1,0].map(k=>{const d=addD(t,-30*k),f=1-k*0.024;return{id:'h-'+d,d,ap:Math.round(6500*(1-k*0.03)),cur:Math.round(6871.9*f*(1-k*0.012))}});
   DOCS.inv.ap=[300,250,400,200,350,300].map((v,k)=>{const mm=addM(t.slice(0,7),k-5),d=mm+'-'+pad(mm===t.slice(0,7)?Math.min(6,+t.slice(8)):6);return{id:nid(),d,v,it:DOCS.inv.items[k%2].id}});
+  DOCS.inv.metas=[{id:nid(),from:addM(t.slice(0,7),-5),k:'v',v:300,ts:Date.now()}];
   DOCS.idi={plan:SEEDPLAN.map(o=>clone(o)),seeded:true,vocab:[['en','grasp','compreender, agarrar'],['en','albeit','embora'],['en','toolbox','caixa de ferramentas'],['en','shrink','encolher, diminuir'],['es','todavía','ainda'],['es','exquisito','delicioso'],['es','embarazada','grávida']].map(([lang,w,tr],i)=>({id:nid(),d:addD(t,-i*3),lang,w,tr,ex:'',src:''}))};
   for(let i=0;i<=45;i++){const d=addD(t,-i),y=d.slice(0,4);let k=0;
     for(const b of DOCS.idi.plan.filter(b=>b.days.includes(dow(d))&&b.lang!=='rest')){k++;if(i===0&&k>1)break;if(((i*13+k*7)%10)<(i<14?7:5))idlDoc(y).log.push({id:nid(),d,p:b.id,lang:b.lang,min:b.min,sk:b.sk,n:''})}
@@ -2008,7 +2084,9 @@ const ACT={
   whide:el=>setDash(d=>{if(!d.hide.includes(el.dataset.w))d.hide.push(el.dataset.w)}),
   wshow:el=>setDash(d=>{d.hide=d.hide.filter(k=>k!==el.dataset.w)}),
   wreset:()=>setDash(d=>{d.order=WORDER.slice();d.size={};for(const k in WIDGETS)d.size[k]=WIDGETS[k].def;d.hide=[]}),
-  apnew:el=>apForm(el.dataset.id||''),
+  apnew:el=>apForm(el.dataset.id||'',+el.dataset.v||0),
+  metaset:el=>metaForm(el.dataset.m||T().slice(0,7)),
+  metadel:el=>{const m=el.dataset.m||T().slice(0,7),L=metas(),r=metaRaw(m);if(r&&r.only){const i=L.indexOf(r);if(i>=0)L.splice(i,1)}else{for(let i=L.length-1;i>=0;i--)if(L[i]&&L[i].from===m&&!L[i].only)L.splice(i,1);if(metaRaw(m))L.push({id:nid(),from:m,k:'none',v:0,ts:Date.now()})}save('inv');fin('Meta removida')},
   ltog:el=>{const {id,day}=el.dataset;if(!day||day>T())return;const b=idi().plan.find(x=>x.id===id);if(!b||b.lang==='rest')return;const lg=blockLog(b,day);
     if(lg){const f=findLog(lg.id);if(f){DOCS[f.k].log.splice(f.i,1);save(f.k)}}
     else{const y=day.slice(0,4);idlDoc(y).log.push({id:nid(),d:day,p:b.id,lang:b.lang==='mix'?'mix':b.lang==='es'?'es':'en',min:+b.min||0,sk:b.sk||'',n:''});save('idl-'+y);if(day===T()&&planMin(day)>0&&minOn(day).t>=planMin(day))toast('Meta de idiomas de hoje cumprida!')}
