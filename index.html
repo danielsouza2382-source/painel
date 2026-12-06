@@ -537,18 +537,27 @@ form[data-od="0"] .f-sg,form[data-od="0"] .f-od{display:none}
 @media(max-width:420px){.mliq .btn span{display:none}}
 .msug{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 6px}.msug .mu{font-size:13px;margin-right:2px}
 .mschip{display:inline-flex;align-items:center;gap:4px;padding:5px 11px 5px 8px;border-radius:99px;border:1px solid var(--ln);background:var(--sf);font-size:13.5px;font-weight:650;min-height:34px}.mschip .ic{width:14px;height:14px;color:var(--mer)}
-.mgh{margin:14px 0 2px;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mu)}
+.mgh,.bygh{display:flex;align-items:center;gap:8px;margin:16px 0 4px;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.mgh>i,.bygh>i{width:12px;height:12px;border-radius:4px;background:var(--mc,var(--gray));flex:none}.mgh span,.bygh span{margin-left:auto;font-weight:650;letter-spacing:0;text-transform:none;color:var(--mu);font-size:13px}
+.bygh{margin:14px 0 6px;padding-bottom:4px;border-bottom:2px solid color-mix(in srgb,var(--mc) 55%,transparent)}
+.mrw{border-left:3px solid var(--mc,transparent);padding-left:8px}
+.mhero .segbar+.legend{display:none}.mcl{display:grid;gap:2px;margin-top:8px}.mcl>div{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--ln);font-size:14.5px}.mcl>div:last-child{border:0}.mcl i{width:12px;height:12px;border-radius:4px;background:var(--mc)}.mcl span{overflow-wrap:anywhere}
+.bybar{display:flex;gap:2px;height:6px;margin-top:6px;border-radius:3px;overflow:hidden;max-width:220px}.bybar i{flex:var(--f) 1 0;background:var(--mc);min-width:3px}
 .mrw{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--ln);min-height:46px}
-.mck{width:26px;height:26px;border-radius:8px;border:2px solid var(--mer);flex:none;display:grid;place-items:center;color:#fff;margin:0 2px}
-.mrw.ck .mck{background:var(--mer)}.mck .ic{width:17px;height:17px;stroke-width:3}
+.mck{width:26px;height:26px;border-radius:8px;border:2px solid var(--mc,var(--mer));flex:none;display:grid;place-items:center;color:#fff;margin:0 2px}
+.mrw.ck .mck{background:var(--mc,var(--mer))}.mck .ic{width:17px;height:17px;stroke-width:3}
 .mnm{flex:1 1 auto;min-width:0;text-align:left;font-size:15.5px;overflow-wrap:anywhere;padding:10px 0;line-height:1.3}.mnm small{color:var(--mu);font-size:13px;font-weight:650}
 .mrw.ck .mnm{text-decoration:line-through;color:var(--mu)}
 .mpr{font-size:13px;color:var(--mu);white-space:nowrap}
 .mdel{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:var(--mu);flex:none}.mdel .ic{width:17px;height:17px}
 .mcart{margin-top:10px}
-.fxr{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--ln);text-align:left;width:100%}.fxr span{min-width:0;overflow-wrap:anywhere}.fxr b{white-space:nowrap;font-weight:700}
+.fxr{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--ln);text-align:left;width:100%}.fxr span{min-width:0;overflow-wrap:anywhere}.fxd{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--mc);margin-right:8px;vertical-align:1px}.fxr b{white-space:nowrap;font-weight:700}
 .ftot{display:flex;justify-content:space-between;gap:10px;padding:12px 0 2px;font-weight:750}.ftot b{font-size:18px}
-.byits{display:grid;gap:6px;margin-bottom:6px}.byr{display:grid;grid-template-columns:minmax(0,1fr) 4.6em 5.8em;gap:6px}.byr input{min-width:0}
+.byits{display:grid;gap:8px;margin-bottom:6px}
+.byr{display:grid;grid-template-columns:minmax(0,1fr) 4.4em 5.6em;grid-template-areas:'n n n' 'c q p';gap:6px;padding:8px 8px 8px 10px;border-radius:14px;border:1px solid var(--ln);border-left:4px solid var(--mc);background:color-mix(in srgb,var(--mc) 6%,var(--sf))}
+.byr input,.byr select{min-width:0}.byr .byn{grid-area:n}.byr .byc{grid-area:c}.byr [name^=it_q_]{grid-area:q}.byr [name^=it_p_]{grid-area:p}
+.byc{font-size:14px;font-weight:650;padding-left:10px;color:var(--ink);border-color:color-mix(in srgb,var(--mc) 45%,var(--ln))}
+@media(min-width:700px){.byr{grid-template-columns:minmax(0,1fr) 11em 4.6em 6em;grid-template-areas:'n c q p'}}
 .mval.sm{margin:0 0 6px}.mval.sm>b{font-size:21px}
 .mwl .mrw{min-height:42px}.mwl .mnm{padding:8px 0}
 .meta{border:1px solid color-mix(in srgb,var(--c1) 30%,var(--ln));background:color-mix(in srgb,var(--c1) 6%,var(--sf));border-radius:16px;padding:14px 16px;margin:0 0 16px}
@@ -1192,7 +1201,7 @@ function txEffect(tx,sg){
   else{if(!num(b.bal))return false;b.bal=r2(b.bal+(tx.k==='in'?v:-v))}
   return true;
 }
-const accName=tx=>{const b=tx&&tx.acc?findBk(tx.acc):null;return b?b.name+(tx.via==='c'?' · crédito':' · conta'):''};
+const accName=tx=>{const b=tx&&tx.acc?findBk(tx.acc):null;return b?b.name+(tx.via==='c'?' · crédito':' · conta'):tx&&tx.pm==='mb'?'Mumbuca':''};
 function ctWaterfall(t){
   const rows=[['Dinheiro nas contas',0,t.pos,'var(--fin)','+']];
   if(t.neg>0)rows.push(['Cheque especial usado',t.pos-t.neg,t.pos,'var(--bad)','−']);
@@ -1264,7 +1273,7 @@ const chks=()=>(Array.isArray(ctas().chk)?ctas().chk:[]).filter(c=>c&&typeof c.d
 function inPer(d,ts,a,b){const af=!a||d>a.d||(d===a.d&&ts>a.ts),bf=!b||d<b.d||(d===b.d&&ts<=b.ts);return af&&bf}
 function cfFlows(a,b){
   let i=0,o=0,ap=0,n=0;
-  for(const k of Object.keys(DOCS))if(/^fin-\d{4}$/.test(k))for(const x of (DOCS[k].tx||[])){if(!x||x.rc||typeof x.d!=='string')continue;if(!inPer(x.d,tsOf(x.id),a,b))continue;n++;if(x.k==='in')i+=+x.v||0;else o+=+x.v||0}
+  for(const k of Object.keys(DOCS))if(/^fin-\d{4}$/.test(k))for(const x of (DOCS[k].tx||[])){if(!x||x.rc||x.pm==='mb'||typeof x.d!=='string')continue;if(!inPer(x.d,tsOf(x.id),a,b))continue;n++;if(x.k==='in')i+=+x.v||0;else o+=+x.v||0}
   for(const x of (inv().ap||[])){if(!x||typeof x.d!=='string')continue;if(inPer(x.d,tsOf(x.id),a,b))ap+=+x.v||0}
   return{i,o,ap,n,net:i-o-ap};
 }
@@ -1272,7 +1281,7 @@ function cfPeriods(){
   const C=chks();if(C.length<2)return[];
   const P=C.slice(1).map((b,k)=>({a:C[k],b,f:{i:0,o:0,ap:0,n:0},adj:0})),byId={};P.forEach(p=>byId[p.b.id]=p);
   const at=(d,ts)=>{let lo=0,hi=C.length;while(lo<hi){const md=(lo+hi)>>1,c=C[md];if(c.d>d||(c.d===d&&c.ts>=ts))hi=md;else lo=md+1}return lo};
-  for(const k of Object.keys(DOCS))if(/^fin-\d{4}$/.test(k))for(const x of (DOCS[k].tx||[])){if(!x||typeof x.d!=='string')continue;const v=+x.v||0;
+  for(const k of Object.keys(DOCS))if(/^fin-\d{4}$/.test(k))for(const x of (DOCS[k].tx||[])){if(!x||x.pm==='mb'||typeof x.d!=='string')continue;const v=+x.v||0;
     if(x.rc){const p=byId[x.rc];if(p)p.adj+=(x.k==='in'?1:-1)*v;continue}
     const j=at(x.d,tsOf(x.id));if(j<1||j>=C.length)continue;const f=P[j-1].f;f.n++;if(x.k==='in')f.i+=v;else f.o+=v}
   for(const x of (inv().ap||[])){if(!x||typeof x.d!=='string')continue;const j=at(x.d,tsOf(x.id));if(j<1||j>=C.length)continue;P[j-1].f.ap+=+x.v||0}
@@ -1423,20 +1432,25 @@ function metaForm(m){
 const mer=()=>D('mer',()=>({list:[],fixos:[],maxh:{}}));
 const nrm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
 const nkey=s=>nrm(s).split(' ').map(w=>w.length>3?w.replace(/(oes|aes)$/,'ao').replace(/s$/,''):w).join(' ');
-const MCATS=[['hort','Hortifrúti'],['carn','Carnes e ovos'],['lat','Frios e laticínios'],['pad','Padaria'],['merc','Mercearia'],['beb','Bebidas'],['cong','Congelados'],['limp','Limpeza'],['hig','Higiene'],['pet','Pet'],['out','Outros']];
-const MCN=Object.fromEntries(MCATS);
-const MKW={hort:'banana|maca|tomate|alface|cebola|alho|batata|cenoura|limao|laranja|fruta|verdura|legume|mamao|abacate|uva|morango|pepino|pimentao|brocolis|couve|abobora|mandioca|aipim|salsa|coentro|cebolinha|cheiro verde|melancia|melao|abacaxi|manga|chuchu|beterraba|inhame|gengibre|rucula|espinafre|repolho|kiwi|pera|ameixa|tangerina|mexerica|batata doce',
-carn:'carne|frango|peixe|ovo|linguica|salsicha|bife|patinho|acem|file|costela|porco|bacon|carne moida|hamburguer|coxa|sobrecoxa|peito de frango|tilapia|salmao|camarao|alcatra|picanha|musculo',
-lat:'leite|queijo|iogurte|manteiga|margarina|requeijao|presunto|mortadela|peito de peru|nata|coalhada|mussarela|mucarela|parmesao|ricota|cream cheese|leite fermentado',
-pad:'pao|paes|bisnaguinha|bolo|torrada|rosca|croissant|pao frances|pao de forma',
-merc:'arroz|feijao|macarrao|oleo|azeite|acucar|sal|cafe|farinha|fuba|molho|extrato|atum|sardinha|milho|ervilha|biscoito|bolacha|cereal|aveia|granola|tempero|vinagre|maionese|ketchup|mostarda|chocolate|achocolatado|leite condensado|creme de leite|leite em po|gelatina|fermento|lentilha|grao de bico|pipoca|amendoim|castanha|mel|geleia|cha|tapioca|goma|polvilho|miojo|farofa|azeitona|whey',
-beb:'agua|refrigerante|refri|suco|cerveja|vinho|energetico|coca|guarana|isotonico|agua de coco|agua com gas',
-cong:'sorvete|lasanha|pizza|congelado|congelada|nuggets|polpa|pao de queijo|hamburguer congelado|batata congelada|acai',
-limp:'detergente|sabao|sabao em po|amaciante|desinfetante|agua sanitaria|alvejante|esponja|saco de lixo|papel toalha|multiuso|limpador|lustra moveis|vassoura|pano|cloro|lava roupa|lava loucas|tira manchas|inseticida',
-hig:'papel higienico|sabonete|shampoo|xampu|condicionador|pasta de dente|creme dental|escova de dente|desodorante|fio dental|absorvente|barbeador|lamina|cotonete|algodao|protetor solar|hidratante|enxaguante',
-pet:'racao|areia de gato|petisco|sache'};
+const MCATS=[['hort','Hortifrúti'],['carn','Carnes e ovos'],['lat','Frios e laticínios'],['pad','Padaria'],['merc','Mercearia'],['beb','Bebidas'],['cong','Congelados'],['limp','Limpeza e higiene'],['out','Outros']];
+const MCC={lat:'var(--c1)',merc:'var(--c2)',cong:'var(--c3)',pad:'var(--c4)',limp:'var(--c5)',hort:'var(--c6)',beb:'var(--c7)',carn:'var(--c8)',out:'var(--gray)'};
+const MPAL=['lat','merc','cong','pad','limp','hort','beb','carn','out'];
+const mcK=c=>c==='hig'?'limp':c==='pet'?'out':MCC[c]?c:'';
+const mcOf=x=>mcK(x&&x.c)||mcatOf(x&&x.n);
+const MCN=Object.assign(Object.fromEntries(MCATS),{hig:'Limpeza e higiene',pet:'Outros'});
+const MKW={hort:'banana|maca|tomate|alface|cebola|alho|batata|cenoura|limao|laranja|fruta|verdura|legume|mamao|abacate|uva|morango|pepino|pimentao|brocolis|couve|abobora|mandioca|aipim|salsa|coentro|cebolinha|cheiro verde|melancia|melao|abacaxi|manga|chuchu|beterraba|inhame|gengibre|rucula|espinafre|repolho|kiwi|pera|ameixa|tangerina|mexerica|batata doce|hortifruti|hortalica|ovo caipira|quiabo|jilo|berinjela|abobrinha|vagem',
+carn:'carne|frango|peixe|ovo|linguica|salsicha|bife|patinho|acem|file|costela|porco|bacon|carne moida|hamburguer|coxa|sobrecoxa|peito de frango|peito frango|file peito|tilapia|salmao|camarao|alcatra|picanha|musculo|steak|almondega|cortes|suino|bovino|sassami|asa frango|frango inteiro|carne seca|charque|calabresa',
+lat:'leite|queijo|iogurte|manteiga|margarina|requeijao|presunto|mortadela|peito de peru|peito peru|nata|coalhada|mussarela|mucarela|parmesao|ricota|cream cheese|leite fermentado|beb lactea|bebida lactea|leite uht|queijo minas|queijo prato|creme de ricota|danone|petit suisse|salame',
+pad:'pao|paes|bisnaguinha|bolo|torrada|rosca|croissant|pao frances|pao de forma|pao forma|pao hot dog|pao hamburguer|pao integral|sonho|broa|panetone',
+merc:'arroz|feijao|macarrao|oleo|azeite|acucar|sal|cafe|farinha|fuba|molho|molho tom|extrato|atum|sardinha|milho|ervilha|biscoito|bolacha|cereal|aveia|granola|tempero|vinagre|maionese|ketchup|mostarda|chocolate|achocolatado|leite condensado|creme de leite|leite em po|gelatina|fermento|lentilha|grao de bico|pipoca|amendoim|castanha|mel|geleia|cha|tapioca|goma|polvilho|miojo|macarrao inst|farofa|azeitona|whey|doce leite|doce de leite|rosquinha|wafer|cookie|cafe soluvel|cappuccino|adocante|caldo|knorr|sazon|catchup|massa|lasanha massa|creme vegetal|bombom|bala|chiclete|salgadinho|batata palha|amido|maizena|leite coco|coco ralado|ervas|oregano',
+beb:'agua|refrigerante|refri|suco|cerveja|vinho|energetico|coca|guarana|isotonico|agua de coco|agua com gas|refrig|cerv|espumante|vodka|cachaca|whisky|gin|cha gelado|h2oh|gatorade|tto',
+cong:'sorvete|lasanha|pizza|congelado|congelada|nuggets|polpa|pao de queijo|pao queijo|hamburguer congelado|batata congelada|acai|bat pre frita|batata pre frita|pre frita|empanado|steak empanado|picole|lasanha congelada',
+limp:'detergente|sabao|sabao em po|amaciante|desinfetante|agua sanitaria|alvejante|esponja|saco de lixo|saco lixo|papel toalha|multiuso|limpador|lustra moveis|vassoura|pano|cloro|lava roupa|lava roupas|lava loucas|tira manchas|inseticida|deterg|desinf|limpa vidro|odorizador|bom ar|papel higienico|pap hig|papel hig|sabonete|shampoo|xampu|condicionador|pasta de dente|creme dental|cr dental|escova de dente|escova dental|desodorante|desod|fio dental|absorvente|barbeador|lamina|cotonete|algodao|protetor solar|hidratante|enxaguante|enxag|fralda|lenco umedecido|aparelho barbear',
+out:'racao|areia de gato|petisco|sache|sacola|sacolas|sacola reciclavel|pilha|lampada|vela|carvao|fosforo'};
 let MKL=null;
-const mcatOf=n=>{if(!MKL){MKL=[];for(const k in MKW)for(const w of MKW[k].split('|'))MKL.push([w,k]);MKL.sort((a,b)=>b[0].length-a[0].length)}const s=' '+nrm(n)+' ';for(const [w,k] of MKL)if(s.includes(' '+w+' ')||s.includes(' '+w+'s ')||s.includes(' '+w+'es '))return k;return 'out'};
+const mcatOf=n=>{if(!MKL){MKL=[];for(const k in MKW)for(const w of MKW[k].split('|'))MKL.push([w,k]);MKL.sort((a,b)=>b[0].length-a[0].length)}const s=' '+nrm(n)+' ';for(const [w,k] of MKL)if(s.includes(' '+w+' ')||s.includes(' '+w+'s ')||s.includes(' '+w+'es '))return k;
+  const T_=nrm(n).split(' ').filter(x=>x.length>=3&&!/^\d/.test(x));if(T_.length)for(const [w,k] of MKL){const W=w.split(' ');if(W.length>T_.length)continue;if(W.every((ww,ix)=>{const x=T_[ix];return x&&ww.length>=3&&(ww.startsWith(x)||x.startsWith(ww))}))return k}
+  return 'out'};
 function mlParse(raw){
   const s=String(raw||'').trim().replace(/\s+/g,' ');if(!s)return null;
   const m=s.match(/^(\d+(?:[.,]\d+)?)\s*(x|un|und|unid|kg|g|gr|l|lt|ml|pct|pcts|pacotes?|cx|caixas?|dz|duzias?|latas?|garrafas?|fardos?)?\.?\s+(?:de\s+)?(.+)$/i)||s.match(/^(\d+(?:[.,]\d+)?)(kg|g|l|ml)(?:\s+de)?\s+(.+)$/i);
@@ -1453,7 +1467,7 @@ function mPrices(){
   for(const f of mer().fixos)if(f&&+f.p>0){const key=nkey(f.n);if(!P[key])P[key]={p:+f.p,d:'',n:f.n}}
   return MPR=P;
 }
-const mPrice=n=>{const P=mPrices(),k=nkey(n);let r=P[k];if(!r&&k){let best=null;for(const v of Object.values(P))if(v.n&&tokMatch(n,v.n)&&(!best||v.d>best.d))best=v;r=best;P[k]=best||{p:0,d:'',n:''}}return r&&r.p>0?r.p:null};
+const mPrice=n=>{const P=mPrices(),k=nkey(n);let r=P[k];if(!r&&k){let best=null;for(const v of Object.values(P))if(v.n&&listMatch(n,v.n)&&(!best||v.d>best.d))best=v;r=best;P[k]=best||{p:0,d:'',n:''}}return r&&r.p>0?r.p:null};
 function mSugs(){
   const inL=new Set(mer().list.filter(x=>x&&!x.ck).map(x=>nkey(x.n))),C={},lim=addD(T(),-120);
   for(const k of Object.keys(DOCS))if(/^fin-\d{4}$/.test(k))for(const x of (DOCS[k].tx||[]))if(x&&x.mk&&!x.nf&&Array.isArray(x.it)&&x.d>=lim)for(const it of x.it){if(!it||!it.n)continue;const key=nkey(it.n);if(inL.has(key))continue;(C[key]=C[key]||{n:it.n,c:0}).c++}
@@ -1466,9 +1480,23 @@ function mlAdd(raws){
     L.push({id:nid(),n:p.n,q:p.q,c:mcatOf(p.n),ts:Date.now()});n++}
   return{n,dup};
 }
-const mlRow=x=>{const p=mPrice(x.n);return `<div class="mrw ${x.ck?'ck':''}"><button class="mck" data-act="mltog" data-id="${h(x.id)}" role="checkbox" aria-checked="${x.ck?'true':'false'}" aria-label="${x.ck?'Tirar do carrinho':'Pôr no carrinho'}: ${h(x.n)}">${x.ck?ic('check'):''}</button><button class="mnm" data-act="mledit" data-id="${h(x.id)}">${h(x.n)}${x.q?` <small>${h(x.q)}</small>`:''}</button>${p?`<span class="mpr">~${R(p)}</span>`:''}<button class="mdel" data-act="mldel" data-id="${h(x.id)}" aria-label="Remover ${h(x.n)} da lista">${ic('x')}</button></div>`};
+const mlRow=x=>{const p=mPrice(x.n);return `<div class="mrw ${x.ck?'ck':''}" style="--mc:${MCC[mcOf(x)]}"><button class="mck" data-act="mltog" data-id="${h(x.id)}" role="checkbox" aria-checked="${x.ck?'true':'false'}" aria-label="${x.ck?'Tirar do carrinho':'Pôr no carrinho'}: ${h(x.n)}">${x.ck?ic('check'):''}</button><button class="mnm" data-act="mledit" data-id="${h(x.id)}">${h(x.n)}${x.q?` <small>${h(x.q)}</small>`:''}</button>${p?`<span class="mpr">~${R(p)}</span>`:''}<button class="mdel" data-act="mldel" data-id="${h(x.id)}" aria-label="Remover ${h(x.n)} da lista">${ic('x')}</button></div>`};
 function merEst(arr){let s=0,n=0;for(const x of arr){const p=mPrice(x.n);if(p){s+=p;n++}}return{s:r2(s),n}}
 function merRest(m){const td=m===T().slice(0,7)?+T().slice(8):1,dim=new Date(+m.slice(0,4),+m.slice(5,7),0).getDate();return dim-td+1}
+const buyBar=x=>{const it=Array.isArray(x.it)?x.it.filter(i=>i&&+i.p>0):[];if(!it.length)return '';const C={};for(const i of it){const k=mcOf(i);C[k]=(C[k]||0)+(+i.p)}const t=Object.values(C).reduce((a,v)=>a+v,0);return `<span class="bybar" aria-hidden="true">${MPAL.filter(k=>C[k]).map(k=>`<i style="--f:${(C[k]/t).toFixed(4)};--mc:${MCC[k]}"></i>`).join('')}</span>`};
+function merCats(m){
+  const C={},T_={v:0,det:0,mb:0};for(const x of merTx(m)){if(x.au)continue;const v=+x.v||0;T_.v+=v;if(x.pm==='mb')T_.mb+=v;const it=Array.isArray(x.it)?x.it.filter(i=>i&&+i.p>0):[],s=it.reduce((a,i)=>a+(+i.p),0);
+    if(!s)continue;const f=s>v&&v>0?v/s:1;for(const i of it){const k=mcOf(i);C[k]=(C[k]||0)+(+i.p)*f}T_.det+=Math.min(s,v||s)}
+  return{C,T:T_,rest:Math.max(0,T_.v-T_.det)};
+}
+function merCatHTML(m){
+  const {C,T:T_,rest}=merCats(m);if(!T_.v)return '';const mn=mName(m);
+  const parts=MPAL.filter(k=>C[k]>=0.01).map(k=>({k,name:MCN[k],v:r2(C[k]),c:MCC[k]}));
+  const rows=[...parts].sort((a,b)=>b.v-a.v);
+  return `${parts.length?`<h4 class="mh4">Por categoria em ${mn}</h4>${segbar(parts.concat(rest>=1?[{name:'Sem itens',v:r2(rest),c:'color-mix(in srgb,var(--gray) 35%,var(--sf))',tc:'var(--ink)'}]:[]),R)}
+  <div class="mcl">${rows.map(p=>`<div><i style="--mc:${p.c}"></i><span>${p.name}</span><b>${R(p.v)}</b></div>`).join('')}${rest>=1?`<div><i style="--mc:var(--gray)"></i><span class="mu">Compras sem itens</span><b>${R(rest)}</b></div>`:''}</div>`:''}
+  ${T_.mb>=0.01?`<p class="hint" style="margin:8px 0 0">${R(T_.mb)} pagos com Mumbuca (${Math.round(T_.mb/T_.v*100)}% do mercado do mês).</p>`:''}`;
+}
 VR.mercado=()=>{
   const M=mer(),m=T().slice(0,7),mn=mName(m),sp=merSpent(m),mx=merMax(m),left=r2(mx-sp),rest=merRest(m);
   const L=M.list.filter(x=>x&&x.n),op=L.filter(x=>!x.ck),cart=L.filter(x=>x.ck),F=M.fixos.filter(x=>x&&x.n),sugs=mSugs(),est=merEst(L);
@@ -1480,8 +1508,8 @@ VR.mercado=()=>{
     <p class="mrep">${sp<=mx?`Sobram <b>${R(left)}</b> para ${plural(rest,'dia','dias')}${rest>=7?` (cerca de ${R(left/(rest/7))} por semana)`:''}.`:`Passou <b class="neg">${R(sp-mx)}</b> do teto.`} <button class="lnk" data-act="mermax">mudar teto</button></p>`
    :`<div class="mval"><b>${R(sp)}</b><span class="mu">em mercado neste mês</span></div><div class="mempty" style="margin-top:6px"><p class="mu" style="margin:0;flex:1 1 220px">Defina quanto pode gastar em mercado por mês e eu mostro quanto ainda dá para gastar.</p><button class="btn sm ghost" data-act="mermax">Definir teto</button></div>`}
   ${est.n?`<p class="hint" style="margin:8px 0 0">A lista está estimada em <b>${R(est.s)}</b>${est.n<L.length?` (${est.n} de ${plural(L.length,'item','itens')} com preço conhecido)`:''}${mx&&sp<=mx?(est.s<=left?', cabe no que sobra.':`, passa do que sobra em ${R(est.s-left)}.`):'.'}</p>`:''}
-  ${chart}</section>`;
-  const groups=MCATS.map(([k,nm])=>{const it=op.filter(x=>(x.c&&MCN[x.c]?x.c:mcatOf(x.n))===k);return it.length?`<h4 class="mgh">${nm}</h4>${it.map(mlRow).join('')}`:''}).join('');
+  ${merCatHTML(m)}${chart}</section>`;
+  const groups=MCATS.map(([k,nm])=>{const it=op.filter(x=>mcOf(x)===k);return it.length?`<h4 class="mgh" style="--mc:${MCC[k]}"><i></i>${nm}<span>${it.length}</span></h4>${it.map(mlRow).join('')}`:''}).join('');
   const list=`<section class="card mlist"><header><h3>Lista de compras</h3><span class="mu">${op.length?plural(op.length,'item','itens'):''}</span></header>
   <form data-form="mli" class="mliq"><input type="text" name="n" maxlength="300" placeholder="O que acabou? Ex.: café, 2 leites" autocomplete="off" enterkeyhint="done" aria-label="Adicionar à lista de compras"><button class="btn" aria-label="Adicionar">${ic('plus')}<span>Adicionar</span></button></form>
   ${sugs.length?`<div class="msug"><span class="mu">Sempre volta:</span>${sugs.map(s=>`<button class="mschip" data-act="mlsug" data-n="${h(s.n)}">${ic('plus')}${h(s.n)}</button>`).join('')}</div>`:''}
@@ -1490,12 +1518,12 @@ VR.mercado=()=>{
   const ft=merEst(F);
   const fixos=`<section class="card"><header><h3>Compra do mês</h3><button class="btn sm ghost" data-act="fxnew">${ic('plus')}Item</button></header>
   <p class="mu" style="margin:0 0 8px;font-size:14.5px">Os itens que você compra todo mês. Na hora da compra grande, ponha tudo na lista de uma vez.</p>
-  ${F.length?`<div class="fxl">${F.map(x=>{const p=+x.p>0?+x.p:mPrice(x.n);return `<button class="fxr" data-act="fxedit" data-id="${h(x.id)}"><span>${h(x.n)}${x.q?` <small class="mu">${h(x.q)}</small>`:''}</span><b>${p?R(p):''}</b></button>`}).join('')}</div>
+  ${F.length?`<div class="fxl">${F.map(x=>{const p=+x.p>0?+x.p:mPrice(x.n);return `<button class="fxr" data-act="fxedit" data-id="${h(x.id)}" style="--mc:${MCC[mcOf(x)]}"><span><i class="fxd"></i>${h(x.n)}${x.q?` <small class="mu">${h(x.q)}</small>`:''}</span><b>${p?R(p):''}</b></button>`}).join('')}</div>
     <div class="ftot"><span>Estimativa${ft.n<F.length?` (${ft.n} de ${F.length} com preço)`:''}</span><b>${R(ft.s)}</b></div>${mx&&ft.s?`<p class="hint" style="margin:2px 0 10px">${Math.round(ft.s/mx*100)}% do teto do mês.</p>`:''}
     <button class="btn sm" data-act="fxall">${ic('cart')}Pôr tudo na lista</button>`:'<p class="empty">Nenhum item ainda. Ex.: arroz 5 kg, feijão, café, papel higiênico.</p>'}</section>`;
   const B=merTx(m).filter(x=>!x.au).sort((a,b)=>b.d.localeCompare(a.d));
   const buys=`<section class="card"><header><h3>Compras de ${mn}</h3><a class="lnk" href="#financas">ver em Finanças</a></header>
-  ${B.length?B.map(x=>`<button class="tx" data-act="buyopen" data-id="${h(x.id)}"><span class="ti" style="--c:var(--mer)">${ic('cart')}</span><span class="txm"><b>${h(x.desc||'Mercado')}</b><span>${cap(fShort(x.d))}${Array.isArray(x.it)&&x.it.length?' · '+plural(x.it.length,'item','itens'):''}${x.acc?' · '+h(accName(x)):''}</span></span><span class="tv">− ${R(x.v)}</span></button>`).join(''):'<p class="empty">Nenhuma compra registrada neste mês. Depois do mercado, toque em “Importar nota” para ler a nota fiscal, ou em “Registrar compra” para lançar só o total.</p>'}</section>`;
+  ${B.length?B.map(x=>`<button class="tx" data-act="buyopen" data-id="${h(x.id)}"><span class="ti" style="--c:var(--mer)">${ic('cart')}</span><span class="txm"><b>${h(x.desc||'Mercado')}</b><span>${cap(fShort(x.d))}${Array.isArray(x.it)&&x.it.length?' · '+plural(x.it.length,'item','itens'):''}${accName(x)?' · '+h(accName(x)):''}</span>${buyBar(x)}</span><span class="tv">− ${R(x.v)}</span></button>`).join(''):'<p class="empty">Nenhuma compra registrada neste mês. Depois do mercado, toque em “Importar nota” para ler a nota fiscal, ou em “Registrar compra” para lançar só o total.</p>'}</section>`;
   return hero+`<div class="g2">${list}<div>${fixos}${buys}</div></div>`;
 };
 WR.mer=()=>{
@@ -1527,7 +1555,13 @@ function maxForm(){
   ${av.length?`<p class="hint" style="margin-top:-6px">Média dos últimos meses: ${R(av.reduce((a,v)=>a+v,0)/av.length)}.</p>`:''}
   <div class="acts">${mx?'<button type="button" class="btn ghost danger" data-act="mermax0">Remover teto</button>':''}<span class="sp"></span><button type="button" class="btn ghost" data-act="mclose">Cancelar</button><button class="btn">Salvar</button></div></form>`);
 }
-const byRowH=(i,x)=>`<div class="byr"><input type="text" name="it_n_${i}" maxlength="60" value="${h(x&&x.n||'')}" placeholder="Item" autocomplete="off" aria-label="Item ${i+1}"><input type="text" name="it_q_${i}" maxlength="20" value="${h(x&&x.q||'')}" placeholder="Qtd" autocomplete="off" aria-label="Quantidade do item ${i+1}"><input type="text" inputmode="decimal" name="it_p_${i}" value="${x&&+x.p>0?mfmt(x.p):''}" placeholder="R$" autocomplete="off" aria-label="Preço do item ${i+1}"></div>`;
+const byRowH=(i,x)=>{const k=x&&x.n?mcOf(x):'';return `<div class="byr" style="--mc:${k?MCC[k]:'var(--gray)'}"><input type="text" class="byn" name="it_n_${i}" maxlength="60" value="${h(x&&x.n||'')}" placeholder="Item" autocomplete="off" aria-label="Item ${i+1}"><select class="byc" name="it_c_${i}" aria-label="Categoria do item ${i+1}"><option value="" ${k?'':'selected'}>Categoria…</option>${MCATS.map(([c,n])=>`<option value="${c}" ${k===c?'selected':''}>${n}</option>`).join('')}</select><input type="text" name="it_q_${i}" maxlength="20" value="${h(x&&x.q||'')}" placeholder="Qtd" autocomplete="off" aria-label="Quantidade do item ${i+1}"><input type="text" inputmode="decimal" name="it_p_${i}" value="${x&&+x.p>0?mfmt(x.p):''}" placeholder="R$" autocomplete="off" aria-label="Preço do item ${i+1}"></div>`};
+function byRowsH(rows){
+  const real=rows.filter(x=>x&&x.n);if(!real.length)return rows.map((x,i)=>byRowH(i,x)).join('');
+  let i=0,o='';for(const [k,nm] of MCATS){const g=real.filter(x=>mcOf(x)===k);if(!g.length)continue;const sub=g.reduce((a,x)=>a+(+x.p||0),0);
+    o+=`<h4 class="bygh" style="--mc:${MCC[k]}"><i></i>${nm}<span>${plural(g.length,'item','itens')}${sub?' · '+R(sub):''}</span></h4>`+g.map(x=>byRowH(i++,x)).join('')}
+  return o;
+}
 function nfBanner(P){
   const sum=r2(P.it.reduce((a,x)=>a+(+x.p||0),0));
   return `<div class="nfs"><b>${plural(P.it.length,'item lido','itens lidos')}</b>${P.v?` · total ${R(P.v)}`:''}${P.d?` · ${fShort(P.d)}`:''}${P.pay?` · pago no ${P.pay==='c'?'crédito':'débito ou Pix'}`:''}
@@ -1543,12 +1577,12 @@ function buyForm(id,fromList,pre){
   <input type="hidden" name="id" value="${h(id||'')}"><input type="hidden" name="k" value="out"><input type="hidden" name="mk" value="1"><input type="hidden" name="rc" value=""><input type="hidden" name="cout" value="${h(t&&COUT.includes(t.cat)?t.cat:'Alimentação')}"><input type="hidden" name="desc" value="${h(t?t.desc:'')}">${fromList?'<input type="hidden" name="fromlist" value="1">':''}
   <div class="row2"><label class="fld"><span>Total pago (R$)</span><input type="text" inputmode="decimal" name="v" value="${t?mfmt(t.v):P&&P.v?mfmt(P.v):''}" placeholder="${est?'~'+mfmt(est):'0,00'}" autocomplete="off"></label><label class="fld"><span>Data</span><input type="date" name="d" required value="${h(t?t.d:P&&P.d?P.d:T())}" max="${T()}"></label></div>
   <label class="fld"><span>Mercado (opcional)</span><input type="text" name="pl" maxlength="40" value="${h(t?t.pl||'':P?P.pl||'':'')}" placeholder="Ex.: Assaí, Guanabara" autocomplete="off" list="mplaces"></label>${places.length?`<datalist id="mplaces">${places.map(p=>`<option value="${h(p)}">`).join('')}</datalist>`:''}
-  ${ctas().banks.length?`<label class="fld"><span>Pago com</span><select name="acc"><option value="">Não informar</option>${ctas().banks.map(b=>`<option value="${h(b.id)}|c" ${(t?t.acc===b.id&&t.via==='c':ui.lastAcc===b.id+'|c')?'selected':''}>${h(b.name)} · cartão de crédito</option><option value="${h(b.id)}|d" ${(t?t.acc===b.id&&t.via!=='c':ui.lastAcc===b.id+'|d')?'selected':''}>${h(b.name)} · conta (débito/Pix)</option>`).join('')}</select></label>`:''}
-  <div class="fld"><span class="lbl">Itens (opcional)</span><div class="byits">${rows.map((x,i)=>byRowH(i,x)).join('')}</div><button type="button" class="lnk" data-act="byrow">${ic('plus')}Mais um item</button></div>
+  ${`<label class="fld"><span>Pago com</span><select name="acc"><option value="">Não informar</option>${ctas().banks.map(b=>`<option value="${h(b.id)}|c" ${(t?t.acc===b.id&&t.via==='c':ui.lastAcc===b.id+'|c')?'selected':''}>${h(b.name)} · cartão de crédito</option><option value="${h(b.id)}|d" ${(t?t.acc===b.id&&t.via!=='c':ui.lastAcc===b.id+'|d')?'selected':''}>${h(b.name)} · conta (débito/Pix)</option>`).join('')}<option value="mumbuca|m" ${(t?t.pm==='mb':ui.lastAcc==='mumbuca|m')?'selected':''}>Mumbuca</option></select></label>`}
+  <div class="fld"><span class="lbl">Itens (opcional)</span><div class="byits">${byRowsH(rows)}</div><button type="button" class="lnk" data-act="byrow">${ic('plus')}Mais um item</button></div>
   <p class="hint">Se deixar o total em branco, uso a soma dos preços dos itens. Com preço, o painel aprende quanto cada item custa.</p>
   ${actsRow(!!t,'tx',id)}</form>`);
 }
-function mkItems(fd){const o=[];for(let i=0;i<80;i++){const n=String(fd.get('it_n_'+i)||'').trim();if(!n)continue;const q=String(fd.get('it_q_'+i)||'').trim().slice(0,20),p=parseMoney(fd.get('it_p_'+i)),x={n:cap(n).slice(0,60)};if(q)x.q=q;if(p>0)x.p=r2(p);o.push(x)}return o}
+function mkItems(fd){const o=[];for(let i=0;i<200;i++){const n=String(fd.get('it_n_'+i)||'').trim();if(!n)continue;const q=String(fd.get('it_q_'+i)||'').trim().slice(0,20),p=parseMoney(fd.get('it_p_'+i)),c=String(fd.get('it_c_'+i)||''),x={n:cap(n).slice(0,60),c:MCC[c]?c:mcatOf(n)};if(q)x.q=q;if(p>0)x.p=r2(p);o.push(x)}return o}
 
 /* ---------- importar nota fiscal (NFC-e da Sefaz, texto de foto ou linhas "item ... preço") ---------- */
 const pNum=s=>{s=String(s==null?'':s).trim();if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return parseFloat(s)};
@@ -1557,6 +1591,7 @@ const qtTxt=(q,u)=>{if(!(q>0))return '';u=String(u||'').toLowerCase();const qs=S
 const MSTOP=new Set(['de','da','do','das','dos','em','com','e','p','c','sem']);
 const mtoks=s=>nkey(s).split(' ').filter(w=>w&&!MSTOP.has(w));
 function tokMatch(a,b){const A=mtoks(a).filter(w=>w.length>=2&&!/^\d/.test(w)),B=mtoks(b).filter(w=>w.length>=2);if(!A.length||!B.length)return false;return A.every(w=>B.some(x=>x.startsWith(w)||(x.length>=3&&w.startsWith(x))))}
+function listMatch(a,b){const A=mtoks(a).filter(w=>w.length>=2&&!/^\d/.test(w)),B=mtoks(b).filter(w=>w.length>=2);if(!A.length||!B.length||!B.some(x=>x.startsWith(A[0])))return false;if(!A.slice(1).every(w=>B.some(x=>x.startsWith(w)||(x.length>=3&&w.startsWith(x)))))return false;const ca=mcatOf(a),cb=mcatOf(b);return ca==='out'||cb==='out'||ca===cb}
 function nfParse(txt){
   const raw=String(txt||'').replace(/\r/g,''),t=raw.replace(/[ \t ]+/g,' ');
   const out={it:[],v:0,d:'',pl:'',disc:0,pay:'',kind:''};
@@ -1618,7 +1653,7 @@ VR.financas=()=>{
   let txh='',last='';
   for(const x of fl){if(x.d!==last){last=x.d;txh+=`<div class="txd">${cap(fShort(x.d))}</div>`}
     if(x.au){txh+=`<button class="tx au" data-act="auopen" data-m="${m}"><span class="ti" style="--c:${catCol(x.k,x.cat)}">${h(x.cat.charAt(0))}</span><span class="txm"><b>${h(x.desc)}</b><span><i class="atag">automático</i>pelas atualizações dos bancos</span></span><span class="tv ${x.k==='in'?'in':''}">${x.k==='in'?'+ ':'− '}${R(x.v)}</span></button>`;continue}
-    txh+=`<button class="tx" data-act="txopen" data-id="${h(x.id)}"><span class="ti" style="--c:${catCol(x.k,x.cat)}">${h((x.cat||'?').charAt(0))}</span><span class="txm"><b>${h(x.desc||x.cat||'Sem descrição')}</b><span>${h(x.cat||'')}${x.acc&&accName(x)?' · '+h(accName(x)):''}</span></span><span class="tv ${x.k==='in'?'in':''}">${x.k==='in'?'+ ':'− '}${R(x.v)}</span></button>`}
+    txh+=`<button class="tx" data-act="txopen" data-id="${h(x.id)}"><span class="ti" style="--c:${catCol(x.k,x.cat)}">${h((x.cat||'?').charAt(0))}</span><span class="txm"><b>${h(x.desc||x.cat||'Sem descrição')}</b><span>${h(x.cat||'')}${accName(x)?' · '+h(accName(x)):''}</span></span><span class="tv ${x.k==='in'?'in':''}">${x.k==='in'?'+ ':'− '}${R(x.v)}</span></button>`}
   const items=inv().items,byT={};items.forEach(x=>{byT[x.type||'Outros']=(byT[x.type||'Outros']||0)+(+x.current||0)});
   const tE=Object.entries(byT).sort((a,b)=>b[1]-a[1]),hist=(inv().hist||[]).filter(x=>x&&typeof x.d==='string').sort((a,b)=>a.d.localeCompare(b.d)).slice(-24);
   return contasHTML()+`<div class="tbar"><button class="iconbtn" data-act="finshift" data-k="-1" aria-label="Mês anterior">${ic('left')}</button><h2 style="flex:0 1 auto">${cap(MOF[mi])} ${m.slice(0,4)}</h2><button class="iconbtn" data-act="finshift" data-k="1" aria-label="Próximo mês">${ic('right')}</button></div>
@@ -1973,7 +2008,7 @@ function txForm(id,pre){
   <label class="fld cat-out"><span>Categoria</span><select name="cout">${COUT.map(c=>`<option ${t&&t.cat===c?'selected':''}>${c}</option>`).join('')}</select></label>
   <label class="tog cat-out"><input type="checkbox" name="mkc" ${t&&t.mk?'checked':''}> Compra de mercado (conta no teto da aba Mercado)</label>
   <label class="fld cat-in"><span>Categoria</span><select name="cin">${CIN.map(c=>`<option ${t&&t.cat===c?'selected':''}>${c}</option>`).join('')}</select></label>
-  ${ctas().banks.length?`<label class="fld"><span>Conta ou cartão</span><select name="acc"><option value="">Não informar</option>${ctas().banks.map(b=>`<option value="${h(b.id)}|c" ${(t?t.acc===b.id&&t.via==='c':ui.lastAcc===b.id+'|c')?'selected':''}>${h(b.name)} · cartão de crédito</option><option value="${h(b.id)}|d" ${(t?t.acc===b.id&&t.via!=='c':ui.lastAcc===b.id+'|d')?'selected':''}>${h(b.name)} · conta (débito/Pix)</option>`).join('')}</select></label><p class="hint" style="margin-top:-8px">${t&&t.rc?'Deixe em “Não informar”: esse dinheiro já saiu do banco.':'O saldo ou a fatura desse banco é atualizado junto, e as saídas automáticas não contam duas vezes.'}</p>`:''}
+  ${`<label class="fld"><span>Pago com</span><select name="acc"><option value="">Não informar</option>${ctas().banks.map(b=>`<option value="${h(b.id)}|c" ${(t?t.acc===b.id&&t.via==='c':ui.lastAcc===b.id+'|c')?'selected':''}>${h(b.name)} · cartão de crédito</option><option value="${h(b.id)}|d" ${(t?t.acc===b.id&&t.via!=='c':ui.lastAcc===b.id+'|d')?'selected':''}>${h(b.name)} · conta (débito/Pix)</option>`).join('')}<option value="mumbuca|m" ${(t?t.pm==='mb':ui.lastAcc==='mumbuca|m')?'selected':''}>Mumbuca</option></select></label><p class="hint" style="margin-top:-8px">${t&&t.rc?'Deixe em “Não informar”: esse dinheiro já saiu do banco.':ctas().banks.length?'O saldo ou a fatura desse banco é atualizado junto, e as saídas automáticas não contam duas vezes.':'Escolha a forma de pagamento para acompanhar por onde o dinheiro saiu.'}</p>`}
   ${actsRow(!!f,'tx',id)}</form>`);
 }
 function invForm(id){
@@ -2088,9 +2123,9 @@ SUB.tx=fd=>{
   if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return toast('Informe a data.');
   const id=fd.get('id')||nid(),pl=mk?str(fd,'pl').slice(0,40):'',ds=str(fd,'desc'),o={id,k,v,d,desc:mk?(pl?'Mercado · '+pl:ds&&!/^Mercado( · |$)/.test(ds)?ds:'Mercado'):ds,cat:k==='in'?fd.get('cin'):fd.get('cout')};
   if(mk){o.mk=1;if(pl)o.pl=pl;if(its.length)o.it=its;if(fd.get('nf'))o.nf=1}else if(k==='out'&&(fd.get('mkc')||(!fd.get('id')&&o.cat==='Alimentação'&&/(^|\s)(super)?mercado|atacad|hortifr|sacol[aã]o/i.test(o.desc))))o.mk=1;
-  const acc=String(fd.get('acc')||''),[bid,via]=acc.split('|');if(bid&&findBk(bid)){o.acc=bid;o.via=via==='c'?'c':'d'}
+  const acc=String(fd.get('acc')||''),[bid,via]=acc.split('|');if(bid&&findBk(bid)){o.acc=bid;o.via=via==='c'?'c':'d'}else if(bid==='mumbuca')o.pm='mb';
   if(fd.get('rc'))o.rc=String(fd.get('rc'));
-  else{ui.lastAcc=o.acc?o.acc+'|'+o.via:'';saveUi()}
+  else{ui.lastAcc=o.acc?o.acc+'|'+o.via:o.pm==='mb'?'mumbuca|m':'';saveUi()}
   const old=findTx(id);let ch=false;if(old){ch=txEffect(old.tx,-1)||ch;DOCS[old.k].tx.splice(old.i,1);save(old.k)}
   ch=txEffect(o,1)||ch;if(ch){ctSnap();save('contas')}
   finDoc(d.slice(0,4)).tx.push(o);save('fin-'+d.slice(0,4));
@@ -2142,7 +2177,7 @@ SUB.nf=fd=>{
   if(/^https?:\/\/\S+$/i.test(txt)){const q=$('.sheet .nfq');if(q)q.innerHTML=`<p class="hint">Isso é o link da nota. Abra a página, copie o texto dela e cole aqui.</p><a class="btn sm" href="${h(txt)}" target="_blank" rel="noopener">Abrir a página da nota</a>`;return}
   const P=nfParse(txt);if(!P.it.length)return toast('Não achei itens com preço. Confira se colou o texto da nota.');
   if(!P.v)P.v=r2(P.it.reduce((a,x)=>a+(+x.p||0),0));
-  P.rm=mer().list.filter(x=>x&&x.n&&P.it.some(i=>tokMatch(x.n,i.n)));
+  P.rm=mer().list.filter(x=>x&&x.n&&P.it.some(i=>listMatch(x.n,i.n)));
   buyForm(null,false,P);
 };
 SUB.mli=(fd,f)=>{
@@ -2339,7 +2374,7 @@ const ACT={
   mermax0:()=>{const M=mer();if(!M.maxh||typeof M.maxh!=='object')M.maxh={};M.maxh[T().slice(0,7)]=0;save('mer');fin('Teto removido')},
   buynew:el=>buyForm(null,el&&el.dataset&&el.dataset.fl==='1'),
   buyopen:el=>buyForm(el.dataset.id),
-  byrow:el=>{const box=el.closest('form').querySelector('.byits'),i=box.querySelectorAll('.byr').length;if(i>=80)return;box.insertAdjacentHTML('beforeend',byRowH(i,null));box.lastElementChild.querySelector('input').focus()},
+  byrow:el=>{const box=el.closest('form').querySelector('.byits'),i=box.querySelectorAll('.byr').length;if(i>=200)return;box.insertAdjacentHTML('beforeend',byRowH(i,null));box.lastElementChild.querySelector('input').focus()},
   dedit:()=>{ui.dashEdit=!ui.dashEdit;render()},
   wmv:el=>setDash(d=>{const vis=d.order.filter(k=>!d.hide.includes(k)),i=vis.indexOf(el.dataset.w),o=vis[i+(+el.dataset.d)];if(i<0||!o)return;const a=d.order.indexOf(el.dataset.w),b=d.order.indexOf(o);[d.order[a],d.order[b]]=[d.order[b],d.order[a]]}),
   wsz:el=>setDash(d=>{d.size[el.dataset.w]=el.dataset.z}),
@@ -2454,7 +2489,7 @@ async function nfQR(inp){
     if(box)box.innerHTML=/^https?:/i.test(c.rawValue)?`<p class="hint">Achei o QR code. Abra a página da nota, copie o texto dela e volte para colar aqui.</p><a class="btn sm" href="${h(c.rawValue)}" target="_blank" rel="noopener">Abrir a página da nota</a>`:`<p class="hint">Esse QR code não tem um link.</p>`;
   }catch(e){toast('Não consegui ler a foto. Use a câmera do celular no QR code.')}finally{inp.value=''}
 }
-document.addEventListener('change',e=>{const i=e.target;if(i&&i.matches&&i.matches('input[data-nfqr]'))nfQR(i)});
+document.addEventListener('change',e=>{const i=e.target;if(i&&i.matches&&i.matches('input[data-nfqr]'))nfQR(i);if(i&&i.matches&&i.matches('select.byc')){const r=i.closest('.byr');if(r)r.style.setProperty('--mc',MCC[i.value]||'var(--gray)')}});
 document.addEventListener('change',e=>{
   const f=e.target.form;if(!f)return;
   if(e.target.name==='r')f.dataset.r=e.target.value;
