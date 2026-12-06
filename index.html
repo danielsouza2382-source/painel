@@ -527,6 +527,12 @@ button.blk:not([aria-disabled]):hover{filter:brightness(1.08)}
 .sect{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:26px 0 4px}
 form[data-od="0"] .f-sg,form[data-od="0"] .f-od{display:none}
 .conf{margin:16px 0}
+.mhb{display:flex;gap:8px;flex-wrap:wrap}
+.nfb{margin:-4px 0 8px}.nfb label.btn{cursor:pointer}.nfq:not(:empty){margin:4px 0 12px;display:grid;gap:8px;justify-items:start}
+.nfh{margin:8px 0 0;padding-left:20px;display:grid;gap:8px;font-size:14.5px}
+.nfs{border:1px solid color-mix(in srgb,var(--mer) 35%,var(--ln));background:color-mix(in srgb,var(--mer) 8%,var(--sf));border-radius:14px;padding:10px 12px;margin:-4px 0 12px;font-size:14.5px}
+.nfm{margin:0 0 12px}.nfm .lbl{display:block;font-size:14px;font-weight:700;color:var(--mu);margin-bottom:6px}
+.buyf textarea,form[data-form=nf] textarea{width:100%;resize:vertical;min-height:150px;font:inherit;font-size:15px}
 .mliq{display:flex;gap:8px;margin:2px 0 10px}.mliq input{flex:1 1 auto;min-width:0}.mliq .btn{flex:none}
 @media(max-width:420px){.mliq .btn span{display:none}}
 .msug{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 6px}.msug .mu{font-size:13px;margin-right:2px}
@@ -1443,14 +1449,14 @@ const merSpent=m=>r2(merTx(m).reduce((a,x)=>a+(+x.v||0),0));
 var MPR=null;
 function mPrices(){
   if(MPR)return MPR;const P={};
-  for(const k of Object.keys(DOCS))if(/^fin-\d{4}$/.test(k))for(const x of (DOCS[k].tx||[]))if(x&&x.mk&&Array.isArray(x.it))for(const it of x.it){if(!it||!it.n||!(+it.p>0))continue;const key=nkey(it.n);if(!P[key]||P[key].d<=x.d)P[key]={p:+it.p,d:x.d}}
-  for(const f of mer().fixos)if(f&&+f.p>0){const key=nkey(f.n);if(!P[key])P[key]={p:+f.p,d:''}}
+  for(const k of Object.keys(DOCS))if(/^fin-\d{4}$/.test(k))for(const x of (DOCS[k].tx||[]))if(x&&x.mk&&Array.isArray(x.it))for(const it of x.it){if(!it||!it.n||!(+it.p>0))continue;const key=nkey(it.n);if(!P[key]||P[key].d<=x.d)P[key]={p:+it.p,d:x.d,n:it.n}}
+  for(const f of mer().fixos)if(f&&+f.p>0){const key=nkey(f.n);if(!P[key])P[key]={p:+f.p,d:'',n:f.n}}
   return MPR=P;
 }
-const mPrice=n=>{const r=mPrices()[nkey(n)];return r?r.p:null};
+const mPrice=n=>{const P=mPrices(),k=nkey(n);let r=P[k];if(!r&&k){let best=null;for(const v of Object.values(P))if(v.n&&tokMatch(n,v.n)&&(!best||v.d>best.d))best=v;r=best;P[k]=best||{p:0,d:'',n:''}}return r&&r.p>0?r.p:null};
 function mSugs(){
   const inL=new Set(mer().list.filter(x=>x&&!x.ck).map(x=>nkey(x.n))),C={},lim=addD(T(),-120);
-  for(const k of Object.keys(DOCS))if(/^fin-\d{4}$/.test(k))for(const x of (DOCS[k].tx||[]))if(x&&x.mk&&Array.isArray(x.it)&&x.d>=lim)for(const it of x.it){if(!it||!it.n)continue;const key=nkey(it.n);if(inL.has(key))continue;(C[key]=C[key]||{n:it.n,c:0}).c++}
+  for(const k of Object.keys(DOCS))if(/^fin-\d{4}$/.test(k))for(const x of (DOCS[k].tx||[]))if(x&&x.mk&&!x.nf&&Array.isArray(x.it)&&x.d>=lim)for(const it of x.it){if(!it||!it.n)continue;const key=nkey(it.n);if(inL.has(key))continue;(C[key]=C[key]||{n:it.n,c:0}).c++}
   for(const f of mer().fixos){if(!f||!f.n)continue;const key=nkey(f.n);if(inL.has(key))continue;(C[key]=C[key]||{n:f.n,c:0}).c+=.5}
   return Object.values(C).sort((a,b)=>b.c-a.c).slice(0,10);
 }
@@ -1469,7 +1475,7 @@ VR.mercado=()=>{
   const pc=mx?sp/mx*100:0,tag=!mx?'':sp>mx+0.005?`<span class="mtag no">Passou do teto</span>`:`<span class="mtag ${pc>=80?'go':'ok'}">${Math.round(pc)}% do teto</span>`;
   const H=[-5,-4,-3,-2,-1,0].map(k=>{const mm=addM(m,k);return{mm,v:merSpent(mm),t:merMax(mm)}});
   const chart=H.filter(x=>x.v>0).length>=2?`<h4 class="mh4">Mercado nos últimos 6 meses</h4>${fig({type:'cols',cats:H.map(x=>MO[pd(x.mm+'-01').getMonth()]),hi:5,series:[{name:'Gasto em mercado',color:'var(--mer)',vals:H.map(x=>x.v)}],target:H.map(x=>x.t),fmt:kfmt,label:'Gasto em mercado por mês comparado com o teto',tip:i=>`<b>${cap(mName(H[i].mm))}</b>`+tipRow('var(--mer)','Gasto',R(H[i].v))+(H[i].t?tipRow('var(--ink)','Teto',R(H[i].t))+`<span>${H[i].v>H[i].t?'passou '+R(H[i].v-H[i].t):'sobrou '+R(H[i].t-H[i].v)}</span>`:''),aria:i=>`${mName(H[i].mm)}: ${R(H[i].v)}${H[i].t?' de '+R(H[i].t):''}`},160)}<div class="legend"><span><i style="--c:var(--mer)"></i>Gasto em mercado</span>${H.some(x=>x.t)?'<span><i class="lk" style="--c:var(--ink)"></i>Teto</span>':''}</div>`:'';
-  const hero=`<section class="card mhero"><header><h3>Mercado em ${mn}</h3><button class="btn sm" data-act="buynew">${ic('plus')}Registrar compra</button></header>
+  const hero=`<section class="card mhero"><header><h3>Mercado em ${mn}</h3><div class="mhb"><button class="btn sm ghost" data-act="nfnew">Importar nota</button><button class="btn sm" data-act="buynew">${ic('plus')}Registrar compra</button></div></header>
   ${mx?`<div class="mval"><b>${R(sp)}</b><span class="mu">de ${R(mx)}</span>${tag}</div><div class="bar mbar" style="--c:${sp>mx?'var(--bad)':'var(--mer)'}"><i style="width:${Math.min(100,pc).toFixed(1)}%"></i></div>
     <p class="mrep">${sp<=mx?`Sobram <b>${R(left)}</b> para ${plural(rest,'dia','dias')}${rest>=7?` (cerca de ${R(left/(rest/7))} por semana)`:''}.`:`Passou <b class="neg">${R(sp-mx)}</b> do teto.`} <button class="lnk" data-act="mermax">mudar teto</button></p>`
    :`<div class="mval"><b>${R(sp)}</b><span class="mu">em mercado neste mês</span></div><div class="mempty" style="margin-top:6px"><p class="mu" style="margin:0;flex:1 1 220px">Defina quanto pode gastar em mercado por mês e eu mostro quanto ainda dá para gastar.</p><button class="btn sm ghost" data-act="mermax">Definir teto</button></div>`}
@@ -1489,7 +1495,7 @@ VR.mercado=()=>{
     <button class="btn sm" data-act="fxall">${ic('cart')}Pôr tudo na lista</button>`:'<p class="empty">Nenhum item ainda. Ex.: arroz 5 kg, feijão, café, papel higiênico.</p>'}</section>`;
   const B=merTx(m).filter(x=>!x.au).sort((a,b)=>b.d.localeCompare(a.d));
   const buys=`<section class="card"><header><h3>Compras de ${mn}</h3><a class="lnk" href="#financas">ver em Finanças</a></header>
-  ${B.length?B.map(x=>`<button class="tx" data-act="buyopen" data-id="${h(x.id)}"><span class="ti" style="--c:var(--mer)">${ic('cart')}</span><span class="txm"><b>${h(x.desc||'Mercado')}</b><span>${cap(fShort(x.d))}${Array.isArray(x.it)&&x.it.length?' · '+plural(x.it.length,'item','itens'):''}${x.acc?' · '+h(accName(x)):''}</span></span><span class="tv">− ${R(x.v)}</span></button>`).join(''):'<p class="empty">Nenhuma compra registrada neste mês. Toque em “Registrar compra” depois do mercado; dá para lançar só o total.</p>'}</section>`;
+  ${B.length?B.map(x=>`<button class="tx" data-act="buyopen" data-id="${h(x.id)}"><span class="ti" style="--c:var(--mer)">${ic('cart')}</span><span class="txm"><b>${h(x.desc||'Mercado')}</b><span>${cap(fShort(x.d))}${Array.isArray(x.it)&&x.it.length?' · '+plural(x.it.length,'item','itens'):''}${x.acc?' · '+h(accName(x)):''}</span></span><span class="tv">− ${R(x.v)}</span></button>`).join(''):'<p class="empty">Nenhuma compra registrada neste mês. Depois do mercado, toque em “Importar nota” para ler a nota fiscal, ou em “Registrar compra” para lançar só o total.</p>'}</section>`;
   return hero+`<div class="g2">${list}<div>${fixos}${buys}</div></div>`;
 };
 WR.mer=()=>{
@@ -1522,21 +1528,85 @@ function maxForm(){
   <div class="acts">${mx?'<button type="button" class="btn ghost danger" data-act="mermax0">Remover teto</button>':''}<span class="sp"></span><button type="button" class="btn ghost" data-act="mclose">Cancelar</button><button class="btn">Salvar</button></div></form>`);
 }
 const byRowH=(i,x)=>`<div class="byr"><input type="text" name="it_n_${i}" maxlength="60" value="${h(x&&x.n||'')}" placeholder="Item" autocomplete="off" aria-label="Item ${i+1}"><input type="text" name="it_q_${i}" maxlength="20" value="${h(x&&x.q||'')}" placeholder="Qtd" autocomplete="off" aria-label="Quantidade do item ${i+1}"><input type="text" inputmode="decimal" name="it_p_${i}" value="${x&&+x.p>0?mfmt(x.p):''}" placeholder="R$" autocomplete="off" aria-label="Preço do item ${i+1}"></div>`;
-function buyForm(id,fromList){
-  const f=id?findTx(id):null,t=f?f.tx:null;if(id&&!t)return;
-  const its=t&&Array.isArray(t.it)?t.it:fromList?mer().list.filter(x=>x&&x.ck).map(x=>({n:x.n,q:x.q||'',p:mPrice(x.n)||''})):[];
+function nfBanner(P){
+  const sum=r2(P.it.reduce((a,x)=>a+(+x.p||0),0));
+  return `<div class="nfs"><b>${plural(P.it.length,'item lido','itens lidos')}</b>${P.v?` · total ${R(P.v)}`:''}${P.d?` · ${fShort(P.d)}`:''}${P.pay?` · pago no ${P.pay==='c'?'crédito':'débito ou Pix'}`:''}
+  ${Math.abs(sum-P.v)>=0.05?`<p class="hint" style="margin:4px 0 0">A soma dos itens dá ${R(sum)}${P.disc?` (a nota tem ${R(P.disc)} de desconto)`:''}. Uso o total da nota.</p>`:''}${P.d?'':'<p class="hint" style="margin:4px 0 0">Não achei a data na nota: confira abaixo.</p>'}</div>
+  ${P.rm&&P.rm.length?`<div class="nfm"><span class="lbl">Da sua lista, saem ao salvar:</span><div class="opts">${P.rm.map(x=>`<label class="opt"><input type="checkbox" name="rm" value="${h(x.id)}" checked><span>${h(x.n)}</span></label>`).join('')}</div></div>`:''}`;
+}
+function buyForm(id,fromList,pre){
+  const f=id?findTx(id):null,t=f?f.tx:null;if(id&&!t)return;const P=!t&&pre?pre:null;
+  const its=t&&Array.isArray(t.it)?t.it:P?P.it:fromList?mer().list.filter(x=>x&&x.ck).map(x=>({n:x.n,q:x.q||'',p:mPrice(x.n)||''})):[];
   const rows=its.length?its:[null,null,null],places=[...new Set(Object.keys(DOCS).filter(k=>/^fin-\d{4}$/.test(k)).flatMap(k=>(DOCS[k].tx||[]).filter(x=>x&&x.mk&&x.pl).map(x=>x.pl)))].slice(0,20);
   const est=fromList?its.reduce((a,x)=>a+(+x.p||0),0):0;
-  open(`<form data-form="tx" data-k="out" class="buyf"><h2>${t?'Compra de mercado':'Registrar compra de mercado'}</h2>
+  open(`<form data-form="tx" data-k="out" class="buyf"><h2>${t?'Compra de mercado':P?'Nota fiscal lida':'Registrar compra de mercado'}</h2>${P?nfBanner(P):''}${P||t&&t.nf?'<input type="hidden" name="nf" value="1">':''}
   <input type="hidden" name="id" value="${h(id||'')}"><input type="hidden" name="k" value="out"><input type="hidden" name="mk" value="1"><input type="hidden" name="rc" value=""><input type="hidden" name="cout" value="${h(t&&COUT.includes(t.cat)?t.cat:'Alimentação')}"><input type="hidden" name="desc" value="${h(t?t.desc:'')}">${fromList?'<input type="hidden" name="fromlist" value="1">':''}
-  <div class="row2"><label class="fld"><span>Total pago (R$)</span><input type="text" inputmode="decimal" name="v" value="${t?mfmt(t.v):''}" placeholder="${est?'~'+mfmt(est):'0,00'}" autocomplete="off"></label><label class="fld"><span>Data</span><input type="date" name="d" required value="${h(t?t.d:T())}" max="${T()}"></label></div>
-  <label class="fld"><span>Mercado (opcional)</span><input type="text" name="pl" maxlength="40" value="${h(t&&t.pl||'')}" placeholder="Ex.: Assaí, Guanabara" autocomplete="off" list="mplaces"></label>${places.length?`<datalist id="mplaces">${places.map(p=>`<option value="${h(p)}">`).join('')}</datalist>`:''}
+  <div class="row2"><label class="fld"><span>Total pago (R$)</span><input type="text" inputmode="decimal" name="v" value="${t?mfmt(t.v):P&&P.v?mfmt(P.v):''}" placeholder="${est?'~'+mfmt(est):'0,00'}" autocomplete="off"></label><label class="fld"><span>Data</span><input type="date" name="d" required value="${h(t?t.d:P&&P.d?P.d:T())}" max="${T()}"></label></div>
+  <label class="fld"><span>Mercado (opcional)</span><input type="text" name="pl" maxlength="40" value="${h(t?t.pl||'':P?P.pl||'':'')}" placeholder="Ex.: Assaí, Guanabara" autocomplete="off" list="mplaces"></label>${places.length?`<datalist id="mplaces">${places.map(p=>`<option value="${h(p)}">`).join('')}</datalist>`:''}
   ${ctas().banks.length?`<label class="fld"><span>Pago com</span><select name="acc"><option value="">Não informar</option>${ctas().banks.map(b=>`<option value="${h(b.id)}|c" ${(t?t.acc===b.id&&t.via==='c':ui.lastAcc===b.id+'|c')?'selected':''}>${h(b.name)} · cartão de crédito</option><option value="${h(b.id)}|d" ${(t?t.acc===b.id&&t.via!=='c':ui.lastAcc===b.id+'|d')?'selected':''}>${h(b.name)} · conta (débito/Pix)</option>`).join('')}</select></label>`:''}
   <div class="fld"><span class="lbl">Itens (opcional)</span><div class="byits">${rows.map((x,i)=>byRowH(i,x)).join('')}</div><button type="button" class="lnk" data-act="byrow">${ic('plus')}Mais um item</button></div>
   <p class="hint">Se deixar o total em branco, uso a soma dos preços dos itens. Com preço, o painel aprende quanto cada item custa.</p>
   ${actsRow(!!t,'tx',id)}</form>`);
 }
 function mkItems(fd){const o=[];for(let i=0;i<80;i++){const n=String(fd.get('it_n_'+i)||'').trim();if(!n)continue;const q=String(fd.get('it_q_'+i)||'').trim().slice(0,20),p=parseMoney(fd.get('it_p_'+i)),x={n:cap(n).slice(0,60)};if(q)x.q=q;if(p>0)x.p=r2(p);o.push(x)}return o}
+
+/* ---------- importar nota fiscal (NFC-e da Sefaz, texto de foto ou linhas "item ... preço") ---------- */
+const pNum=s=>{s=String(s==null?'':s).trim();if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return parseFloat(s)};
+const tcase=s=>String(s||'').toLowerCase().replace(/(^|[\s(/-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/\b(\d+(?:[.,]\d+)?)(kg|g|ml|l|un|lt)\b/gi,(m,a,b)=>a+b.toLowerCase());
+const qtTxt=(q,u)=>{if(!(q>0))return '';u=String(u||'').toLowerCase();const qs=String(+q.toFixed(3)).replace('.',',');return u&&!/^(un|und|pc|pç|unid)$/.test(u)?qs+' '+u:(q===1?'':qs)};
+const MSTOP=new Set(['de','da','do','das','dos','em','com','e','p','c','sem']);
+const mtoks=s=>nkey(s).split(' ').filter(w=>w&&!MSTOP.has(w));
+function tokMatch(a,b){const A=mtoks(a).filter(w=>w.length>=2&&!/^\d/.test(w)),B=mtoks(b).filter(w=>w.length>=2);if(!A.length||!B.length)return false;return A.every(w=>B.some(x=>x.startsWith(w)||(x.length>=3&&w.startsWith(x))))}
+function nfParse(txt){
+  const raw=String(txt||'').replace(/\r/g,''),t=raw.replace(/[ \t ]+/g,' ');
+  const out={it:[],v:0,d:'',pl:'',disc:0,pay:'',kind:''};
+  const re=/\(\s*C[óo]d(?:igo)?\.?\s*:?\s*([^)]{0,40})\)\s*Qtde\.?\s*:?\s*([\d.,]+)\s*UN\s*:?\s*([A-Za-zÇç]{1,6})\.?\s*Vl\.?\s*Unit\.?\s*:?\s*([\d.,]+)\s*Vl\.?\s*Total\s*:?\s*([\d.,]+)/gi;
+  let m,last=0;
+  while((m=re.exec(t))){
+    const ls=t.slice(last,m.index).split('\n').map(s=>s.trim()).filter(Boolean);
+    let n=ls.length?ls[ls.length-1]:'';
+    if(!out.it.length&&ls.length<=1)n=n.replace(/^.*(eletr[ôo]nica|nfc-?e|consumidor|cnpj[^a-z]*[\d./-]{14,})\s*/i,'');
+    n=n.replace(/^\d{1,3}\s+(?=\D)/,'').replace(/[\s\-–—:]+$/,'').trim();
+    const p=pNum(m[5]);if(n&&p>0)out.it.push({n:tcase(n).slice(0,60),q:qtTxt(pNum(m[2]),m[3]),p:r2(p)});
+    last=re.lastIndex;
+  }
+  if(out.it.length)out.kind='nfce';
+  else for(let line of raw.split('\n')){
+    line=line.replace(/[ \t ]+/g,' ').replace(/^[-•*·–]\s*/,'').trim();if(!line)continue;
+    if(/^(sub-?total|total|valor|troco|desconto|acr[ée]scimo|forma|pagamento|cart[ãa]o|dinheiro|pix|cpf|cnpj|qtd|tributo|ie\b|im\b|data|emiss|protocolo|chave|consumidor|n[ºo°]|s[ée]rie|caixa|operador|item c[óo]d|c[óo]digo descri)/i.test(line))continue;
+    const mm=line.match(/^(.*?)[\s\-–—:=]*(?:R\$\s*)?(\d{1,5}(?:\.\d{3})*,\d{2})\s*(?:[A-Z]{1,2}\d{0,2})?$/);if(!mm)continue;
+    let n=mm[1].replace(/^\d{1,3}\s+\d{8,14}\s+/,'').replace(/^\d{8,14}\s+/,'').replace(/^\d{1,3}\s+(?=\D)/,'');let q='';
+    const qm=n.match(/\s+(\d+(?:[.,]\d+)?)\s*(un|und|kg|pc|pct|l|lt|cx|g)?\.?\s*x\s*(?:R\$\s*)?[\d.,]+\s*$/i);
+    const pq=n.match(/\s*\((\d+(?:[.,]\d+)?)\s*(x|un|und|kg|g|l)?\)\s*$/i);if(qm){q=qtTxt(pNum(qm[1]),qm[2]||'');n=n.slice(0,qm.index)}else if(pq){q=qtTxt(pNum(pq[1]),/^(x|un|und)$/i.test(pq[2]||'')?'':pq[2]);n=n.slice(0,pq.index)}else{const p2=mlParse(n);if(p2&&p2.q&&/^\d/.test(n)){q=p2.q;n=p2.n}}
+    n=n.replace(/[\s\-–—:.=]+$/,'').trim();const p=pNum(mm[2]);
+    if(n.length<2||!/\p{L}/u.test(n)||!(p>0))continue;
+    out.it.push({n:(/\p{Ll}/u.test(n)?cap(n):tcase(n)).slice(0,60),q,p:r2(p)});
+  }
+  if(out.it.length&&!out.kind)out.kind='linhas';
+  const tot=t.match(/valor\s+a\s+pagar\s*(?:R\$)?\s*:?\s*([\d.,]+)/i)||t.match(/valor\s+total\s*(?:R\$)?\s*:?\s*([\d.,]+)/i)||t.match(/(?:^|\n)\s*(?:valor\s+)?total\s*[:=]?\s*(?:R\$)?\s*[:=]?\s*([\d.]*\d,\d{2})/i);
+  if(tot)out.v=r2(pNum(tot[1])||0);
+  const ds=t.match(/descontos?\s*(?:R\$)?\s*:?\s*([\d.,]+)/i);if(ds)out.disc=r2(pNum(ds[1])||0);
+  const dt=t.match(/emiss[ãa]o\s*:?\s*(\d{2})\/(\d{2})\/(\d{4})/i)||t.match(/(?:^|\D)(\d{2})\/(\d{2})\/(\d{4})(?:\D|$)/);
+  if(dt){const d=`${dt[3]}-${dt[2]}-${dt[1]}`;if(!isNaN(pd(d))&&d<=T()&&d>=addD(T(),-400))out.d=d}
+  const ci=raw.search(/\bCNPJ\b/i);if(ci>0){const ls=raw.slice(0,ci).split('\n').map(s=>s.trim()).filter(Boolean);let s=ls.length?ls[ls.length-1]:'';
+    s=s.replace(/^.*(nfc-?e|eletr[ôo]nica|fazenda|consulta)\s*/i,'').replace(/\b(ltda|s\.?\/?a|eireli|me|epp)\b\.?/gi,'').replace(/[\s.,-]+$/,'').trim();
+    if(s&&s.length<=60&&!/^https?:/i.test(s))out.pl=tcase(s).slice(0,40)}
+  if(/cart[ãa]o\s+de\s+cr[ée]dito/i.test(t))out.pay='c';else if(/cart[ãa]o\s+de\s+d[ée]bito|\bpix\b/i.test(t))out.pay='d';
+  return out;
+}
+function nfForm(txt){
+  const BD='BarcodeDetector' in window;
+  open(`<form data-form="nf"><h2>Importar nota fiscal</h2><p class="mu" style="margin-top:-6px">Cole o texto da nota: eu separo itens, preços e a data, registro a compra e tiro da lista o que foi comprado.</p>
+  <label class="fld"><span>Texto da nota</span><textarea name="t" rows="7" placeholder="Cole aqui o texto da nota fiscal…" autocomplete="off">${h(txt||'')}</textarea></label>
+  <div class="opts nfb"><button type="button" class="btn sm ghost" data-act="nfpaste">Colar</button>${BD?`<label class="btn sm ghost">${ic('cart')}Fotografar o QR code<input type="file" accept="image/*" capture="environment" data-nfqr hidden></label>`:''}</div>
+  <div class="nfq"></div>
+  <details class="how"><summary>Como pegar o texto da nota</summary><ol class="nfh">
+  <li><b>Pelo QR code (mais preciso):</b> aponte a câmera do celular para o QR code da nota${BD?' ou toque em “Fotografar o QR code”':''}. Abre a página oficial da nota na Sefaz. Lá, toque e segure no texto, escolha <i>Selecionar tudo</i>, copie e cole aqui.</li>
+  <li><b>Pela foto da nota:</b> no iPhone, abra a foto, toque e segure no texto e copie (Texto ao vivo). No Android, use o Google Lens › Selecionar tudo › Copiar.</li>
+  <li><b>Pelo Claude:</b> mande a foto da nota no chat e peça “os itens com preço, um por linha”. Cole a resposta aqui.</li>
+  <li><b>Digitando:</b> um item por linha, com o preço no fim. Ex.: <i>Arroz 5 kg 27,90</i>.</li></ol></details>
+  <div class="acts"><button type="button" class="btn ghost" data-act="mclose">Cancelar</button><button class="btn">Ler nota</button></div></form>`);
+}
 
 VR.financas=()=>{
   const m=ui.finM,list=txMonth(m),s=sums(list),c=cfg(),iv=invTot(),mi=pd(m+'-01').getMonth(),bud=+c.budget||0,bp=bud?s.o/bud*100:0;
@@ -1973,8 +2043,8 @@ function startForm(){
 function welcome(){if(GH.token)startForm();else ghForm(true)}
 let qrP=null;
 const loadQR=()=>qrP||(qrP=new Promise((res,rej)=>{if(window.qrcode)return res();const sc=document.createElement('script');sc.src='qrcode.js';sc.onload=res;sc.onerror=()=>{qrP=null;rej()};document.head.appendChild(sc)}));
-function mlQuick(){open(`<h2>Mercado</h2><form data-form="mli" class="mliq"><input type="text" name="n" maxlength="300" placeholder="O que acabou? Ex.: café, 2 leites" autocomplete="off" enterkeyhint="done" aria-label="Adicionar à lista de compras"><button class="btn" aria-label="Adicionar">${ic('plus')}<span>Adicionar</span></button></form><p class="hint" style="margin-top:-2px">Vários itens de uma vez: separe com vírgula.</p><div class="qa">${[['buynew','Registrar compra'],['fxnew','Item da compra do mês'],['mermax','Teto do mês']].map(([a,n])=>`<button class="qab" data-act="${a}" style="--c:var(--mer)"><i>${ic('cart')}</i>${n}</button>`).join('')}</div>`);setTimeout(()=>{const i=document.querySelector('.sheet form[data-form=mli] input');if(i)i.focus()},60)}
-function quickAdd(){open(`<h2>Adicionar</h2><div class="qa">${[['evnew','Evento na agenda','cal','ag'],['facnew','Pendência da faculdade','cap','fac'],['trabnew','Pendência do trabalho','case','trab'],['txnew','Gasto ou entrada de dinheiro','wallet','fin'],['lgnew','Estudo de idioma','globe','lang'],['apnew','Aporte em investimento','chart','fin'],['mlnew','Item na lista do mercado','cart','mer'],['buynew','Compra de mercado','cart','mer'],['habnew','Novo hábito','target','hab']].map(([a,n,i,c])=>`<button class="qab" data-act="${a}" style="--c:var(--${c})"><i>${ic(i)}</i>${n}</button>`).join('')}</div>`)}
+function mlQuick(){open(`<h2>Mercado</h2><form data-form="mli" class="mliq"><input type="text" name="n" maxlength="300" placeholder="O que acabou? Ex.: café, 2 leites" autocomplete="off" enterkeyhint="done" aria-label="Adicionar à lista de compras"><button class="btn" aria-label="Adicionar">${ic('plus')}<span>Adicionar</span></button></form><p class="hint" style="margin-top:-2px">Vários itens de uma vez: separe com vírgula.</p><div class="qa">${[['buynew','Registrar compra'],['nfnew','Importar nota fiscal'],['fxnew','Item da compra do mês'],['mermax','Teto do mês']].map(([a,n])=>`<button class="qab" data-act="${a}" style="--c:var(--mer)"><i>${ic('cart')}</i>${n}</button>`).join('')}</div>`);setTimeout(()=>{const i=document.querySelector('.sheet form[data-form=mli] input');if(i)i.focus()},60)}
+function quickAdd(){open(`<h2>Adicionar</h2><div class="qa">${[['evnew','Evento na agenda','cal','ag'],['facnew','Pendência da faculdade','cap','fac'],['trabnew','Pendência do trabalho','case','trab'],['txnew','Gasto ou entrada de dinheiro','wallet','fin'],['lgnew','Estudo de idioma','globe','lang'],['apnew','Aporte em investimento','chart','fin'],['mlnew','Item na lista do mercado','cart','mer'],['buynew','Compra de mercado','cart','mer'],['nfnew','Nota fiscal do mercado','cart','mer'],['habnew','Novo hábito','target','hab']].map(([a,n,i,c])=>`<button class="qab" data-act="${a}" style="--c:var(--${c})"><i>${ic(i)}</i>${n}</button>`).join('')}</div>`)}
 
 /* ---------- submit handlers ---------- */
 const SUB={};
@@ -2017,15 +2087,16 @@ SUB.tx=fd=>{
   if(!(v>0))return toast(mk?'Informe o total pago ou o preço dos itens.':'Informe um valor maior que zero.');
   if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return toast('Informe a data.');
   const id=fd.get('id')||nid(),pl=mk?str(fd,'pl').slice(0,40):'',ds=str(fd,'desc'),o={id,k,v,d,desc:mk?(pl?'Mercado · '+pl:ds&&!/^Mercado( · |$)/.test(ds)?ds:'Mercado'):ds,cat:k==='in'?fd.get('cin'):fd.get('cout')};
-  if(mk){o.mk=1;if(pl)o.pl=pl;if(its.length)o.it=its}else if(k==='out'&&(fd.get('mkc')||(!fd.get('id')&&o.cat==='Alimentação'&&/(^|\s)(super)?mercado|atacad|hortifr|sacol[aã]o/i.test(o.desc))))o.mk=1;
+  if(mk){o.mk=1;if(pl)o.pl=pl;if(its.length)o.it=its;if(fd.get('nf'))o.nf=1}else if(k==='out'&&(fd.get('mkc')||(!fd.get('id')&&o.cat==='Alimentação'&&/(^|\s)(super)?mercado|atacad|hortifr|sacol[aã]o/i.test(o.desc))))o.mk=1;
   const acc=String(fd.get('acc')||''),[bid,via]=acc.split('|');if(bid&&findBk(bid)){o.acc=bid;o.via=via==='c'?'c':'d'}
   if(fd.get('rc'))o.rc=String(fd.get('rc'));
   else{ui.lastAcc=o.acc?o.acc+'|'+o.via:'';saveUi()}
   const old=findTx(id);let ch=false;if(old){ch=txEffect(old.tx,-1)||ch;DOCS[old.k].tx.splice(old.i,1);save(old.k)}
   ch=txEffect(o,1)||ch;if(ch){ctSnap();save('contas')}
   finDoc(d.slice(0,4)).tx.push(o);save('fin-'+d.slice(0,4));
-  if(mk&&fd.get('fromlist')){const M=mer();M.list=M.list.filter(x=>x&&!x.ck);save('mer')}
-  ui.finM=d.slice(0,7);fin(mk?(old?'Compra atualizada':'Compra registrada'):old?'Lançamento atualizado':'Lançamento salvo');
+  const rmIds=new Set(fd.getAll('rm').map(String));let nrm=0;
+  if(mk&&(fd.get('fromlist')||rmIds.size)){const M=mer(),b=M.list.length;M.list=M.list.filter(x=>x&&!(fd.get('fromlist')&&x.ck)&&!rmIds.has(x.id));nrm=b-M.list.length;save('mer')}
+  ui.finM=d.slice(0,7);fin(mk?(old?'Compra atualizada':'Compra registrada')+(nrm&&!fd.get('fromlist')?' · '+plural(nrm,'item saiu','itens saíram')+' da lista':''):old?'Lançamento atualizado':'Lançamento salvo');
 };
 SUB.inv=fd=>{
   const ap=parseMoney(fd.get('applied'));let cur=parseMoney(fd.get('current'));
@@ -2065,6 +2136,14 @@ SUB.meta=fd=>{
   if(!isFinite(v)||v<=0)return toast(k==='p'?'Digite a porcentagem.':'Digite o valor da meta.');if(k==='p'&&v>100)return toast('A porcentagem vai até 100%.');
   const L=metas(),only=fd.get('sc')==='o';for(let i=L.length-1;i>=0;i--)if(L[i]&&L[i].from===m&&!!L[i].only===only)L.splice(i,1);
   const o={id:nid(),from:m,k,v:r2(v),ts:Date.now()};if(only)o.only=true;L.push(o);save('inv');fin('Meta salva');
+};
+SUB.nf=fd=>{
+  const txt=String(fd.get('t')||'').trim();if(!txt)return toast('Cole o texto da nota.');
+  if(/^https?:\/\/\S+$/i.test(txt)){const q=$('.sheet .nfq');if(q)q.innerHTML=`<p class="hint">Isso é o link da nota. Abra a página, copie o texto dela e cole aqui.</p><a class="btn sm" href="${h(txt)}" target="_blank" rel="noopener">Abrir a página da nota</a>`;return}
+  const P=nfParse(txt);if(!P.it.length)return toast('Não achei itens com preço. Confira se colou o texto da nota.');
+  if(!P.v)P.v=r2(P.it.reduce((a,x)=>a+(+x.p||0),0));
+  P.rm=mer().list.filter(x=>x&&x.n&&P.it.some(i=>tokMatch(x.n,i.n)));
+  buyForm(null,false,P);
 };
 SUB.mli=(fd,f)=>{
   const parts=String(fd.get('n')||'').split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean);if(!parts.length)return;
@@ -2255,6 +2334,8 @@ const ACT={
   fxnew:()=>fxForm(),fxedit:el=>fxForm(el.dataset.id),
   fxall:()=>{const M=mer(),open_=new Set(M.list.filter(x=>x&&!x.ck).map(x=>nkey(x.n)));let n=0;for(const f of M.fixos){if(!f||!f.n||open_.has(nkey(f.n)))continue;M.list.push({id:nid(),n:f.n,q:f.q||'',c:f.c&&MCN[f.c]?f.c:mcatOf(f.n),ts:Date.now()+n});n++}save('mer');render();toast(n?plural(n,'item foi','itens foram')+' para a lista':'Tudo já estava na lista')},
   mermax:()=>maxForm(),
+  nfnew:()=>nfForm(''),
+  nfpaste:async()=>{const ta=$('.sheet textarea[name=t]');if(!ta)return;try{const x=await navigator.clipboard.readText();if(x){ta.value=x;ta.focus()}else toast('Não há nada copiado.')}catch(e){ta.focus();toast('Toque e segure na caixa e escolha Colar.')}},
   mermax0:()=>{const M=mer();if(!M.maxh||typeof M.maxh!=='object')M.maxh={};M.maxh[T().slice(0,7)]=0;save('mer');fin('Teto removido')},
   buynew:el=>buyForm(null,el&&el.dataset&&el.dataset.fl==='1'),
   buyopen:el=>buyForm(el.dataset.id),
@@ -2366,6 +2447,14 @@ document.addEventListener('submit',e=>{
   const fn=SUB[f.dataset.form];if(!fn||!ok())return;fn(new FormData(f),f,e.submitter);
 });
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='vq'){ui.vq=e.target.value;const l=$('#voclist');if(l)l.innerHTML=vocList()}});
+async function nfQR(inp){
+  const f=inp.files&&inp.files[0];if(!f)return;const box=$('.sheet .nfq');
+  try{const bmp=await createImageBitmap(f),codes=await new BarcodeDetector({formats:['qr_code']}).detect(bmp),c=codes.find(x=>/^https?:/i.test(x.rawValue))||codes[0];
+    if(!c){toast('Não achei o QR code na foto. Tente mais perto e com luz.');return}
+    if(box)box.innerHTML=/^https?:/i.test(c.rawValue)?`<p class="hint">Achei o QR code. Abra a página da nota, copie o texto dela e volte para colar aqui.</p><a class="btn sm" href="${h(c.rawValue)}" target="_blank" rel="noopener">Abrir a página da nota</a>`:`<p class="hint">Esse QR code não tem um link.</p>`;
+  }catch(e){toast('Não consegui ler a foto. Use a câmera do celular no QR code.')}finally{inp.value=''}
+}
+document.addEventListener('change',e=>{const i=e.target;if(i&&i.matches&&i.matches('input[data-nfqr]'))nfQR(i)});
 document.addEventListener('change',e=>{
   const f=e.target.form;if(!f)return;
   if(e.target.name==='r')f.dataset.r=e.target.value;
@@ -2393,6 +2482,7 @@ addEventListener('online',()=>{if(GH.token&&(dirty.size||delq.size))toast('Inter
 let offWarned=false;addEventListener('offline',()=>{if(GH.token)setStatus('off');if(!offWarned){offWarned=true;toast('Sem internet. Pode continuar usando: tudo fica salvo aqui e sincroniza depois.')}});
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>{if(!p)navigator.storage.persist()})}catch(e){}
 addEventListener('pagehide',persistNow);
+{const q=new URLSearchParams(location.search);if(q.has('share')){const tx=[q.get('title'),q.get('text'),q.get('url')].filter(Boolean).join('\n');history.replaceState(null,'',location.pathname+'#hoje');location.hash='mercado';if(DOCS.cfg&&DOCS.cfg.started)setTimeout(()=>nfForm(tx),400)}}
 if(location.hash.startsWith('#conectar=')){
   const raw=location.hash.slice(10);history.replaceState(null,'',location.pathname+location.search+'#hoje');
   let o=null;try{o=JSON.parse(ub64(raw))}catch(e){}
