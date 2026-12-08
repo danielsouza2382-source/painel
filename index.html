@@ -527,6 +527,21 @@ button.blk:not([aria-disabled]):hover{filter:brightness(1.08)}
 .sect{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:26px 0 4px}
 form[data-od="0"] .f-sg,form[data-od="0"] .f-od{display:none}
 .conf{margin:16px 0}
+.falt{margin-bottom:16px}
+.fmr{padding:10px 0;border-bottom:1px solid var(--ln)}.fmr:last-of-type{border-bottom:0}
+.fmh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px}.fmh span{display:flex;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere;font-weight:650}.fmh b{white-space:nowrap}
+.fmb{position:relative;display:flex;gap:2px;height:16px;margin:8px 0 6px;border-radius:6px;background:var(--sf2)}
+.fmb i{display:block;height:100%;border-radius:4px;background:var(--c)}.fmb i.a{background:repeating-linear-gradient(135deg,var(--c) 0 4px,color-mix(in srgb,var(--c) 35%,var(--sf)) 4px 8px)}
+.fmb em{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--bad)}
+.fmf{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13.5px}.fmf .lnk{margin-left:auto}
+.fst{font-weight:800;font-size:12.5px;padding:2px 9px;border-radius:99px;color:var(--c);border:1.5px solid color-mix(in srgb,var(--c) 55%,var(--ln));background:color-mix(in srgb,var(--c) 10%,var(--sf))}
+.lhatch{background:repeating-linear-gradient(135deg,var(--ink) 0 3px,color-mix(in srgb,var(--ink) 30%,var(--sf)) 3px 6px)!important}
+.fhist{margin-top:12px}
+.fhr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 0;border-bottom:1px solid var(--ln)}
+.fhd{display:grid;place-items:center;width:42px;flex:none;line-height:1.05}.fhd b{font-size:19px}.fhd small{font-size:11.5px;color:var(--mu);text-transform:uppercase;font-weight:700}
+.fhm{flex:1 1 auto;min-width:0;display:grid;gap:2px}.fhm b{display:flex;align-items:center;gap:7px;overflow-wrap:anywhere}.fhm span{font-size:13.5px;color:var(--mu);overflow-wrap:anywhere}
+.fat{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:750;color:var(--fin);white-space:nowrap}.fat .ic{width:14px;height:14px}.fna{font-size:12.5px;color:var(--mu);white-space:nowrap}
+form[data-form=falta][data-new="0"] .fnew{display:none}
 .cps,.wishl{margin-bottom:16px}
 .cphint{display:grid;gap:8px;margin:10px 0 4px;padding:10px 12px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--c7) 45%,var(--ln));background:color-mix(in srgb,var(--c7) 6%,var(--sf))}
 .cphint>div{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14.5px}.cphint>div>span{display:block;flex:1 1 200px}.cphint .ic{width:16px;height:16px;color:var(--c7);vertical-align:-3px;margin-right:6px}.cphint b{margin-right:4px}
@@ -1058,6 +1073,7 @@ function nudges(){
     else{const n=dd(lc.d,t);if(n>=7&&!B.length)add('cfold',44,`Faz ${n} dias da última conferência do saldo. Quanto você tem agora?`,{l:'Conferir saldo',a:'cfnew'});
       if(lp&&lp.un<-20&&dd(lp.b.d,t)<=10)add('cfleak',58,`Na ${perLbl(lp.b)} de ${fShort(lp.b.d)}, <b>${R(-lp.un)}</b> saíram sem detalhe e já contam como saída. Lembra o que foi?`,{l:'Detalhar',a:'cfcat',d:{id:lp.b.id}});
       if(A&&A.un>=50)add('auin',40,`Entraram <b>${R(A.un)}</b> nos bancos sem lançamento este mês. Foi salário ou Pix?`,{l:'Ver',a:'gofin'})}}
+  {const w=falStats().rows.filter(o=>o.pc!=null&&o.pc>=.75).sort((a,b)=>b.pc-a.pc)[0];if(w)add('falt',w.cnt>w.lim?90:w.pc>=1?85:70,w.cnt>w.lim?`Faltômetro: <b>${h(w.s.name)}</b> passou do limite de faltas (${w.cnt} de ${w.lim}).`:w.cnt===w.lim?`Faltômetro: <b>${h(w.s.name)}</b> chegou ao limite de faltas (${w.cnt} de ${w.lim}). Não dá para faltar mais.`:`Faltômetro: <b>${h(w.s.name)}</b> está com ${w.cnt} de ${w.lim} faltas. Dá para faltar só mais ${plural(w.lim-w.cnt,'falta','faltas')}.`,{l:'Ver',a:'gofac'})}
   {const m=t.slice(0,7),lim=cpLim(m);if(lim>0){const v=cpSum(m);if(v>lim+0.5)add('cpover',52,`Compras passaram do limite: <b>${R(v)}</b> de ${R(lim)} em ${mName(m)}.`,{l:'Ver',a:'gofin'});else if(v>=lim*0.8)add('cp80',40,`Compras: <b>${R(v)}</b> de ${R(lim)} (${Math.round(v/lim*100)}%). Cabem mais ${R(lim-v)} este mês.`,{l:'Ver',a:'gofin'})}
     const w=des().items.filter(x=>x&&x.n&&!x.st&&wDays(x)>=30).sort((a,b)=>a.ts-b.ts)[0];if(w)add('w30',23,`“${h(w.n)}” está na sua lista de desejos há ${wDays(w)} dias. Ainda faz sentido comprar?`,{l:'Ver',a:'gofin'})}
   {const m=t.slice(0,7),mx=merMax(m);if(mx>0){const sp=merSpent(m);if(sp>mx+0.5)add('merover',54,`Mercado passou do teto: <b>${R(sp)}</b> de ${R(mx)} em ${mName(m)}.`,{l:'Ver',a:'gomer'});else if(sp>=mx*0.8)add('mer80',42,`Mercado: já foram <b>${R(sp)}</b> de ${R(mx)} (${Math.round(sp/mx*100)}%). Sobram ${R(mx-sp)} até o fim do mês.`,{l:'Ver',a:'gomer'})}}
@@ -1772,6 +1788,79 @@ const _SUB_wish=fd=>{const n=str(fd,'n').slice(0,80);if(!n)return toast('Diga o 
   if(!x){x={id:nid(),ts:Date.now()};D_.items.push(x)}Object.assign(x,{n,p:p>0?r2(p):0,a,link:/^https?:\/\//i.test(link)?link:''});save('des');fin(id?'Item atualizado':'Na lista de desejos')};
 const _SUB_whora=fd=>{const v=parseMoney(fd.get('v'));des().hora=v>0?r2(v):0;save('des');fin(v>0?'Valor da hora salvo':'Valor da hora removido')};
 
+/* ---------- faltômetro: faltas por data e disciplina, atestado, limite ---------- */
+const fal=()=>{const F=facul();if(!Array.isArray(F.faltas))F.faltas=[];if(!F.flim||typeof F.flim!=='object')F.flim={};return F};
+const falList=()=>{const F=facul(),st=F.fst||'';return (Array.isArray(F.faltas)?F.faltas:[]).filter(x=>x&&typeof x.d==='string'&&(!st||x.d>=st))};
+const falCountsAt=()=>facul().fat!==false;
+const falSub=x=>{const sm=subMap();return sm[x.s]?sm[x.s]:null};
+function falStats(){
+  const F=facul(),L=falList(),by={},lim=F.flim&&typeof F.flim==='object'?F.flim:{};
+  for(const s of F.subs)by[s.id]={s,sem:0,com:0,n:0};
+  for(const x of L){const k=falSub(x)?x.s:'_';const o=by[k]||(by[k]={s:{id:'_',name:'Sem disciplina',color:'#7b8088'},sem:0,com:0,n:0});const v=Math.max(1,+x.n||1);if(x.at)o.com+=v;else o.sem+=v;o.n++}
+  const rows=Object.values(by).filter(o=>o.sem+o.com>0||(lim[o.s.id]&&+lim[o.s.id].lim>0)).map(o=>{const l=lim[o.s.id]&&+lim[o.s.id].lim>0?+lim[o.s.id].lim:0,cnt=o.sem+(falCountsAt()?o.com:0);return Object.assign(o,{lim:l,cnt,tot:o.sem+o.com,pc:l?cnt/l:null})});
+  rows.sort((a,b)=>(b.pc==null?-1:b.pc)-(a.pc==null?-1:a.pc)||b.tot-a.tot);
+  return{rows,L,sem:rows.reduce((a,o)=>a+o.sem,0),com:rows.reduce((a,o)=>a+o.com,0)};
+}
+const falStatus=o=>o.pc==null?['','']:o.cnt>o.lim?['Passou do limite','var(--bad)']:o.pc>=1?['No limite','var(--bad)']:o.pc>=.75?['Perigo','var(--bad)']:o.pc>=.5?['Atenção','var(--fac)']:['Tranquilo','var(--fin)'];
+function falHTML(){
+  const F=facul(),S=falStats(),mx=Math.max(1,...S.rows.map(o=>Math.max(o.tot,o.lim||0))),t=T();
+  const worst=S.rows.find(o=>o.pc!=null&&o.pc>=.75);
+  const bars=S.rows.map(o=>{const c=col(o.s.color),[st,sc]=falStatus(o),w=v=>(v/mx*100).toFixed(2);
+    return `<div class="fmr"><div class="fmh"><span><i class="dot" style="--c:${c}"></i>${h(o.s.name)}</span><b>${o.lim?`${o.cnt} de ${o.lim}`:plural(o.tot,'falta','faltas')}</b></div>
+    <div class="fmb" role="img" aria-label="${h(`${o.s.name}: ${o.sem} sem atestado, ${o.com} com atestado${o.lim?', limite '+o.lim:''}`)}">${o.sem?`<i class="s" style="width:${w(o.sem)}%;--c:${c}" data-tip="${h(`<b>${plural(o.sem,'falta','faltas')} sem atestado</b><span>${h(o.s.name)}</span>`)}"></i>`:''}${o.com?`<i class="a" style="width:${w(o.com)}%;--c:${c}" data-tip="${h(`<b>${plural(o.com,'falta','faltas')} com atestado</b><span>${h(o.s.name)}</span>`)}"></i>`:''}${o.lim?`<em style="left:${w(o.lim)}%" data-tip="${h(`<b>Limite: ${o.lim}</b><span>${h(o.s.name)}</span>`)}"></em>`:''}</div>
+    <div class="fmf">${o.lim?`<span class="fst" style="--c:${sc}">${st}</span><span class="mu">${o.cnt>o.lim?`passou ${plural(o.cnt-o.lim,'falta','faltas')} do limite`:o.cnt===o.lim?'não pode faltar mais':`pode faltar mais ${plural(o.lim-o.cnt,'falta','faltas')}`}</span>`:`<span class="mu">sem limite definido</span>`}${o.s.id!=='_'?`<button class="lnk" data-act="flim" data-s="${h(o.s.id)}">${o.lim?'limite':'definir limite'}</button>`:''}</div></div>`}).join('');
+  const L=[...S.L].sort((a,b)=>b.d.localeCompare(a.d)||(b.ts||0)-(a.ts||0)),months=[...new Set(L.map(x=>x.d.slice(0,7)))];
+  const hist=months.map(mm=>`<h4 class="mgh" style="--mc:var(--fac)"><i></i>${cap(mName(mm))} ${mm.slice(0,4)}<span>${plural(L.filter(x=>x.d.startsWith(mm)).reduce((a,x)=>a+Math.max(1,+x.n||1),0),'falta','faltas')}</span></h4>${L.filter(x=>x.d.startsWith(mm)).map(x=>{const s=falSub(x);return `<button class="fhr" data-act="faledit" data-id="${h(x.id)}"><span class="fhd"><b>${pd(x.d).getDate()}</b><small>${['dom','seg','ter','qua','qui','sex','sáb'][pd(x.d).getDay()]}</small></span><span class="fhm"><b><i class="dot" style="--c:${s?col(s.color):'var(--gray)'}"></i>${h(s?s.name:x.sn||'Sem disciplina')}</b><span>${plural(Math.max(1,+x.n||1),'falta','faltas')}${x.obs?' · '+h(x.obs):''}</span></span>${x.at?`<span class="fat">${ic('check')}Atestado</span>`:'<span class="fna">sem atestado</span>'}</button>`}).join('')}`).join('');
+  return `<section class="card falt"><header><h3>Faltômetro</h3><button class="btn sm" data-act="falnew">${ic('plus')}Falta</button></header>
+  ${S.rows.length||S.L.length?`<p class="mrep" style="margin-top:0"><b>${plural(S.sem+S.com,'falta','faltas')}</b>${F.fst?` desde ${fShort(F.fst)}`:' no total'}${S.com?` · ${S.com} com atestado`:''}${worst?` · <b class="neg">${h(worst.s.name)}: ${worst.cnt} de ${worst.lim}</b>`:''}</p>
+  <h4 class="mh4">Faltas por disciplina</h4>${bars||'<p class="empty">Nenhuma falta registrada.</p>'}
+  <div class="legend"><span><i style="--c:var(--ink)"></i>Sem atestado</span><span><i class="lhatch"></i>Com atestado</span><span><i class="lk" style="--c:var(--bad)"></i>Limite</span></div>
+  ${L.length?`<details class="how fhist" ${L.length<=6?'open':''}><summary>Faltas registradas (${L.length})</summary>${hist}</details>`:''}`
+   :`<p class="empty">Registre cada falta com a data, a disciplina e se teve atestado. Defina o limite de cada disciplina e o faltômetro mostra quanto ainda dá para faltar.</p>`}
+  <p class="hint" style="margin:10px 0 0">${F.fst?`Semestre desde ${fShort(F.fst)}`:'Contando todas as faltas'} · atestado ${falCountsAt()?'conta':'não conta'} no limite <button class="lnk" data-act="falcfg">ajustar</button></p></section>`;
+}
+function falForm(id){
+  const F=fal(),x=id?F.faltas.find(i=>i&&i.id===id):null;if(id&&!x)return;
+  const s0=x?x.s:(ui.facSub&&ui.facSub!=='all'?ui.facSub:ui.lastFalS||''),n0=x?Math.max(1,+x.n||1):(F.flim[s0]&&+F.flim[s0].fpa)||2;
+  open(`<form data-form="falta" data-new="${F.subs.length?'0':'1'}"><h2>${x?'Falta':'Registrar falta'}</h2><input type="hidden" name="id" value="${h(id||'')}">
+  <div class="row2"><label class="fld"><span>Data</span><input type="date" name="d" required value="${h(x?x.d:T())}" max="${T()}"></label>
+  <label class="fld"><span>Disciplina</span><select name="s">${F.subs.map(s=>`<option value="${h(s.id)}" ${s0===s.id?'selected':''}>${h(s.name)}</option>`).join('')}<option value="__new" ${F.subs.length?'':'selected'}>+ Nova disciplina…</option></select></label></div>
+  <label class="fld fnew"><span>Nome da disciplina</span><input type="text" name="sn" maxlength="60" placeholder="Ex.: Semiologia" autocomplete="off"></label>
+  <div class="fld"><span class="lbl">Quantas faltas (aulas ou horas)</span><div class="opts">${[1,2,3,4,5,6,8].map(k=>`<label class="opt"><input type="radio" name="n" value="${k}" ${k===n0?'checked':''}><span>${k}</span></label>`).join('')}</div></div>
+  <div class="fld"><span class="lbl">Teve atestado?</span><div class="opts">${[['n','Não','var(--gray)'],['s','Sim, tenho atestado','var(--fin)']].map(([v,l,c])=>`<label class="opt" style="--c:${c}"><input type="radio" name="at" value="${v}" ${(x&&x.at?'s':'n')===v?'checked':''}><span>${l}</span></label>`).join('')}</div></div>
+  <label class="fld"><span>Observação (opcional)</span><input type="text" name="obs" maxlength="80" value="${h(x&&x.obs||'')}" placeholder="Ex.: consulta médica, plantão, transporte" autocomplete="off"></label>
+  <div class="acts">${x?`<button type="button" class="btn ghost danger" data-act="faldel" data-id="${h(id)}">Excluir</button>`:''}<span class="sp"></span><button type="button" class="btn ghost" data-act="mclose">Cancelar</button><button class="btn">Salvar</button></div></form>`);
+  falNewToggle();
+}
+function falNewToggle(){const f=$('.sheet form[data-form=falta]');if(f)f.dataset.new=f.s.value==='__new'?'1':'0'}
+function flimForm(sid){
+  const F=fal(),s=subMap()[sid];if(!s)return;const o=F.flim[sid]||{};
+  open(`<form data-form="flim"><h2>Limite de faltas</h2><p class="mu" style="margin-top:-6px">${h(s.name)}</p><input type="hidden" name="s" value="${h(sid)}">
+  <div class="row2"><label class="fld"><span>Carga horária (h)</span><input type="number" min="0" max="2000" name="ch" value="${+o.ch||''}" placeholder="Ex.: 60" inputmode="numeric"></label><label class="fld"><span>Limite de faltas</span><input type="number" min="0" max="500" name="lim" value="${+o.lim||''}" placeholder="Ex.: 15" inputmode="numeric"></label></div>
+  <p class="hint flh" style="margin-top:-6px">Na maioria dos cursos, o limite é 25% da carga horária. Preencha a carga horária e eu calculo, ou digite o limite direto.</p>
+  <div class="fld"><span class="lbl">Cada falta costuma valer</span><div class="opts">${[1,2,3,4].map(k=>`<label class="opt"><input type="radio" name="fpa" value="${k}" ${(+o.fpa||2)===k?'checked':''}><span>${plural(k,'aula','aulas')}</span></label>`).join('')}</div></div>
+  <div class="acts"><button type="button" class="btn ghost" data-act="mclose">Cancelar</button><button class="btn">Salvar</button></div></form>`);
+  flimHint();
+}
+function flimHint(){const f=$('.sheet form[data-form=flim]');if(!f)return;const ch=+f.ch.value||0,p=f.querySelector('.flh');if(p&&ch>0&&!f.lim.value)p.textContent=`25% de ${ch} h = ${Math.floor(ch*.25)} faltas. Deixe o limite em branco para usar esse valor.`}
+function falCfgForm(){const F=fal();open(`<form data-form="falcfg"><h2>Ajustes do faltômetro</h2>
+  <label class="fld"><span>Início do semestre</span><input type="date" name="fst" value="${h(F.fst||'')}" max="${T()}"></label><p class="hint" style="margin-top:-6px">Só as faltas a partir dessa data entram na conta. Deixe em branco para contar todas. As faltas antigas continuam guardadas.</p>
+  <div class="fld"><span class="lbl">Faltas com atestado contam no limite?</span><div class="opts">${[['s','Sim, contam'],['n','Não contam (são abonadas)']].map(([v,l])=>`<label class="opt"><input type="radio" name="fat" value="${v}" ${(F.fat===false?'n':'s')===v?'checked':''}><span>${l}</span></label>`).join('')}</div></div>
+  <p class="hint">Na dúvida, deixe “contam”: em muitos cursos o atestado não abona a falta, só justifica. Confira a regra do seu curso.</p>
+  <div class="acts"><button type="button" class="btn ghost" data-act="mclose">Cancelar</button><button class="btn">Salvar</button></div></form>`)}
+const _SUB_falta=fd=>{
+  const F=fal(),d=String(fd.get('d')||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return toast('Escolha a data.');
+  let s=String(fd.get('s')||'');if(s==='__new'){const nm=str(fd,'sn').slice(0,60);if(!nm)return toast('Digite o nome da disciplina.');const ex=F.subs.find(x=>nrm(x.name)===nrm(nm));if(ex)s=ex.id;else{s=nid();F.subs.push({id:s,name:nm,color:PAL[F.subs.length%PAL.length]})}}
+  else if(!subMap()[s])return toast('Escolha a disciplina.');
+  const n=Math.max(1,Math.min(24,parseInt(fd.get('n'))||1)),id=fd.get('id');let x=id?F.faltas.find(i=>i&&i.id===id):null;
+  if(!x){x={id:nid(),ts:Date.now()};F.faltas.push(x)}Object.assign(x,{d,s,n,at:fd.get('at')==='s',obs:str(fd,'obs').slice(0,80)});
+  ui.lastFalS=s;save('facul');
+  const o=falStats().rows.find(r=>r.s.id===s);fin(o&&o.lim?(o.cnt>o.lim?`${o.s.name}: passou do limite (${o.cnt} de ${o.lim})`:`${o.s.name}: ${o.cnt} de ${o.lim} faltas`):(id?'Falta atualizada':'Falta registrada'));
+};
+const _SUB_flim=fd=>{const F=fal(),s=String(fd.get('s')||'');if(!subMap()[s])return closeModal();const ch=Math.max(0,parseInt(fd.get('ch'))||0);let lim=Math.max(0,parseInt(fd.get('lim'))||0);if(!lim&&ch)lim=Math.floor(ch*.25);
+  F.flim[s]={lim,ch,fpa:Math.max(1,Math.min(4,parseInt(fd.get('fpa'))||2))};save('facul');fin(lim?'Limite salvo':'Limite removido')};
+const _SUB_falcfg=fd=>{const F=fal(),st=String(fd.get('fst')||'');F.fst=/^\d{4}-\d{2}-\d{2}$/.test(st)?st:'';F.fat=fd.get('fat')!=='n';save('facul');fin('Faltômetro ajustado')};
+
 VR.financas=()=>{
   const m=ui.finM,list=txMonth(m),s=sums(list),c=cfg(),iv=invTot(),mi=pd(m+'-01').getMonth(),bud=+c.budget||0,bp=bud?s.o/bud*100:0;
   const find=!list.length?'Nenhuma transação neste mês ainda. Use “Adicionar” para lançar gastos e receitas.':bud?(bp>100?`Gastos ${Math.round(bp-100)}% acima do orçamento de ${R(bud)}.`:`Você usou ${Math.round(bp)}% do orçamento de ${R(bud)}${s.s>=0?` e sobraram ${R(s.s)}.`:'.'}`):(s.s>=0?`Sobraram ${R(s.s)} neste mês.`:`Você gastou ${R(-s.s)} a mais do que recebeu.`);
@@ -1816,6 +1905,7 @@ VR.faculdade=()=>{
   <div class="chips"><button class="chipf ${f==='all'?'on':''}" data-act="facsub" data-s="all">Todas</button>${F.subs.map(s=>`<button class="chipf ${f===s.id?'on':''}" data-act="facsub" data-s="${h(s.id)}"><i class="dot" style="--c:${col(s.color)}"></i>${h(s.name)} <span class="mu">${F.tasks.filter(x=>x.sub===s.id&&!x.done).length}</span></button>`).join('')}<button class="chipf" data-act="subs">${ic('edit')}Disciplinas</button></div>
   <div class="g2"><section class="card"><header><h3>Próximos 30 dias</h3></header>${tl||'<p class="empty">Nada com prazo nos próximos 30 dias.</p>'}</section><section class="card"><header><h3>Progresso por disciplina</h3></header>${prog||'<p class="empty">Cadastre suas disciplinas para ver o progresso de cada uma.</p>'}</section></div>
   ${wt.length?`<div class="wkp"><span>Esta semana: <b>${wd} de ${wt.length}</b> concluídas</span><div class="bar"><i style="width:${wd/wt.length*100}%"></i></div></div>`:''}
+  ${falHTML()}
   <section class="card"><header><h3>Pendências</h3><button class="btn sm" data-act="facnew">${ic('plus')}Pendência</button></header>${open.length?G.filter(g=>g[1].length).map(g=>`<div class="grp"><h3 class="${g[2]||''}">${g[0]} <span>${g[1].length}</span></h3><ul class="tks">${g[1].map(x=>tkRow(mapT(x))).join('')}</ul></div>`).join(''):`<p class="empty">${F.subs.length?'Tudo em dia por aqui.':'Comece cadastrando suas disciplinas e depois as provas, trabalhos e leituras.'}</p>`}${done.length?`<details><summary>Concluídas (${done.length})</summary><ul class="tks">${done.slice(0,40).map(x=>tkRow(mapT(x))).join('')}</ul></details>`:''}</section>`;
 };
 VR.trabalho=()=>{
@@ -2209,7 +2299,7 @@ function welcome(){if(GH.token)startForm();else ghForm(true)}
 let qrP=null;
 const loadQR=()=>qrP||(qrP=new Promise((res,rej)=>{if(window.qrcode)return res();const sc=document.createElement('script');sc.src='qrcode.js';sc.onload=res;sc.onerror=()=>{qrP=null;rej()};document.head.appendChild(sc)}));
 function mlQuick(){open(`<h2>Mercado</h2><form data-form="mli" class="mliq"><input type="text" name="n" maxlength="300" placeholder="O que acabou? Ex.: café, 2 leites" autocomplete="off" enterkeyhint="done" aria-label="Adicionar à lista de compras"><button class="btn" aria-label="Adicionar">${ic('plus')}<span>Adicionar</span></button></form><p class="hint" style="margin-top:-2px">Vários itens de uma vez: separe com vírgula.</p><div class="qa">${[['buynew','Registrar compra'],['nfnew','Importar nota fiscal'],['fxnew','Item da compra do mês'],['mermax','Teto do mês']].map(([a,n])=>`<button class="qab" data-act="${a}" style="--c:var(--mer)"><i>${ic('cart')}</i>${n}</button>`).join('')}</div>`);setTimeout(()=>{const i=document.querySelector('.sheet form[data-form=mli] input');if(i)i.focus()},60)}
-function quickAdd(){open(`<h2>Adicionar</h2><div class="qa">${[['evnew','Evento na agenda','cal','ag'],['facnew','Pendência da faculdade','cap','fac'],['trabnew','Pendência do trabalho','case','trab'],['txnew','Gasto ou entrada de dinheiro','wallet','fin'],['lgnew','Estudo de idioma','globe','lang'],['apnew','Aporte em investimento','chart','fin'],['mlnew','Item na lista do mercado','cart','mer'],['buynew','Compra de mercado','cart','mer'],['nfnew','Nota fiscal do mercado','cart','mer'],['habnew','Novo hábito','target','hab']].map(([a,n,i,c])=>`<button class="qab" data-act="${a}" style="--c:var(--${c})"><i>${ic(i)}</i>${n}</button>`).join('')}</div>`)}
+function quickAdd(){open(`<h2>Adicionar</h2><div class="qa">${[['evnew','Evento na agenda','cal','ag'],['facnew','Pendência da faculdade','cap','fac'],['falnew','Falta na faculdade','cap','fac'],['trabnew','Pendência do trabalho','case','trab'],['txnew','Gasto ou entrada de dinheiro','wallet','fin'],['lgnew','Estudo de idioma','globe','lang'],['apnew','Aporte em investimento','chart','fin'],['mlnew','Item na lista do mercado','cart','mer'],['buynew','Compra de mercado','cart','mer'],['nfnew','Nota fiscal do mercado','cart','mer'],['habnew','Novo hábito','target','hab']].map(([a,n,i,c])=>`<button class="qab" data-act="${a}" style="--c:var(--${c})"><i>${ic(i)}</i>${n}</button>`).join('')}</div>`)}
 
 /* ---------- submit handlers ---------- */
 const SUB={};
@@ -2320,7 +2410,7 @@ SUB.ml=fd=>{const x=mer().list.find(i=>i&&i.id===fd.get('id'));if(!x)return clos
 SUB.fx=fd=>{const M=mer(),id=fd.get('id'),n=str(fd,'n').slice(0,60);if(!n)return toast('Digite o item.');const p=parseMoney(fd.get('p')),o={n,q:str(fd,'q').slice(0,20),p:p>0?r2(p):0,c:MCN[fd.get('c')]?fd.get('c'):mcatOf(n)};
   if(id){const x=M.fixos.find(i=>i&&i.id===id);if(x)Object.assign(x,o)}else M.fixos.push(Object.assign({id:nid()},o));save('mer');fin(id?'Item atualizado':'Item adicionado à compra do mês')};
 SUB.mmax=fd=>{const v=parseMoney(fd.get('v'));if(!(v>0))return toast('Digite o valor máximo.');const M=mer();if(!M.maxh||typeof M.maxh!=='object')M.maxh={};M.maxh[T().slice(0,7)]=r2(v);save('mer');fin('Teto salvo')};
-SUB.cp=_SUB_cp;SUB.cplim=_SUB_cplim;SUB.wish=_SUB_wish;SUB.whora=_SUB_whora;
+SUB.cp=_SUB_cp;SUB.cplim=_SUB_cplim;SUB.wish=_SUB_wish;SUB.whora=_SUB_whora;SUB.falta=_SUB_falta;SUB.flim=_SUB_flim;SUB.falcfg=_SUB_falcfg;
 SUB.ap=fd=>{
   const v=parseMoney(fd.get('v'));if(!(v>0))return toast('Informe um valor maior que zero.');
   const I=inv(),x=I.items.find(i=>i.id===fd.get('it'));if(!x)return;const sg=fd.get('k')==='rs'?-1:1,d=/^\d{4}-\d{2}-\d{2}$/.test(fd.get('d')||'')&&fd.get('d')<=T()?fd.get('d'):T();
@@ -2424,7 +2514,9 @@ function seed(name){
    {id:nid(),t:'Revisar flashcards no Anki',sub:S[1],type:'Estudo',due:t,done:false,n:''},
    {id:nid(),t:'Ler capítulo de hemograma',sub:S[2],type:'Leitura',due:addD(t,-1),done:false,n:''},
    {id:nid(),t:'Entregar relatório de urinálise',sub:S[2],type:'Entrega',due:addD(t,9),done:false,n:''},
-   {id:nid(),t:'Resumo de anticoagulantes',sub:S[1],type:'Estudo',due:addD(t,-2),done:true,doneAt:addD(t,-2),n:''}]};
+   {id:nid(),t:'Resumo de anticoagulantes',sub:S[1],type:'Estudo',due:addD(t,-2),done:true,doneAt:addD(t,-2),n:''}],
+   fst:addD(t,-110),flim:{[S[0]]:{lim:15,ch:60,fpa:2},[S[1]]:{lim:10,ch:40,fpa:2},[S[2]]:{lim:8,ch:32,fpa:2}},
+   faltas:[[S[0],-80,2,false,''],[S[0],-52,2,true,'consulta médica'],[S[0],-30,4,false,'plantão no trabalho'],[S[0],-9,2,false,''],[S[1],-45,2,false,'transporte'],[S[1],-16,2,true,'gripe'],[S[2],-60,2,false,''],[S[2],-23,4,false,''],[S[2],-3,2,false,'']].map(([s,k,n,at,obs])=>({id:nid(),d:addD(t,k),s,n,at,obs,ts:Date.now()+k}))};
   DOCS.trab={tasks:[
    {id:nid(),t:'Fechar escala de dezembro',pri:'a',due:addD(t,1),st:'doing',n:''},
    {id:nid(),t:'Responder e-mails pendentes',pri:'m',due:t,st:'todo',n:''},
@@ -2497,6 +2589,7 @@ const ACT={
   nudn:()=>{const st=nkLoad();st.off=(st.off||0)+3;nkSave(st);chatSig='';render()},
   gofin:()=>go('financas'),
   gomer:()=>go('mercado'),
+  gofac:()=>go('faculdade'),
   mlnew:()=>{closeModal();refocus='.mlist form[data-form=mli] input';go('mercado')},
   mltog:el=>{const x=mer().list.find(i=>i&&i.id===el.dataset.id);if(x){x.ck=!x.ck;save('mer');render()}},
   mldel:el=>{const M=mer(),x=M.list.find(i=>i&&i.id===el.dataset.id);if(x){M.list=M.list.filter(i=>i!==x);save('mer');render();toast(x.n+' saiu da lista')}},
@@ -2506,6 +2599,8 @@ const ACT={
   fxnew:()=>fxForm(),fxedit:el=>fxForm(el.dataset.id),
   fxall:()=>{const M=mer(),open_=new Set(M.list.filter(x=>x&&!x.ck).map(x=>nkey(x.n)));let n=0;for(const f of M.fixos){if(!f||!f.n||open_.has(nkey(f.n)))continue;M.list.push({id:nid(),n:f.n,q:f.q||'',c:f.c&&MCN[f.c]?f.c:mcatOf(f.n),ts:Date.now()+n});n++}save('mer');render();toast(n?plural(n,'item foi','itens foram')+' para a lista':'Tudo já estava na lista')},
   mermax:()=>maxForm(),
+  falnew:()=>falForm(),faledit:el=>falForm(el.dataset.id),flim:el=>flimForm(el.dataset.s),falcfg:()=>falCfgForm(),
+  faldel:el=>confirmBox('Excluir esta falta?','',[['Excluir',()=>{const F=fal();F.faltas=F.faltas.filter(x=>x&&x.id!==el.dataset.id);save('facul');fin('Falta excluída')},'danger']]),
   cpnew:el=>cpForm(null,{acc:el&&el.dataset&&el.dataset.acc||'',inc:!!(el&&el.dataset&&el.dataset.inc)}),
   cpopen:el=>cpForm(el.dataset.id),
   cpdel:el=>{const f=findTx(el.dataset.id);if(!f)return;const G=cpGroup(f.tx);confirmBox('Excluir esta compra?',G.length>1?`As ${G.length} parcelas saem juntas.`:'',[['Excluir',()=>{if(cpRemove(G)){ctSnap();save('contas')}fin('Compra excluída')},'danger']])},
@@ -2637,7 +2732,7 @@ async function nfQR(inp){
     if(box)box.innerHTML=/^https?:/i.test(c.rawValue)?`<p class="hint">Achei o QR code. Abra a página da nota, copie o texto dela e volte para colar aqui.</p><a class="btn sm" href="${h(c.rawValue)}" target="_blank" rel="noopener">Abrir a página da nota</a>`:`<p class="hint">Esse QR code não tem um link.</p>`;
   }catch(e){toast('Não consegui ler a foto. Use a câmera do celular no QR code.')}finally{inp.value=''}
 }
-for(const ev of ['input','change'])document.addEventListener(ev,e=>{const f=e.target&&e.target.form;if(!f)return;if(f.dataset.form==='cp')cpPrev();if(f.dataset.form==='wish')wPrev()});
+for(const ev of ['input','change'])document.addEventListener(ev,e=>{const f=e.target&&e.target.form;if(!f)return;if(f.dataset.form==='cp')cpPrev();if(f.dataset.form==='wish')wPrev();if(f.dataset.form==='falta')falNewToggle();if(f.dataset.form==='flim')flimHint()});
 document.addEventListener('change',e=>{const i=e.target;if(i&&i.matches&&i.matches('input[data-nfqr]'))nfQR(i);if(i&&i.matches&&i.matches('select.byc')){const r=i.closest('.byr');if(r)r.style.setProperty('--mc',MCC[i.value]||'var(--gray)')}});
 document.addEventListener('change',e=>{
   const f=e.target.form;if(!f)return;
