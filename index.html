@@ -527,6 +527,22 @@ button.blk:not([aria-disabled]):hover{filter:brightness(1.08)}
 .sect{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:26px 0 4px}
 form[data-od="0"] .f-sg,form[data-od="0"] .f-od{display:none}
 .conf{margin:16px 0}
+.cps,.wishl{margin-bottom:16px}
+.cphint{display:grid;gap:8px;margin:10px 0 4px;padding:10px 12px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--c7) 45%,var(--ln));background:color-mix(in srgb,var(--c7) 6%,var(--sf))}
+.cphint>div{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14.5px}.cphint>div>span{display:block;flex:1 1 200px}.cphint .ic{width:16px;height:16px;color:var(--c7);vertical-align:-3px;margin-right:6px}.cphint b{margin-right:4px}
+.cpto{gap:6px}.cpto .opt span{display:inline-flex;align-items:center;gap:6px}.cpd{width:10px;height:10px;border-radius:3px;background:var(--mc);flex:none}
+.nsbar{position:relative;height:10px;border-radius:99px;margin:10px 0 2px;background:linear-gradient(90deg,var(--c2),color-mix(in srgb,var(--gray) 45%,var(--sf)) 50%,var(--c1))}
+.nsbar.big{height:14px}.nsmk{position:absolute;top:50%;width:20px;height:20px;border-radius:50%;background:var(--sf);border:3px solid var(--ink);transform:translate(-50%,-50%);box-shadow:0 1px 4px rgb(0 0 0/.25)}
+.nslab{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mu);letter-spacing:.02em}
+.nsstrip{position:relative;padding:12px 8px 0;margin:0 0 6px}.nsstrip .nsbar{margin:0}.nsdot{position:absolute;top:19px;width:var(--d);height:var(--d);border-radius:50%;background:color-mix(in srgb,var(--c) 75%,transparent);border:2px solid var(--sf);transform:translate(-50%,-50%);box-shadow:0 1px 3px rgb(0 0 0/.25)}
+.nsstrip .nslab{margin-top:8px}
+.wcard{border:1px solid var(--ln);border-radius:16px;padding:12px 14px;margin-top:10px;background:var(--sf)}
+.wtop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;width:100%;text-align:left}.wn{font-weight:750;font-size:16px;min-width:0;overflow-wrap:anywhere}.wtop b{white-space:nowrap}
+.wmeta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px;font-size:13.5px}
+.wverd{font-weight:800;font-size:12.5px;padding:2px 9px;border-radius:99px;color:var(--c);border:1.5px solid color-mix(in srgb,var(--c) 55%,var(--ln));background:color-mix(in srgb,var(--c) 10%,var(--sf))}
+.wact{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.wq{display:grid;gap:12px;margin:4px 0 12px}.wqi>span{display:block;font-weight:650;font-size:14.5px;margin-bottom:6px}.wqi .opt span{padding:6px 12px;font-size:14px}
+.wprev{border:1px solid var(--ln);border-radius:14px;padding:10px 12px 8px;margin-bottom:6px;background:var(--sf2)}.wpv{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:700}.wpv span{color:var(--mu)}
 .mhb{display:flex;gap:8px;flex-wrap:wrap}
 .nfb{margin:-4px 0 8px}.nfb label.btn{cursor:pointer}.nfq:not(:empty){margin:4px 0 12px;display:grid;gap:8px;justify-items:start}
 .nfh{margin:8px 0 0;padding-left:20px;display:grid;gap:8px;font-size:14.5px}
@@ -687,7 +703,7 @@ const hab=()=>D('hab',()=>({habits:[],log:{}}));
 const inv=()=>D('inv',()=>({items:[],hist:[],ap:[]}));
 const agDoc=k=>D(k,()=>({events:[]}));
 const finDoc=y=>D('fin-'+y,()=>({tx:[]}));
-const VALID=/^(cfg|facul|trab|hab|inv|idi|contas|mer|ag-rec|ag-\d{4}|fin-\d{4}|idl-\d{4})$/;
+const VALID=/^(cfg|facul|trab|hab|inv|idi|contas|mer|des|ag-rec|ag-\d{4}|fin-\d{4}|idl-\d{4})$/;
 const GHK='painel-github-v1',STK='painel-sync-v1';
 let GH={repo:'',token:''};
 try{const o=JSON.parse(localStorage.getItem(GHK)||'{}');if(o&&o.repo&&o.token)GH={repo:o.repo,token:o.token}}catch(e){}
@@ -1042,6 +1058,8 @@ function nudges(){
     else{const n=dd(lc.d,t);if(n>=7&&!B.length)add('cfold',44,`Faz ${n} dias da última conferência do saldo. Quanto você tem agora?`,{l:'Conferir saldo',a:'cfnew'});
       if(lp&&lp.un<-20&&dd(lp.b.d,t)<=10)add('cfleak',58,`Na ${perLbl(lp.b)} de ${fShort(lp.b.d)}, <b>${R(-lp.un)}</b> saíram sem detalhe e já contam como saída. Lembra o que foi?`,{l:'Detalhar',a:'cfcat',d:{id:lp.b.id}});
       if(A&&A.un>=50)add('auin',40,`Entraram <b>${R(A.un)}</b> nos bancos sem lançamento este mês. Foi salário ou Pix?`,{l:'Ver',a:'gofin'})}}
+  {const m=t.slice(0,7),lim=cpLim(m);if(lim>0){const v=cpSum(m);if(v>lim+0.5)add('cpover',52,`Compras passaram do limite: <b>${R(v)}</b> de ${R(lim)} em ${mName(m)}.`,{l:'Ver',a:'gofin'});else if(v>=lim*0.8)add('cp80',40,`Compras: <b>${R(v)}</b> de ${R(lim)} (${Math.round(v/lim*100)}%). Cabem mais ${R(lim-v)} este mês.`,{l:'Ver',a:'gofin'})}
+    const w=des().items.filter(x=>x&&x.n&&!x.st&&wDays(x)>=30).sort((a,b)=>a.ts-b.ts)[0];if(w)add('w30',23,`“${h(w.n)}” está na sua lista de desejos há ${wDays(w)} dias. Ainda faz sentido comprar?`,{l:'Ver',a:'gofin'})}
   {const m=t.slice(0,7),mx=merMax(m);if(mx>0){const sp=merSpent(m);if(sp>mx+0.5)add('merover',54,`Mercado passou do teto: <b>${R(sp)}</b> de ${R(mx)} em ${mName(m)}.`,{l:'Ver',a:'gomer'});else if(sp>=mx*0.8)add('mer80',42,`Mercado: já foram <b>${R(sp)}</b> de ${R(mx)} (${Math.round(sp/mx*100)}%). Sobram ${R(mx-sp)} até o fim do mês.`,{l:'Ver',a:'gomer'})}}
   {const m=t.slice(0,7),M=metaOf(m),day=+t.slice(8),mn=mName(m);
     if(M&&M.goal>0){if(!M.hit&&day>=20){const av=metaAvail(m);add('metfal',day>=26?60:46,`Faltam <b>${R(M.falta)}</b> para a meta de investimento de ${mn}${av?`; você tem ${R(av.v)} ${av.txt}`:''}.`,inv().items.length?{l:'Aportar',a:'apnew',d:{v:M.falta}}:{l:'Ver',a:'gofin'})}}
@@ -1196,7 +1214,7 @@ const findBk=id=>ctas().banks.find(b=>b&&b.id===id);
 const upTxt=b=>!b.up?'sem valores ainda':b.up===T()?'atualizado hoje':dd(b.up,T())===1?'atualizado ontem':'atualizado há '+dd(b.up,T())+' dias';
 /* um lançamento com conta/cartão mexe no saldo ou na fatura desse banco */
 function txEffect(tx,sg){
-  if(!tx||!tx.acc||tx.rc)return false;const b=findBk(tx.acc);if(!b)return false;if(b.tu&&typeof tx.d==='string'&&tx.d<b.tu)return false;const v=(+tx.v||0)*sg;
+  if(!tx||!tx.acc||tx.rc||tx.ne)return false;const b=findBk(tx.acc);if(!b)return false;if(b.tu&&typeof tx.d==='string'&&tx.d<b.tu)return false;const v=(+tx.v||0)*sg;
   if(tx.via==='c'){if(!num(b.fat))return false;b.fat=r2(b.fat+(tx.k==='in'?-v:v))}
   else{if(!num(b.bal))return false;b.bal=r2(b.bal+(tx.k==='in'?v:-v))}
   return true;
@@ -1273,7 +1291,7 @@ const chks=()=>(Array.isArray(ctas().chk)?ctas().chk:[]).filter(c=>c&&typeof c.d
 function inPer(d,ts,a,b){const af=!a||d>a.d||(d===a.d&&ts>a.ts),bf=!b||d<b.d||(d===b.d&&ts<=b.ts);return af&&bf}
 function cfFlows(a,b){
   let i=0,o=0,ap=0,n=0;
-  for(const k of Object.keys(DOCS))if(/^fin-\d{4}$/.test(k))for(const x of (DOCS[k].tx||[])){if(!x||x.rc||x.pm==='mb'||typeof x.d!=='string')continue;if(!inPer(x.d,tsOf(x.id),a,b))continue;n++;if(x.k==='in')i+=+x.v||0;else o+=+x.v||0}
+  for(const k of Object.keys(DOCS))if(/^fin-\d{4}$/.test(k))for(const x of (DOCS[k].tx||[])){if(!x||x.rc||x.pm==='mb'||typeof x.d!=='string'||(!b&&x.d>T()))continue;if(!inPer(x.d,tsOf(x.id),a,b))continue;n++;if(x.k==='in')i+=+x.v||0;else o+=+x.v||0}
   for(const x of (inv().ap||[])){if(!x||typeof x.d!=='string')continue;if(inPer(x.d,tsOf(x.id),a,b))ap+=+x.v||0}
   return{i,o,ap,n,net:i-o-ap};
 }
@@ -1643,6 +1661,117 @@ function nfForm(txt){
   <div class="acts"><button type="button" class="btn ghost" data-act="mclose">Cancelar</button><button class="btn">Ler nota</button></div></form>`);
 }
 
+/* ---------- compras (categoria Compras): tipos, cartões, parcelas, limite ---------- */
+const des=()=>D('des',()=>({items:[],lim:{},hora:0}));
+const CPT=[['roupa','Roupas e calçados'],['ele','Eletrônicos'],['casa','Casa'],['bel','Beleza e cuidados'],['pres','Presentes'],['laz','Lazer e hobbies'],['est','Estudos'],['out','Outros']];
+const CPN=Object.fromEntries(CPT),CPC={roupa:'var(--c1)',ele:'var(--c2)',casa:'var(--c3)',bel:'var(--c4)',pres:'var(--c5)',laz:'var(--c6)',est:'var(--c7)',out:'var(--gray)'};
+const cpTg=x=>CPN[x&&x.tg]?x.tg:'out';
+const cpTx=m=>txMonth(m).filter(x=>x&&!x.au&&x.k!=='in'&&x.cat==='Compras');
+const cpSum=m=>r2(cpTx(m).reduce((a,x)=>a+(+x.v||0),0));
+const cpLim=m=>{const h=des().lim&&typeof des().lim==='object'?des().lim:{},ks=Object.keys(h).filter(k=>/^\d{4}-\d{2}$/.test(k)&&k<=m).sort();return ks.length?Math.max(0,+h[ks[ks.length-1]]||0):0};
+const addMD=(d,k)=>{const m=addM(d.slice(0,7),k),dim=new Date(+m.slice(0,4),+m.slice(5,7),0).getDate();return m+'-'+String(Math.min(+d.slice(8,10),dim)).padStart(2,'0')};
+const payKey=x=>x.pm==='mb'?'mb':x.acc&&findBk(x.acc)?x.acc+'|'+(x.via==='c'?'c':'d'):'';
+const payLbl=k=>{if(k==='mb')return 'Mumbuca';if(!k)return 'Não informado';const [id,v]=k.split('|'),b=findBk(id);return b?b.name+(v==='c'?' · crédito':' · débito/Pix'):'Outro'};
+const payCol=k=>{if(k==='mb')return 'var(--c3)';if(!k)return 'color-mix(in srgb,var(--gray) 40%,var(--sf))';const [id,v]=k.split('|'),b=findBk(id);if(!b)return 'var(--gray)';return v==='c'?bkCol(b):`color-mix(in srgb,${bkCol(b)} 45%,var(--sf))`};
+function cpGroup(x){if(!x||!x.pc||!x.pc.g)return x?[x]:[];const g=x.pc.g,o=[];for(const k of Object.keys(DOCS))if(/^fin-\d{4}$/.test(k))for(const t of (DOCS[k].tx||[]))if(t&&t.pc&&t.pc.g===g)o.push(t);return o.sort((a,b)=>a.pc.i-b.pc.i)}
+function cpFuture(m){const end=addM(m,1)+'-01',by={};for(const k of Object.keys(DOCS))if(/^fin-\d{4}$/.test(k))for(const t of (DOCS[k].tx||[]))if(t&&t.pc&&t.cat==='Compras'&&typeof t.d==='string'&&t.d>=end){const mm=t.d.slice(0,7);by[mm]=(by[mm]||0)+(+t.v||0)}return by}
+function cpHTML(m){
+  const L=cpTx(m).sort((a,b)=>b.d.localeCompare(a.d)),tot=cpSum(m),lim=cpLim(m),mn=mName(m),prev=cpSum(addM(m,-1)),pc=lim?tot/lim*100:0,cur=m===T().slice(0,7);
+  const tag=!lim?'':tot>lim+0.005?`<span class="mtag no">Passou do limite</span>`:`<span class="mtag ${pc>=80?'go':'ok'}">${Math.round(pc)}% do limite</span>`;
+  const T_={},P_={};for(const x of L){const k=cpTg(x);T_[k]=(T_[k]||0)+(+x.v||0);const p=payKey(x);P_[p]=(P_[p]||0)+(+x.v||0)}
+  const tparts=CPT.map(([k,n])=>({k,name:n,v:r2(T_[k]||0),c:CPC[k]})).filter(p=>p.v>=0.01);
+  const pkeys=Object.keys(P_).sort((a,b)=>(a==='mb')-(b==='mb')||(!a)-(!b)||P_[b]-P_[a]);
+  const pparts=pkeys.map(k=>({name:payLbl(k),v:r2(P_[k]),c:payCol(k),tc:k&&k.endsWith('|c')||k==='mb'?'#fff':'var(--ink)'}));
+  const auC=cur?autoTx(m).filter(x=>x.au==='c'):[];
+  const H=[-5,-4,-3,-2,-1,0].map(k=>{const mm=addM(m,k);return{mm,v:cpSum(mm),t:cpLim(mm)}});
+  const F=cpFuture(m),FK=Object.keys(F).sort(),FT=r2(Object.values(F).reduce((a,v)=>a+v,0));
+  const rows=L.map(x=>`<button class="tx" data-act="cpopen" data-id="${h(x.id)}"><span class="ti" style="--c:${CPC[cpTg(x)]}">${h(CPN[cpTg(x)].charAt(0))}</span><span class="txm"><b>${h(x.desc||'Compra')}</b><span>${cap(fShort(x.d))} · ${h(CPN[cpTg(x)])}${accName(x)?' · '+h(accName(x)):''}</span></span><span class="tv">− ${R(x.v)}</span></button>`).join('');
+  return `<section class="card cps"><header><h3>Compras</h3><div class="mhb"><button class="btn sm ghost" data-act="cplim">${lim?'Limite':'Definir limite'}</button><button class="btn sm" data-act="cpnew">${ic('plus')}Compra</button></div></header>
+  <div class="mval"><b>${R(tot)}</b><span class="mu">${lim?'de '+R(lim)+' em '+mn:'em compras em '+mn}</span>${tag}</div>
+  ${lim?`<div class="bar mbar" style="--c:${tot>lim?'var(--bad)':'var(--c7)'}"><i style="width:${Math.min(100,pc).toFixed(1)}%"></i></div>`:''}
+  <p class="mrep">${prev>0||tot>0?(Math.abs(tot-prev)<1?`Igual a ${mName(addM(m,-1))}.`:tot>prev?`<b class="neg">${R(tot-prev)}</b> a mais que em ${mName(addM(m,-1))} (${R(prev)}).`:`<b class="pos">${R(prev-tot)}</b> a menos que em ${mName(addM(m,-1))} (${R(prev)}).`):'Nenhuma compra nesta categoria ainda.'}${lim&&cur&&tot<=lim?` Ainda cabem ${R(lim-tot)} neste mês.`:''}</p>
+  ${auC.length?`<div class="cphint">${auC.map(x=>`<div><span>${ic('wallet')}<b>${R(x.v)}</b> no ${h(x.desc.replace(/^Gastos no /,''))} ainda sem detalhe.</span><button class="btn sm ghost" data-act="cpnew" data-inc="1" data-acc="${h(x.id.split('-c-')[1]||'')}|c">Detalhar</button></div>`).join('')}<p class="hint" style="margin:4px 0 0">Lance o que comprou no cartão com a data da compra: o valor sem detalhe diminui sozinho.</p></div>`:''}
+  ${tparts.length?`<h4 class="mh4">Por tipo</h4>${segbar(tparts,R)}<div class="mcl">${[...tparts].sort((a,b)=>b.v-a.v).map(p=>`<div><i style="--mc:${p.c}"></i><span>${p.name}</span><b>${R(p.v)}</b></div>`).join('')}</div>`:''}
+  ${pparts.length?`<h4 class="mh4">Por forma de pagamento</h4>${segbar(pparts,R)}`:''}
+  ${H.filter(x=>x.v>0).length>=2?`<h4 class="mh4">Compras nos últimos 6 meses</h4>${fig({type:'cols',cats:H.map(x=>MO[pd(x.mm+'-01').getMonth()]),hi:5,series:[{name:'Compras',color:'var(--c7)',vals:H.map(x=>x.v)}],target:H.map(x=>x.t),fmt:kfmt,label:'Gasto em compras por mês',tip:i=>`<b>${cap(mName(H[i].mm))}</b>`+tipRow('var(--c7)','Compras',R(H[i].v))+(H[i].t?tipRow('var(--ink)','Limite',R(H[i].t)):''),aria:i=>`${mName(H[i].mm)}: ${R(H[i].v)}`},150)}${H.some(x=>x.t)?'<div class="legend"><span><i style="--c:var(--c7)"></i>Compras</span><span><i class="lk" style="--c:var(--ink)"></i>Limite</span></div>':''}`:''}
+  ${FT>=0.01?`<h4 class="mh4">Parcelas que ainda vão cair</h4><p class="mrep" style="margin-top:0"><b>${R(FT)}</b> já comprometidos nos próximos ${plural(FK.length,'mês','meses')}.</p>${FK.length>=1?fig({type:'cols',cats:FK.slice(0,6).map(k=>MO[pd(k+'-01').getMonth()]),series:[{name:'Parcelas',color:'color-mix(in srgb,var(--c7) 70%,var(--sf))',vals:FK.slice(0,6).map(k=>r2(F[k]))}],fmt:kfmt,label:'Parcelas futuras por mês',tip:i=>`<b>${cap(mName(FK[i]))}</b>`+tipRow('var(--c7)','Parcelas',R(F[FK[i]])),aria:i=>`${mName(FK[i])}: ${R(F[FK[i]])}`},120):''}`:''}
+  <h4 class="mh4">Compras de ${mn}</h4>${rows||'<p class="empty">Nenhuma compra neste mês. Toque em “+ Compra” para lançar o que comprou, inclusive parcelado.</p>'}</section>`;
+}
+function cpForm(id,pre){
+  const f=id?findTx(id):null,x=f?f.tx:null;if(id&&!x)return;const G=x?cpGroup(x):[],x0=G[0]||x,n=x&&x.pc?x.pc.n:1,P=!x&&pre?pre:{};
+  const base=x?(x.pc&&x.pc.d?x.pc.d:x.desc):P.desc||'',tot=x?(x.pc?x.pc.t:x.v):P.v||'',d=x0?x0.d:T(),tg=x?cpTg(x):P.tg||'';
+  const sel=k=>x?payKey(x)===k:P.acc?P.acc===k:ui.lastAcc===k||(k==='mb'&&ui.lastAcc==='mumbuca|m');
+  open(`<form data-form="cp" data-n="${n}"><h2>${x?'Compra':'Nova compra'}</h2><input type="hidden" name="id" value="${h(id||'')}">${P.wish?`<input type="hidden" name="wish" value="${h(P.wish)}">`:''}${P.inc?'<input type="hidden" name="inc" value="1"><p class="hint" style="margin-top:-6px">Esse gasto já está na fatura que você digitou: o painel não soma de novo, só tira da parte sem detalhe.</p>':''}
+  <label class="fld"><span>O que você comprou</span><input type="text" name="desc" required maxlength="80" value="${h(base)}" placeholder="Ex.: Tênis de corrida" autocomplete="off"></label>
+  <div class="row2"><label class="fld"><span>Valor total (R$)</span><input type="text" inputmode="decimal" name="v" required value="${tot?mfmt(tot):''}" placeholder="0,00" autocomplete="off"></label><label class="fld"><span>Data da compra</span><input type="date" name="d" required value="${h(d)}" max="${T()}"></label></div>
+  <div class="row2"><label class="fld"><span>Pago com</span><select name="acc"><option value="">Não informar</option>${ctas().banks.map(b=>`<option value="${h(b.id)}|c" ${sel(b.id+'|c')?'selected':''}>${h(b.name)} · cartão de crédito</option><option value="${h(b.id)}|d" ${sel(b.id+'|d')?'selected':''}>${h(b.name)} · débito/Pix</option>`).join('')}<option value="mumbuca|m" ${sel('mb')?'selected':''}>Mumbuca</option></select></label>
+  <label class="fld"><span>Parcelas</span><select name="n">${Array.from({length:12},(_,i)=>i+1).map(k=>`<option value="${k}" ${k===n?'selected':''}>${k===1?'À vista':k+'x'}</option>`).join('')}</select></label></div>
+  <p class="hint cppv" style="margin-top:-6px"></p>
+  <div class="fld"><span class="lbl">Tipo</span><div class="opts cpto">${CPT.map(([k,nm])=>`<label class="opt" style="--c:${CPC[k]}"><input type="radio" name="tg" value="${k}" ${(tg||'')===k?'checked':''}><span><i class="cpd" style="--mc:${CPC[k]}"></i>${nm}</span></label>`).join('')}</div></div>
+  <div class="acts">${x?`<button type="button" class="btn ghost danger" data-act="cpdel" data-id="${h(id)}">Excluir</button>`:''}<span class="sp"></span><button type="button" class="btn ghost" data-act="mclose">Cancelar</button><button class="btn">Salvar</button></div></form>`);
+  cpPrev();
+}
+function cpPrev(){const f=$('.sheet form[data-form=cp]');if(!f)return;const v=parseMoney(f.v.value),n=+f.n.value||1,p=f.querySelector('.cppv');if(!p)return;p.textContent=n>1&&v>0?`${n} parcelas de ${R(Math.floor(v*100/n)/100)}. A 1ª entra neste mês; as outras, uma por mês.`:''}
+function cpRemove(list){let ch=false;for(const t of list){if(txEffect(t,-1))ch=true;for(const k of Object.keys(DOCS))if(/^fin-\d{4}$/.test(k)){const a=DOCS[k].tx||[],i=a.indexOf(t);if(i>=0){a.splice(i,1);save(k)}}}return ch}
+const _SUB_cp=fd=>{
+  const v=parseMoney(fd.get('v')),d=String(fd.get('d')||''),n=Math.max(1,Math.min(12,parseInt(fd.get('n'))||1)),desc=str(fd,'desc').slice(0,80),tg=CPN[fd.get('tg')]?fd.get('tg'):'out';
+  if(!desc)return toast('Diga o que comprou.');if(!(v>0))return toast('Informe o valor.');if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return toast('Escolha a data.');
+  const id=fd.get('id'),old=id?findTx(id):null;let ch=old?cpRemove(cpGroup(old.tx)):false;
+  const acc=String(fd.get('acc')||''),[bid,via]=acc.split('|'),g=n>1?nid():null,per=Math.floor(v*100/n)/100;
+  for(let i=0;i<n;i++){const di=i?addMD(d,i):d,o={id:i===0&&id&&n===1?id:nid(),k:'out',v:i===n-1?r2(v-per*(n-1)):per,d:di,desc:n>1?`${desc} (${i+1}/${n})`:desc,cat:'Compras',tg};
+    if(g)o.pc={g,i:i+1,n,t:r2(v),d:desc};
+    if(bid&&findBk(bid)){o.acc=bid;o.via=via==='c'?'c':'d'}else if(bid==='mumbuca')o.pm='mb';
+    if(i===0&&fd.get('inc')&&bid&&findBk(bid)){const C=chks(),lc=C[C.length-1];if(lc&&di===lc.d){o.id=Math.max(0,lc.ts-1).toString(36)+Math.random().toString(36).slice(2,7).padEnd(5,'0');o.ne=1}}
+    if(o.ne||di>T())o.ne=1;else if(txEffect(o,1))ch=true;
+    finDoc(di.slice(0,4)).tx.push(o);save('fin-'+di.slice(0,4))}
+  if(ch){ctSnap();save('contas')}
+  ui.lastAcc=bid&&findBk(bid)?bid+'|'+(via==='c'?'c':'d'):bid==='mumbuca'?'mumbuca|m':'';saveUi();
+  const w=fd.get('wish');if(w){const it=des().items.find(x=>x&&x.id===w);if(it){it.st='comprado';it.std=d;it.pago=r2(v);save('des')}}
+  ui.finM=d.slice(0,7);fin(old?'Compra atualizada':n>1?`Compra salva em ${n}x`:'Compra salva');
+};
+const _SUB_cplim=fd=>{const v=parseMoney(fd.get('v'));if(!(v>0))return toast('Digite o limite.');const D_=des();if(!D_.lim||typeof D_.lim!=='object')D_.lim={};D_.lim[ui.finM||T().slice(0,7)]=r2(v);save('des');fin('Limite salvo')};
+function cpLimForm(){const m=ui.finM||T().slice(0,7),l=cpLim(m),av=[-3,-2,-1].map(k=>cpSum(addM(m,k))).filter(v=>v>0);
+  open(`<form data-form="cplim"><h2>Limite de compras</h2><p class="mu" style="margin-top:-6px">Quanto você aceita gastar por mês na categoria Compras, de ${mName(m)} em diante.</p><label class="fld"><span>Limite por mês (R$)</span><input type="text" inputmode="decimal" name="v" value="${l?mfmt(l):''}" placeholder="Ex.: 300,00" autocomplete="off"></label>${av.length?`<p class="hint" style="margin-top:-6px">Média dos últimos meses: ${R(av.reduce((a,v)=>a+v,0)/av.length)}.</p>`:''}
+  <div class="acts">${l?'<button type="button" class="btn ghost danger" data-act="cplim0">Remover limite</button>':''}<span class="sp"></span><button type="button" class="btn ghost" data-act="mclose">Cancelar</button><button class="btn">Salvar</button></div></form>`)}
+/* ---------- quero comprar: lista de desejos com termômetro necessidade x consumismo ---------- */
+const WQ=[['q1','Resolve um problema ou uma necessidade real?',25,1],['q2','Você já tem algo que faz a mesma coisa?',15,-1],['q3','Vai usar com frequência?',15,1],['q4','É vontade do momento (impulso, propaganda, rede social)?',20,-1],['q5','Se não comprar, vai fazer falta no dia a dia?',15,1],['q6','Cabe no orçamento sem parcelar?',10,1]];
+function wScore(a){let s=0,w=0;for(const [k,,wt,dir] of WQ){const v=a&&a[k];if(!v)continue;const x=v==='s'?1:v==='t'?0.5:0;s+=wt*(dir>0?x:1-x);w+=wt}return w?Math.round(s/w*100):null}
+const wVerd=s=>s==null?['Sem avaliação','var(--gray)']:s>=75?['Necessário','var(--c1)']:s>=55?['Útil','var(--c1)']:s>=35?['Vontade','var(--c2)']:['Consumismo','var(--c2)'];
+const wBar=(s,big)=>`<div class="nsbar ${big?'big':''}" role="img" aria-label="${s==null?'Sem avaliação':`${s} de 100: ${wVerd(s)[0]}`}">${s==null?'':`<i class="nsmk" style="left:${s}%"></i>`}</div><div class="nslab"><span>Consumismo</span><span>Necessário</span></div>`;
+const wDays=x=>x&&x.ts?Math.max(0,Math.floor((Date.now()-x.ts)/864e5)):0;
+const wHrs=p=>{const hr=+des().hora||0;return hr>0&&p>0?`≈ ${String(Math.round(p/hr*10)/10).replace('.',',')} h de trabalho`:''};
+function desHTML(){
+  const D_=des(),A=D_.items.filter(x=>x&&x.n&&!x.st),C=D_.items.filter(x=>x&&x.st==='comprado'),X=D_.items.filter(x=>x&&x.st==='desisti');
+  const S=A.map(x=>({x,s:wScore(x.a)})).sort((a,b)=>(b.s==null?-1:b.s)-(a.s==null?-1:a.s)||(+b.x.p||0)-(+a.x.p||0));
+  const tot=A.reduce((a,x)=>a+(+x.p||0),0),nec=S.filter(o=>o.s!=null&&o.s>=55).reduce((a,o)=>a+(+o.x.p||0),0),eco=X.reduce((a,x)=>a+(+x.p||0),0);
+  const strip=S.filter(o=>o.s!=null).length?`<div class="nsstrip">${wBar(null,true)}${S.filter(o=>o.s!=null).map(o=>`<i class="nsdot" style="left:${o.s}%;--d:${Math.round(14+Math.min(16,Math.sqrt(+o.x.p||0)/2))}px;--c:${wVerd(o.s)[1]}" data-tip="${h(`<b>${h(o.x.n)}</b><span>${wVerd(o.s)[0]} · ${o.s}/100${+o.x.p?' · '+R(+o.x.p):''}</span>`)}"></i>`).join('')}</div>`:'';
+  const card=({x,s})=>{const [vl,vc]=wVerd(s),dd=wDays(x);return `<div class="wcard"><button class="wtop" data-act="wedit" data-id="${h(x.id)}"><span class="wn">${h(x.n)}</span><b>${+x.p?R(+x.p):'sem preço'}</b></button>
+    <div class="wmeta"><span class="wverd" style="--c:${vc}">${s==null?'Avaliar':vl+' · '+s}</span><span class="mu">${dd?`na lista há ${plural(dd,'dia','dias')}`:'adicionado hoje'}${wHrs(+x.p)?' · '+wHrs(+x.p):''}</span></div>
+    ${wBar(s)}${dd>=30?'<p class="hint" style="margin:6px 0 0">Passou dos 30 dias na lista: se ainda quer, é menos impulso.</p>':''}
+    <div class="wact">${x.link&&/^https?:\/\//i.test(x.link)?`<a class="lnk" href="${h(x.link)}" target="_blank" rel="noopener">ver link</a>`:''}<span class="sp"></span><button class="btn sm ghost" data-act="wno" data-id="${h(x.id)}">Desisti</button><button class="btn sm" data-act="wbuy" data-id="${h(x.id)}">Comprei</button></div></div>`};
+  return `<section class="card wishl"><header><h3>Quero comprar</h3><button class="btn sm" data-act="wnew">${ic('plus')}Item</button></header>
+  ${A.length?`<p class="mrep" style="margin-top:0">${plural(A.length,'item','itens')} · <b>${R(tot)}</b> no total${nec?` · ${R(nec)} em itens úteis ou necessários`:''}${wHrs(tot)?' · '+wHrs(tot):''}</p>${strip}${S.map(card).join('')}`
+   :'<p class="empty">Anote aqui o que você quer comprar, com o preço médio. Responda umas perguntas rápidas e o termômetro mostra se é necessidade ou consumismo.</p>'}
+  <p class="hint" style="margin:10px 0 0">Valor da sua hora de trabalho: ${+D_.hora?R(+D_.hora)+'/h':'não informado'} <button class="lnk" data-act="whora">${+D_.hora?'mudar':'informar'}</button> <span class="mu">(mostra quantas horas cada item custa)</span></p>
+  ${X.length||C.length?`<details class="ctops" style="padding:0;margin-top:10px"><summary>${X.length?`Desistiu de ${plural(X.length,'item','itens')}: <b class="pos">${R(eco)}</b> economizados`:''}${X.length&&C.length?' · ':''}${C.length?plural(C.length,'comprado','comprados'):''}</summary><ul>${[...X,...C].sort((a,b)=>(b.std||'').localeCompare(a.std||'')).slice(0,20).map(x=>`<li><span class="mu">${x.st==='desisti'?'desistiu':'comprou'}${x.std?' · '+fShort(x.std):''}</span> ${h(x.n)} ${+(x.pago||x.p)?R(+(x.pago||x.p)):''} <button class="lnk" data-act="wback" data-id="${h(x.id)}">voltar à lista</button></li>`).join('')}</ul></details>`:''}</section>`;
+}
+function wForm(id){
+  const x=id?des().items.find(i=>i&&i.id===id):null;if(id&&!x)return;const a=x&&x.a||{};
+  open(`<form data-form="wish"><h2>${x?'Quero comprar':'Novo item que quero comprar'}</h2><input type="hidden" name="id" value="${h(id||'')}">
+  <label class="fld"><span>O que você quer comprar</span><input type="text" name="n" required maxlength="80" value="${h(x?x.n:'')}" placeholder="Ex.: Fone de ouvido" autocomplete="off"></label>
+  <div class="row2"><label class="fld"><span>Preço médio (R$)</span><input type="text" inputmode="decimal" name="p" value="${x&&+x.p?mfmt(x.p):''}" placeholder="0,00" autocomplete="off"></label><label class="fld"><span>Link (opcional)</span><input type="text" inputmode="url" name="link" value="${h(x&&x.link||'')}" placeholder="https://" autocomplete="off"></label></div>
+  <div class="wq">${WQ.map(([k,q])=>`<div class="wqi"><span>${q}</span><div class="opts">${[['s','Sim'],['t','Mais ou menos'],['n','Não']].map(([v,l])=>`<label class="opt"><input type="radio" name="${k}" value="${v}" ${a[k]===v?'checked':''}><span>${l}</span></label>`).join('')}</div></div>`).join('')}</div>
+  <div class="wprev"></div>
+  <div class="acts">${x?`<button type="button" class="btn ghost danger" data-act="wdel" data-id="${h(id)}">Excluir</button>`:''}<span class="sp"></span><button type="button" class="btn ghost" data-act="mclose">Cancelar</button><button class="btn">Salvar</button></div></form>`);
+  wPrev();
+}
+function wPrev(){const f=$('.sheet form[data-form=wish]');if(!f)return;const fd=new FormData(f),a={};for(const [k] of WQ)a[k]=fd.get(k)||'';const s=wScore(a),[vl,vc]=wVerd(s),box=f.querySelector('.wprev'),p=parseMoney(fd.get('p'));
+  if(box)box.innerHTML=`<div class="wpv"><span>Termômetro</span><b style="color:${vc}">${s==null?'Responda acima':vl+' · '+s+'/100'}</b></div>${wBar(s,true)}${p>0&&wHrs(p)?`<p class="hint" style="margin:6px 0 0">Custa ${wHrs(p).replace('≈ ','cerca de ')}.</p>`:''}`}
+const _SUB_wish=fd=>{const n=str(fd,'n').slice(0,80);if(!n)return toast('Diga o que quer comprar.');const p=parseMoney(fd.get('p')),a={};for(const [k] of WQ){const v=fd.get(k);if(v==='s'||v==='t'||v==='n')a[k]=v}
+  const link=str(fd,'link').slice(0,300),D_=des(),id=fd.get('id');let x=id?D_.items.find(i=>i&&i.id===id):null;
+  if(!x){x={id:nid(),ts:Date.now()};D_.items.push(x)}Object.assign(x,{n,p:p>0?r2(p):0,a,link:/^https?:\/\//i.test(link)?link:''});save('des');fin(id?'Item atualizado':'Na lista de desejos')};
+const _SUB_whora=fd=>{const v=parseMoney(fd.get('v'));des().hora=v>0?r2(v):0;save('des');fin(v>0?'Valor da hora salvo':'Valor da hora removido')};
+
 VR.financas=()=>{
   const m=ui.finM,list=txMonth(m),s=sums(list),c=cfg(),iv=invTot(),mi=pd(m+'-01').getMonth(),bud=+c.budget||0,bp=bud?s.o/bud*100:0;
   const find=!list.length?'Nenhuma transação neste mês ainda. Use “Adicionar” para lançar gastos e receitas.':bud?(bp>100?`Gastos ${Math.round(bp-100)}% acima do orçamento de ${R(bud)}.`:`Você usou ${Math.round(bp)}% do orçamento de ${R(bud)}${s.s>=0?` e sobraram ${R(s.s)}.`:'.'}`):(s.s>=0?`Sobraram ${R(s.s)} neste mês.`:`Você gastou ${R(-s.s)} a mais do que recebeu.`);
@@ -1662,6 +1791,7 @@ VR.financas=()=>{
   <div class="g2"><section class="card"><header><h3>Para onde foi o dinheiro</h3></header>${bud?`<div class="cbar"><span><b>Orçamento do mês</b></span><b>${R(s.o)} de ${R(bud)}</b><div class="bar" style="--c:${bp>100?'var(--bad)':bp>85?'var(--fac)':'var(--fin)'}"><i style="width:${Math.min(100,bp)}%"></i></div></div>`:''}${cats.length?cats.map(([k,v])=>`<div class="cbar"><span><i class="dot" style="--c:${catCol('out',k)}"></i>${h(k)}</span><b>${R(v)} <span class="mu">· ${Math.round(v/s.o*100)}%</span></b><div class="bar" style="--c:${catCol('out',k)}"><i style="width:${v/cats[0][1]*100}%"></i></div></div>`).join(''):'<p class="empty">Sem gastos neste mês.</p>'}</section>
   <section class="card"><header><h3>Últimos 6 meses</h3></header>${fig({type:'cols',cats:m6.map(x=>MO[pd(x.mm+'-01').getMonth()]),hi:5,series:[{name:'Entradas',color:'var(--fin)',vals:m6.map(x=>x.i)},{name:'Saídas',color:'var(--trab)',vals:m6.map(x=>x.o)},{name:'Investido',color:'var(--c1)',vals:m6.map(x=>Math.max(0,apOf(x.mm)))}],fmt:kfmt,label:'Entradas, saídas e valor investido por mês',tip:i=>`<b>${R(m6[i].i-m6[i].o)}</b><span>saldo de ${MOF[pd(m6[i].mm+'-01').getMonth()]}</span>`+tipRow('var(--fin)','Entradas',R(m6[i].i))+tipRow('var(--trab)','Saídas',R(m6[i].o))+tipRow('var(--c1)','Investido',R(apOf(m6[i].mm))),aria:i=>`${MOF[pd(m6[i].mm+'-01').getMonth()]}: entradas ${R(m6[i].i)}, saídas ${R(m6[i].o)}`},210)}<div class="legend"><span><i style="--c:var(--fin)"></i>Entradas</span><span><i style="--c:var(--trab)"></i>Saídas</span><span><i style="--c:var(--c1)"></i>Investido</span></div></section></div>
   <section class="card" style="margin-bottom:16px"><header><h3>Transações</h3><div class="seg">${[['all','Todas'],['in','Entradas'],['out','Saídas']].map(([k,n])=>`<button class="${ui.finF===k?'on':''}" data-act="finf" data-f="${k}">${n}</button>`).join('')}</div><button class="btn sm" data-act="txnew">${ic('plus')}Lançar</button></header>${txh||'<p class="empty">Nada por aqui neste mês.</p>'}</section>
+  ${cpHTML(m)}${desHTML()}
   <section class="card"><header><h3>Investimentos</h3><span class="mu" style="font-size:13.5px">aportes em ${MOF[mi]}: <b style="color:var(--ink)">${R(apOf(m))}</b></span>${items.length?`<button class="btn sm ghost" data-act="apnew">${ic('plus')}Aportar</button>`:''}<button class="btn sm" data-act="invnew">${ic('plus')}Investimento</button></header>${metaHTML(m)}${items.length?`<div class="g2" style="margin-bottom:6px"><div><h4 style="margin:0 0 4px;font-size:15px">Como está dividido</h4>${segbar(tE.map(([k,v])=>({name:k,v,c:ityCol(k),tc:['Renda fixa (CDB/LCI/LCA)','Ações','FIIs'].includes(k)?'#1a1206':'#fff'})),R)}</div><div><h4 style="margin:0 0 4px;font-size:15px">Evolução do total investido</h4>${hist.length>=2?fig({type:'line',color:'var(--fin)',pts:hist.map(x=>({t:pd(x.d).getTime(),v:+x.cur||0,lab:pd(x.d).getDate()+' '+MO[pd(x.d).getMonth()]})),fmt:kfmt,label:'Evolução do patrimônio investido',tip:i=>`<b>${R(hist[i].cur)}</b><span>${fShort(hist[i].d)} · aplicado ${R(hist[i].ap)}</span>`},170):'<p class="hint">O gráfico aparece a partir da segunda vez que você atualizar os valores.</p>'}</div></div>
   <table class="stack"><thead><tr><th>Investimento</th><th>Tipo</th><th class="num">Aplicado</th><th class="num">Valor atual</th><th class="num">Rendimento</th></tr></thead><tbody>${items.map(x=>{const g=(+x.current||0)-(+x.applied||0),p=+x.applied?g/x.applied*100:0;return `<tr data-act="invopen" data-id="${h(x.id)}"><td><b>${h(x.name)}</b></td><td>${h(x.type||'')}</td><td class="num">${R(x.applied)}</td><td class="num">${R(x.current)}</td><td class="num ${g>=0?'pos':'neg'}">${R(g)} (${pct(p)})</td></tr>`}).join('')}</tbody><tfoot><tr><td>Total</td><td></td><td class="num">${R(iv.ap)}</td><td class="num">${R(iv.cur)}</td><td class="num ${iv.g>=0?'pos':'neg'}">${R(iv.g)} (${pct(iv.p)})</td></tr></tfoot></table><p class="hint" style="margin:10px 0 0">Toque num investimento para atualizar o valor atual.</p>`:'<p class="empty">Cadastre seus investimentos (reserva, Tesouro, CDB, ações…) para acompanhar o total e o rendimento.</p>'}</section>`;
 };
@@ -2190,6 +2320,7 @@ SUB.ml=fd=>{const x=mer().list.find(i=>i&&i.id===fd.get('id'));if(!x)return clos
 SUB.fx=fd=>{const M=mer(),id=fd.get('id'),n=str(fd,'n').slice(0,60);if(!n)return toast('Digite o item.');const p=parseMoney(fd.get('p')),o={n,q:str(fd,'q').slice(0,20),p:p>0?r2(p):0,c:MCN[fd.get('c')]?fd.get('c'):mcatOf(n)};
   if(id){const x=M.fixos.find(i=>i&&i.id===id);if(x)Object.assign(x,o)}else M.fixos.push(Object.assign({id:nid()},o));save('mer');fin(id?'Item atualizado':'Item adicionado à compra do mês')};
 SUB.mmax=fd=>{const v=parseMoney(fd.get('v'));if(!(v>0))return toast('Digite o valor máximo.');const M=mer();if(!M.maxh||typeof M.maxh!=='object')M.maxh={};M.maxh[T().slice(0,7)]=r2(v);save('mer');fin('Teto salvo')};
+SUB.cp=_SUB_cp;SUB.cplim=_SUB_cplim;SUB.wish=_SUB_wish;SUB.whora=_SUB_whora;
 SUB.ap=fd=>{
   const v=parseMoney(fd.get('v'));if(!(v>0))return toast('Informe um valor maior que zero.');
   const I=inv(),x=I.items.find(i=>i.id===fd.get('it'));if(!x)return;const sg=fd.get('k')==='rs'?-1:1,d=/^\d{4}-\d{2}-\d{2}$/.test(fd.get('d')||'')&&fd.get('d')<=T()?fd.get('d'):T();
@@ -2320,8 +2451,14 @@ function seed(name){
   for(const k of Object.keys(DOCS).filter(k=>/^fin-\d{4}$/.test(k)))for(const x of DOCS[k].tx)if(/^Mercado/.test(x.desc))x.mk=1;
   {const x=finDoc(m.slice(0,4)).tx.find(x=>x.mk&&x.d.startsWith(m)&&x.v===286.4);if(x){x.desc='Mercado · Assaí';x.pl='Assaí';x.it=[{n:'Arroz',q:'5 kg',p:27.9},{n:'Feijão',q:'2',p:15.8},{n:'Café',q:'500 g',p:18.5},{n:'Leite',q:'12',p:59.9},{n:'Frango',q:'2 kg',p:31.8},{n:'Banana',q:'1 dz',p:8.9},{n:'Detergente',q:'3',p:7.5},{n:'Papel higiênico',q:'12',p:22.9}]}}
   DOCS.mer={maxh:{[addM(m,-5)]:600},list:['Café','Leite','Tomate','Pão de forma','Detergente','Sabonete'].map((n,i)=>({id:nid(),n,q:'',c:mcatOf(n),ts:Date.now()+i})),fixos:[['Arroz','5 kg',27.9],['Feijão','2 kg',15.8],['Café','2 × 500 g',37],['Óleo','2',15.6],['Açúcar','2 kg',9.8],['Papel higiênico','12 rolos',22.9],['Sabão em pó','1,6 kg',24.9],['Leite','12 L',59.9]].map(([n,q,p])=>({id:nid(),n,q,p,c:mcatOf(n)}))};
+  {const g=nid(),dd=addD(t,-9);[0,1,2].forEach(i=>{const d=i?addMD(dd,i):dd;finDoc(d.slice(0,4)).tx.push(Object.assign({id:nid(),k:'out',v:i<2?99.96:99.98,d,desc:`Tênis de corrida (${i+1}/3)`,cat:'Compras',tg:'roupa',pc:{g,i:i+1,n:3,t:299.9,d:'Tênis de corrida'}},d>t?{ne:1}:{}))})
+    tx(m,4,'out',149.9,'Fone bluetooth','Compras');tx(m,2,'out',89.9,'Jaleco','Compras');tx(m,6,'out',45,'Presente de amigo secreto','Compras');
+    [[-5,120,'casa','Organizadores'],[-4,210,'ele','Carregador e cabo'],[-3,95,'bel','Perfume'],[-2,330,'roupa','Calça e camisa'],[-1,180,'laz','Jogo']].forEach(([k,v,tg,dsc])=>{const d=dt(addM(m,k),14);finDoc(d.slice(0,4)).tx.push({id:nid(),k:'out',v,d,desc:dsc,cat:'Compras',tg})});
+    for(const x of finDoc(m.slice(0,4)).tx)if(x.cat==='Compras'&&!x.tg)x.tg=/fone/i.test(x.desc)?'ele':/jaleco/i.test(x.desc)?'est':/presente/i.test(x.desc)?'pres':'out'}
+  DOCS.des={hora:12,lim:{[addM(m,-5)]:400},items:[['Cadeira de escritório',600,{q1:'s',q2:'n',q3:'s',q4:'n',q5:'s',q6:'t'},12],['Livro de Semiologia (Porto)',280,{q1:'s',q2:'n',q3:'s',q4:'n',q5:'s',q6:'s'},4],['Tênis novo',350,{q1:'t',q2:'s',q3:'t',q4:'t',q5:'n',q6:'s'},20],['Fone com cancelamento de ruído',450,{q1:'t',q2:'s',q3:'s',q4:'s',q5:'n',q6:'n'},35],['Relógio esportivo',890,{},2]].map(([n,p,a,d])=>({id:nid(),n,p,a,link:'',ts:Date.now()-d*864e5})).concat([{id:nid(),n:'Air fryer maior',p:420,a:{q1:'n',q2:'s',q3:'t',q4:'s',q5:'n',q6:'n'},ts:Date.now()-50*864e5,st:'desisti',std:addD(t,-8)}])};
   DOCS.contas={keep:500,ops:[],banks:[{id:nid(),name:'Santander',color:'#ec0000',hasOd:true,bal:-320,od:1000,fat:840.5,lim:3000,fech:3,venc:10,up:addD(t,-1)},{id:nid(),name:'Nubank',color:'#820ad1',hasOd:false,bal:1250,fat:610.3,lim:2500,fech:25,venc:2,up:t},{id:nid(),name:'Itaú',color:'#ec7000',hasOd:true,bal:1890,od:500,fat:316,lim:2000,fech:15,venc:22,up:addD(t,-2)}],
     hist:[30,24,18,12,6,0].map((k,i)=>{const d=addD(t,-k);return{id:'h-'+d,d,real:[1200,980,1420,1100,1310,1053.2][i],bal:[2900,2700,3100,2850,2950,2820][i],fat:[1700,1720,1680,1750,1640,1766.8][i]}})};
+  {const B=DOCS.contas.banks,pay={'Tênis de corrida':[1,'c'],'Fone bluetooth':[2,'c'],'Jaleco':[0,'c'],'Presente de amigo secreto':[1,'d']};for(const k of Object.keys(DOCS).filter(k=>/^fin-\d{4}$/.test(k)))for(const x of DOCS[k].tx){const p=x.cat==='Compras'&&pay[x.pc?x.pc.d:x.desc];if(p){x.acc=B[p[0]].id;x.via=p[1]}}}
   DOCS.inv={items:[{id:nid(),name:'Reserva de emergência',type:'Reserva de emergência',applied:3000,current:3185.4,up:t},{id:nid(),name:'Tesouro Selic 2029',type:'Tesouro Direto',applied:1500,current:1612.2,up:t},{id:nid(),name:'CDB 110% do CDI',type:'Renda fixa (CDB/LCI/LCA)',applied:1000,current:1048.9,up:t},{id:nid(),name:'Fundo imobiliário',type:'FIIs',applied:600,current:588.3,up:t},{id:nid(),name:'Ações (carteira)',type:'Ações',applied:400,current:437.1,up:t}]};
   DOCS.inv.hist=[5,4,3,2,1,0].map(k=>{const d=addD(t,-30*k),f=1-k*0.024;return{id:'h-'+d,d,ap:Math.round(6500*(1-k*0.03)),cur:Math.round(6871.9*f*(1-k*0.012))}});
   DOCS.inv.ap=[300,250,400,200,350,300].map((v,k)=>{const mm=addM(t.slice(0,7),k-5),d=mm+'-'+pad(mm===t.slice(0,7)?Math.min(6,+t.slice(8)):6);return{id:nid(),d,v,it:DOCS.inv.items[k%2].id}});
@@ -2369,6 +2506,17 @@ const ACT={
   fxnew:()=>fxForm(),fxedit:el=>fxForm(el.dataset.id),
   fxall:()=>{const M=mer(),open_=new Set(M.list.filter(x=>x&&!x.ck).map(x=>nkey(x.n)));let n=0;for(const f of M.fixos){if(!f||!f.n||open_.has(nkey(f.n)))continue;M.list.push({id:nid(),n:f.n,q:f.q||'',c:f.c&&MCN[f.c]?f.c:mcatOf(f.n),ts:Date.now()+n});n++}save('mer');render();toast(n?plural(n,'item foi','itens foram')+' para a lista':'Tudo já estava na lista')},
   mermax:()=>maxForm(),
+  cpnew:el=>cpForm(null,{acc:el&&el.dataset&&el.dataset.acc||'',inc:!!(el&&el.dataset&&el.dataset.inc)}),
+  cpopen:el=>cpForm(el.dataset.id),
+  cpdel:el=>{const f=findTx(el.dataset.id);if(!f)return;const G=cpGroup(f.tx);confirmBox('Excluir esta compra?',G.length>1?`As ${G.length} parcelas saem juntas.`:'',[['Excluir',()=>{if(cpRemove(G)){ctSnap();save('contas')}fin('Compra excluída')},'danger']])},
+  cplim:()=>cpLimForm(),
+  cplim0:()=>{const D_=des();if(!D_.lim||typeof D_.lim!=='object')D_.lim={};D_.lim[ui.finM||T().slice(0,7)]=0;save('des');fin('Limite removido')},
+  wnew:()=>wForm(),wedit:el=>wForm(el.dataset.id),
+  wdel:el=>confirmBox('Excluir este item?','',[['Excluir',()=>{const D_=des();D_.items=D_.items.filter(x=>x&&x.id!==el.dataset.id);save('des');fin('Item excluído')},'danger']]),
+  wno:el=>{const x=des().items.find(i=>i&&i.id===el.dataset.id);if(!x)return;x.st='desisti';x.std=T();save('des');render();toast(+x.p?`Boa! ${R(+x.p)} que ficam com você`:'Tirado da lista')},
+  wbuy:el=>{const x=des().items.find(i=>i&&i.id===el.dataset.id);if(x)cpForm(null,{desc:x.n,v:+x.p||'',wish:x.id})},
+  wback:el=>{const x=des().items.find(i=>i&&i.id===el.dataset.id);if(!x)return;delete x.st;delete x.std;delete x.pago;save('des');render();toast('De volta à lista')},
+  whora:()=>open(`<form data-form="whora"><h2>Valor da sua hora</h2><p class="mu" style="margin-top:-6px">Quanto você ganha por hora de trabalho, em média. Serve para mostrar quantas horas cada compra custa.</p><label class="fld"><span>R$ por hora</span><input type="text" inputmode="decimal" name="v" value="${+des().hora?mfmt(des().hora):''}" placeholder="Ex.: 12,50" autocomplete="off"></label><div class="acts"><button type="button" class="btn ghost" data-act="mclose">Cancelar</button><button class="btn">Salvar</button></div></form>`),
   nfnew:()=>nfForm(''),
   nfpaste:async()=>{const ta=$('.sheet textarea[name=t]');if(!ta)return;try{const x=await navigator.clipboard.readText();if(x){ta.value=x;ta.focus()}else toast('Não há nada copiado.')}catch(e){ta.focus();toast('Toque e segure na caixa e escolha Colar.')}},
   mermax0:()=>{const M=mer();if(!M.maxh||typeof M.maxh!=='object')M.maxh={};M.maxh[T().slice(0,7)]=0;save('mer');fin('Teto removido')},
@@ -2423,7 +2571,7 @@ const ACT={
   evdone:el=>{const r=toggleEvDone(el.dataset.id,el.dataset.day);if(r===null)return;render();if(r){const t=T(),evs=eventsOn(t);if(el.dataset.day===t&&evs.length&&evs.every(e=>evDone(e,t)))toast('Agenda de hoje concluída!');else toast('Feito')}},
   todomv:el=>{const f=findEv(el.dataset.id);if(!f)return;const t=T(),e=f.ev;DOCS[f.k].events.splice(f.i,1);save(f.k);e.d=t;if(Array.isArray(e.dn))e.dn=e.dn.filter(x=>x!==t);const k='ag-'+t.slice(0,4);agDoc(k).events.push(e);save(k);render();toast('Movida para hoje')},
   popen:el=>el.dataset.src==='fac'?facForm(el.dataset.id):trabForm(el.dataset.id),
-  txopen:el=>{const f=findTx(el.dataset.id);if(f&&f.tx.mk)return buyForm(el.dataset.id);txForm(el.dataset.id)},invopen:el=>invForm(el.dataset.id),habedit:el=>habForm(el.dataset.id),
+  txopen:el=>{const f=findTx(el.dataset.id);if(f&&f.tx.mk)return buyForm(el.dataset.id);if(f&&f.tx.cat==='Compras'&&f.tx.k!=='in')return cpForm(el.dataset.id);txForm(el.dataset.id)},invopen:el=>invForm(el.dataset.id),habedit:el=>habForm(el.dataset.id),
   agmode:el=>{ui.agMode=el.dataset.m;if(ui.agMode==='month')ui.agSel=ui.agDate;saveUi();needScroll=true;render()},
   agshift:el=>{const k=+el.dataset.k,m=ui.agMode;if(m==='day')ui.agDate=addD(ui.agDate,k);else if(m==='week')ui.agDate=addD(ui.agDate,7*k);else{const mm=addM(ui.agDate.slice(0,7),k);ui.agDate=mm===T().slice(0,7)?T():mm+'-01'}ui.agSel=ui.agDate;needScroll=true;render()},
   agtoday:()=>{ui.agDate=ui.agSel=T();needScroll=true;render()},
@@ -2489,6 +2637,7 @@ async function nfQR(inp){
     if(box)box.innerHTML=/^https?:/i.test(c.rawValue)?`<p class="hint">Achei o QR code. Abra a página da nota, copie o texto dela e volte para colar aqui.</p><a class="btn sm" href="${h(c.rawValue)}" target="_blank" rel="noopener">Abrir a página da nota</a>`:`<p class="hint">Esse QR code não tem um link.</p>`;
   }catch(e){toast('Não consegui ler a foto. Use a câmera do celular no QR code.')}finally{inp.value=''}
 }
+for(const ev of ['input','change'])document.addEventListener(ev,e=>{const f=e.target&&e.target.form;if(!f)return;if(f.dataset.form==='cp')cpPrev();if(f.dataset.form==='wish')wPrev()});
 document.addEventListener('change',e=>{const i=e.target;if(i&&i.matches&&i.matches('input[data-nfqr]'))nfQR(i);if(i&&i.matches&&i.matches('select.byc')){const r=i.closest('.byr');if(r)r.style.setProperty('--mc',MCC[i.value]||'var(--gray)')}});
 document.addEventListener('change',e=>{
   const f=e.target.form;if(!f)return;
