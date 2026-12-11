@@ -25,3 +25,7 @@ No aparelho já conectado, vá em **Ajustes › Conectar outro aparelho** e apon
 ## Quando o token vencer
 
 O indicador no topo fica vermelho (“Reconectar GitHub”). Crie um token novo do mesmo jeito e conecte de novo; nenhum dado se perde.
+
+## Minha cinemateca
+
+Em <https://danielsouza2382-source.github.io/painel/cinemateca/> fica o app de filmes e séries (pasta `cinemateca/`). Ele usa o mesmo repositório privado de dados e o mesmo token do painel, num arquivo só dele: `cinemateca/filmes.json`. No mesmo navegador do painel ele já entra conectado; também pode ser instalado na tela inicial.
