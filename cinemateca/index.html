@@ -168,6 +168,45 @@ a.bd{border:1px solid #ffc94d66;color:var(--gold)}
 </div>
 </section>
 
+<section id="v-javi" class="view" hidden>
+<style>
+.qz{max-width:440px;margin:12px auto 0;position:relative}
+body[data-v=javi] .fab{display:none}
+.qstack{position:relative;width:min(100%,max(240px,calc((100svh - 390px)*.68)));aspect-ratio:2/3;margin:0 auto}
+.qcard{position:absolute;inset:0;border-radius:20px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .3s cubic-bezier(.2,.8,.2,1);cursor:grab;box-shadow:0 20px 44px #000c;background:#2e161d}
+.qcard:active{cursor:grabbing}
+.qcard .po,.qcard img{pointer-events:none;-webkit-user-drag:none}
+.qcard .po{position:absolute;inset:0;border-radius:0;aspect-ratio:auto;box-shadow:none;padding:0}.qcard .po .pt{display:none}.qcard .po .py{display:none}.qcard .sb{display:none}
+.qback{transform:scale(.94) translateY(14px);filter:brightness(.6);pointer-events:none}
+.qshade{position:absolute;left:0;right:0;bottom:0;padding:70px 18px 18px;background:linear-gradient(transparent,#000000d9 55%);pointer-events:none}
+.qshade h3{font:800 clamp(30px,8vw,40px)/1 var(--hd);color:#fff;text-shadow:0 2px 12px #000}
+.qmeta{color:#f3dcd2;font-size:14px;margin-top:6px}
+.qwhy{display:inline-block;margin-top:8px;font-size:13px;background:#ffc94d2e;color:var(--gold);border-radius:99px;padding:2px 10px}
+.qsin{color:#e8d8d0;font-size:14px;margin:8px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.qtag{position:absolute;top:28px;padding:2px 12px;border-radius:10px;font:800 40px/1.1 var(--hd);border:4px solid;opacity:0;background:#0006;pointer-events:none}
+.qy{left:18px;color:#5fe39a;border-color:#5fe39a;transform:rotate(-14deg)}.qn{right:18px;color:#ff5d6e;border-color:#ff5d6e;transform:rotate(14deg)}
+.qw{left:50%;top:auto;bottom:40%;transform:translateX(-50%) rotate(-6deg);color:#59b8ff;border-color:#59b8ff;white-space:nowrap}
+.qcard[data-dir=v] .qy,.qcard[data-dir=nv] .qn,.qcard[data-dir=q] .qw{opacity:1}
+.qbar{display:flex;justify-content:center;align-items:center;gap:clamp(10px,4vw,20px);margin-top:18px}
+.qb{border-radius:50%;display:grid;place-items:center;background:#1f0f14;border:1px solid var(--ln);box-shadow:0 8px 20px #0008;transition:transform .12s}
+.qb:active{transform:scale(.9)}.qb:disabled{opacity:.35}
+.qb.s{width:50px;height:50px}.qb.l{width:68px;height:68px}
+.qb svg{display:block}
+.qlbl{display:flex;justify-content:center;gap:clamp(10px,4vw,20px);margin-top:6px;font-size:12px;color:var(--mu)}.qlbl span{text-align:center}
+.qlbl .s{width:50px}.qlbl .l{width:68px}
+.qrate{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--ink);color:var(--bg);border-radius:16px;padding:8px 14px;display:flex;align-items:center;gap:8px;box-shadow:0 12px 30px #000c;max-width:94vw}
+.qrate span{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
+.qrate button{border:0;background:none;font-size:30px;width:40px;height:44px;color:#00000033;line-height:1;padding:0}
+.qrate button.on{color:#e0a400}
+</style>
+<div class="wrap">
+  <div class="vh"><h2>Já vi?</h2><span class="mu small" id="qzc"></span></div>
+  <p class="mu" style="margin:0">Arraste para a direita se já viu, para a esquerda se não viu, ou para cima se quer ver. Cada “já vi” puxa outros do mesmo estilo.</p>
+  <div class="chips" id="qzmodes" style="margin-top:12px"></div>
+  <div id="qz" class="qz"></div>
+</div>
+</section>
+
 <section id="v-conexoes" class="view" hidden>
 <style>
 .gbox{background:radial-gradient(ellipse at 50% 40%,#2c141b,#150a0d 75%);border:1px solid var(--ln);border-radius:16px;overflow:hidden}
@@ -224,8 +263,9 @@ a.bd{border:1px solid #ffc94d66;color:var(--gold)}
 </main>
 
 <style>
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#1d0c11f2;backdrop-filter:blur(10px);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px)}
-.tabs a{display:grid;justify-items:center;gap:2px;padding:9px 0 10px;color:var(--mu);text-decoration:none;font-size:13px;min-height:56px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:#1d0c11f2;backdrop-filter:blur(10px);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs a{display:grid;justify-items:center;gap:2px;padding:9px 0 10px;color:var(--mu);text-decoration:none;font-size:12px;min-height:56px;white-space:nowrap}
+@media(min-width:600px){.tabs a{font-size:13px}}
 .tabs a[aria-current=page]{color:var(--gold)}
 .fab{position:fixed;right:max(16px,4vw);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:21;min-height:52px;padding:0 20px;border-radius:99px;border:0;background:var(--red);color:#fff;font-weight:700;font-size:17px;box-shadow:0 10px 26px #000a}
 .ov{position:fixed;inset:0;z-index:40;background:#0a0406cc;display:flex;align-items:flex-end;justify-content:center}
@@ -272,6 +312,7 @@ blockquote{margin:18px 0;padding:14px 16px;border-left:3px solid var(--gold);bac
   <a href="#estante"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="10" rx="1.5"/><rect x="14" y="3" width="7" height="10" rx="1.5"/><path d="M3 18h18M3 21h18"/></svg>Estante</a>
   <a href="#fila"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 0 0 4v6h18v-6a2 2 0 0 0 0-4V5H3z"/><path d="M9 5v14" stroke-dasharray="2 2"/></svg>Quero ver</a>
   <a href="#descobrir"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Descobrir</a>
+  <a href="#javi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="13" height="18" rx="2"/><path d="M8 12l2.5 2.5L15 9"/><path d="M20 6v14"/></svg>Já vi?</a>
   <a href="#conexoes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="10" cy="18" r="2.5"/><path d="M8.3 7l7.3.7M7.2 8.2l2 7.5M12 16.6l4.6-6.6"/></svg>Conexões</a>
   <a href="#numeros"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Números</a>
 </nav>
@@ -300,6 +341,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const num=v=>Number(v)||0;
 const nota=n=>String(num(n)).replace('.',',');
 const all=()=>[...films.values()];
+const H=sel=>{const el=$(sel);return {set innerHTML(h){if(el&&el._h!==h){el.innerHTML=h;el._h=h}}}};
 const isS=f=>f.tipo==='serie';
 const byTipo=f=>S.tipo==='all'||(S.tipo==='serie')===isS(f);
 const seen=()=>all().filter(f=>f.st==='visto');
@@ -406,24 +448,24 @@ const loaded={};
 function loadScript(src){return loaded[src]=loaded[src]||new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete loaded[src];no(new Error('load'))};document.head.append(s)})}
 
 // ---------- telas ----------
-const VIEWS=['estante','fila','descobrir','conexoes','numeros'];
+const VIEWS=['estante','fila','descobrir','javi','conexoes','numeros'];
 const view=()=>{const h=location.hash.slice(1);return VIEWS.includes(h)?h:'estante'};
-function render(){const v=view();for(const s of $$('.view'))s.hidden=s.id!=='v-'+v;for(const a of $$('.tabs a'))a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false');
-for(const b of $$('[data-tipo-bar]'))b.innerHTML=[['all','Tudo'],['filme','Filmes'],['serie','Séries']].map(([k,l])=>`<button class="chip" data-tipo="${k}" aria-pressed="${S.tipo===k}">${l}</button>`).join('');
-AL=null;renderMarq();if(v==='estante')renderShelf();else if(v==='fila')renderQueue();else if(v==='descobrir')renderDiscover();else if(v==='conexoes')renderGraph();else renderNums()}
+function render(){const v=view();document.body.dataset.v=v;for(const s of $$('.view'))s.hidden=s.id!=='v-'+v;for(const a of $$('.tabs a'))a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false');
+for(const b of $$('[data-tipo-bar]')){const h=[['all','Tudo'],['filme','Filmes'],['serie','Séries']].map(([k,l])=>`<button class="chip" data-tipo="${k}" aria-pressed="${S.tipo===k}">${l}</button>`).join('');if(b._h!==h){b.innerHTML=h;b._h=h}}
+AL=null;renderMarq();if(v==='estante')renderShelf();else if(v==='fila')renderQueue();else if(v==='descobrir')renderDiscover();else if(v==='javi')renderQuiz();else if(v==='conexoes')renderGraph();else renderNums()}
 function renderMarq(){const s=seen(),y=String(new Date().getFullYear());const yr=s.filter(f=>(f.d||'').startsWith(y)).length;
 $('#m-seen').textContent=s.length;$('#m-on').textContent=watching().length;$('#m-want').textContent=want().length;$('#m-year').textContent=meta.goal?yr+'/'+num(meta.goal):yr;$('#m-yl').textContent=meta.goal?'meta de '+y:'vistos em '+y}
 function emptyRoom(title,text){return `<div class="empty" style="grid-column:1/-1"><div class="screen"></div><div class="seats"></div><h3>${title}</h3><p class="mu" style="max-width:44ch;margin:0">${text}</p><button class="btn pri" data-new>Adicionar</button></div>`}
 const SORTS={rec:(a,b)=>(b.d||'').localeCompare(a.d||'')||num(b.up)-num(a.up),nota:(a,b)=>num(b.n)-num(a.n)||(b.d||'').localeCompare(a.d||''),tit:(a,b)=>(a.t||'').localeCompare(b.t||'','pt'),ano:(a,b)=>num(b.y)-num(a.y)};
 function match(f){const q=S.q.trim().toLowerCase();if(!q)return true;return [f.t,f.dir,f.c,f.plat,f.com,...(f.g||[])].some(x=>String(x||'').toLowerCase().includes(q))}
 function renderShelf(){const W=watching().filter(byTipo);
-$('#now').innerHTML=W.length?`<div class="now"><h3>Assistindo agora</h3><div class="nl">${W.sort((a,b)=>num(b.up)-num(a.up)).map(f=>`<div class="ni"><button class="qpo" data-open="${esc(f.id)}" aria-label="${esc(f.t)}">${poster(f)}</button><div><div style="font-weight:700">${esc(f.t)}</div>${isS(f)?`<div class="ep">${epTxt(f)}</div>`:''}<div class="acts" style="margin-top:8px">${isS(f)?`<button class="btn sm" data-ep="${esc(f.id)}">+1 episódio</button>`:''}<button class="btn sm" data-done="${esc(f.id)}">Terminei</button></div></div></div>`).join('')}</div></div>`:'';
+H('#now').innerHTML=W.length?`<div class="now"><h3>Assistindo agora</h3><div class="nl">${W.sort((a,b)=>num(b.up)-num(a.up)).map(f=>`<div class="ni"><button class="qpo" data-open="${esc(f.id)}" aria-label="${esc(f.t)}">${poster(f)}</button><div><div style="font-weight:700">${esc(f.t)}</div>${isS(f)?`<div class="ep">${epTxt(f)}</div>`:''}<div class="acts" style="margin-top:8px">${isS(f)?`<button class="btn sm" data-ep="${esc(f.id)}">+1 episódio</button>`:''}<button class="btn sm" data-done="${esc(f.id)}">Terminei</button></div></div></div>`).join('')}</div></div>`:'';
 const S0=seen().filter(byTipo);const tags=[...new Set(S0.flatMap(f=>f.g||[]))].sort((a,b)=>a.localeCompare(b,'pt'));
-$('#tagbar').innerHTML=[['','Todas as tags'],['__fav','Favoritos'],...tags.map(t=>[t,t])].map(([v,l])=>`<button class="chip" data-tag="${esc(v)}" aria-pressed="${S.tag===v}">${esc(l)}</button>`).join('');
+H('#tagbar').innerHTML=[['','Todas as tags'],['__fav','Favoritos'],...tags.map(t=>[t,t])].map(([v,l])=>`<button class="chip" data-tag="${esc(v)}" aria-pressed="${S.tag===v}">${esc(l)}</button>`).join('');
 let L=S0.filter(match);if(S.tag==='__fav')L=L.filter(f=>f.fav);else if(S.tag)L=L.filter(f=>(f.g||[]).includes(S.tag));L.sort(SORTS[S.sort]);
 $('#count').textContent=S0.length?(L.length===S0.length?S0.length+' na estante':L.length+' de '+S0.length):'';
-if(!films.size){$('#shelf').innerHTML=emptyRoom('A sala está vazia','Comece pelo último filme ou série que você viu: dê a nota, escreva o que achou e marque as tags. Já usa o Letterboxd? Em Ajustes dá pra importar tudo de lá.');return}
-$('#shelf').innerHTML=L.length?L.map(f=>`<button class="card" data-open="${esc(f.id)}">${poster(f)}<span class="ct">${esc(f.t)}</span><span class="cm">${f.n?stars(f.n):'<span class="mu">sem nota</span>'}${f.onde==='cinema'?'<em class="tc">cinema</em>':''}</span></button>`).join(''):`<p class="mu" style="grid-column:1/-1">${S0.length?'Nada com esse filtro.':'Nada aqui ainda.'}</p>`}
+if(!films.size){H('#shelf').innerHTML=emptyRoom('A sala está vazia','Comece pelo último filme ou série que você viu: dê a nota, escreva o que achou e marque as tags. Já usa o Letterboxd? Em Ajustes dá pra importar tudo de lá.');return}
+H('#shelf').innerHTML=L.length?L.map(f=>`<button class="card" data-open="${esc(f.id)}">${poster(f)}<span class="ct">${esc(f.t)}</span><span class="cm">${f.n?stars(f.n):'<span class="mu">sem nota</span>'}${f.onde==='cinema'?'<em class="tc">cinema</em>':''}</span></button>`).join(''):`<p class="mu" style="grid-column:1/-1">${S0.length?'Nada com esse filtro.':'Nada aqui ainda.'}</p>`}
 
 const daysTo=d=>Math.round((pdate(d)-pdate(today()))/864e5);
 const plus1=d=>{const n=pdate(d);n.setDate(n.getDate()+1);return n.getFullYear()+pad(n.getMonth()+1)+pad(n.getDate())};
@@ -434,12 +476,12 @@ function sugLink(){const top=seen().filter(f=>f.n).sort((a,b)=>num(b.n)-num(a.n)
 const p=`Me recomende 6 filmes e 2 séries que eu provavelmente vou gostar, variados, com pelo menos um brasileiro e um fora do óbvio. Para cada um diga em uma frase por que, ligando a algum que eu avaliei bem.\n\nO que eu vi e minhas notas (0,5 a 5):\n${top.join('\n')||'(ainda sem notas)'}\n\nJá estão na minha fila, não repita: ${fila.join('; ')||'nenhum'}`;
 return 'https://claude.ai/new?q='+encodeURIComponent(p)}
 function renderQueue(){for(const b of $$('#wherebar .chip'))b.setAttribute('aria-pressed',b.dataset.where===S.where);$('#b-sug').href=sugLink();
-const U=upcoming();$('#prem').innerHTML=U.length?`<div class="prem"><div><b>${U.length} ${U.length>1?'estreias marcadas':'estreia marcada'}</b><div class="mu small">Próxima: ${esc(U[0].t)}, ${fmtD(U[0].estreia)}</div></div><button class="btn sm" id="b-ics">Lembretes de todas no Google Agenda</button></div>`:'';
+const U=upcoming();H('#prem').innerHTML=U.length?`<div class="prem"><div><b>${U.length} ${U.length>1?'estreias marcadas':'estreia marcada'}</b><div class="mu small">Próxima: ${esc(U[0].t)}, ${fmtD(U[0].estreia)}</div></div><button class="btn sm" id="b-ics">Lembretes de todas no Google Agenda</button></div>`:'';
 let L=want().filter(byTipo);const tot=L.length;if(S.where!=='all')L=L.filter(f=>(f.onde||'casa')===S.where);
 L.sort((a,b)=>(num(b.pri)||2)-(num(a.pri)||2)||(a.estreia||'9').localeCompare(b.estreia||'9')||num(b.ts)-num(a.ts));
 $('#qcount').textContent=tot?tot+' na fila':'';
-if(!want().length){$('#queue').innerHTML='<div class="grid">'+emptyRoom('Fila vazia','Anote aqui o que você quer ver, no cinema ou em casa. Dá pra marcar a data de estreia e receber o lembrete no Google Agenda.')+'</div>';return}
-$('#queue').innerHTML=L.length?L.map(f=>{const b=[];b.push(f.onde==='cinema'?'<span class="bd c">cinema</span>':'<span class="bd">em casa</span>');if(isS(f))b.push('<span class="bd">série</span>');
+if(!want().length){H('#queue').innerHTML='<div class="grid">'+emptyRoom('Fila vazia','Anote aqui o que você quer ver, no cinema ou em casa. Dá pra marcar a data de estreia e receber o lembrete no Google Agenda.')+'</div>';return}
+H('#queue').innerHTML=L.length?L.map(f=>{const b=[];b.push(f.onde==='cinema'?'<span class="bd c">cinema</span>':'<span class="bd">em casa</span>');if(isS(f))b.push('<span class="bd">série</span>');
 if(f.estreia){const n=daysTo(f.estreia);b.push(`<span class="bd h">${n>1?estLbl(f).toLowerCase()+' em '+n+' dias':n===1?estLbl(f).toLowerCase()+' amanhã':n===0?estLbl(f).toLowerCase()+' hoje':'desde '+fmtD(f.estreia)}</span>`);if(n>=0)b.push(`<a class="bd" href="${gcal(f)}" target="_blank" rel="noopener">+ Agenda</a>`)}
 if(num(f.pri)===3)b.push('<span class="bd h">muita vontade</span>');if(f.plat)b.push(`<span class="bd">${esc(f.plat)}</span>`);for(const t of (f.g||[]).slice(0,3))b.push(`<span class="bd">${esc(t)}</span>`);
 return `<div class="qrow"><button class="qpo" data-open="${esc(f.id)}" aria-label="${esc(f.t)}">${poster(f)}</button><div><button class="qt" data-open="${esc(f.id)}">${esc(f.t)}</button><div class="mu qm">${[f.y,f.dir].filter(Boolean).map(esc).join(' · ')}</div><div class="badges">${b.join('')}</div></div><button class="btn" data-watch="${esc(f.id)}">${isS(f)?'Comecei':'Assisti'}</button></div>`}).join(''):'<p class="mu">Nada da fila com esse filtro.</p>'}
@@ -463,10 +505,10 @@ svg.innerHTML=E.map(e=>{const a=N[ix.get(e.a)],b=N[ix.get(e.b)],c=KC[e.k]||'#fff
 N.map(n=>{const f=films.get(n.id);const h=hash((f.t||'?')+(f.y||''))%360;const t=(f.t||'').length>20?f.t.slice(0,19)+'…':f.t;return `<g data-open="${esc(n.id)}" tabindex="0" role="button" aria-label="${esc(f.t)}">${isS(f)?`<rect x="${n.x-15}" y="${n.y-15}" width="30" height="30" rx="7"`:`<circle cx="${n.x}" cy="${n.y}" r="15"`} fill="hsl(${h} 60% 42%)" stroke="${f.fav?'#ffc94d':'#f6eddf'}" stroke-width="${f.fav?3:1.5}"/><text x="${n.x}" y="${n.y+31}" text-anchor="middle">${esc(t)}</text></g>`}).join('')}
 const par={};const fd=x=>par[x]===undefined||par[x]===x?(par[x]=x):(par[x]=fd(par[x]));for(const e of E)par[fd(e.a)]=fd(e.b);const C={};for(const id of ids)(C[fd(id)]=C[fd(id)]||[]).push(id);
 const cl=Object.values(C).sort((a,b)=>b.length-a.length);
-$('#comps').innerHTML=cl.length?'<h3>Constelações</h3><p class="mu small" style="margin:0">Grupos de títulos ligados entre si. Círculo é filme, quadrado é série; linha tracejada é ligação automática.</p>'+cl.map(c=>`<div class="comp"><b>${c.length}</b>${c.map(id=>esc(films.get(id).t)).join(' · ')}</div>`).join(''):'';
+H('#comps').innerHTML=cl.length?'<h3>Constelações</h3><p class="mu small" style="margin:0">Grupos de títulos ligados entre si. Círculo é filme, quadrado é série; linha tracejada é ligação automática.</p>'+cl.map(c=>`<div class="comp"><b>${c.length}</b>${c.map(id=>esc(films.get(id).t)).join(' · ')}</div>`).join(''):'';
 const by={};for(const f of all())if(f.dir&&f.st!=='quero'){const k=f.dir.trim().toLowerCase();(by[k]=by[k]||[]).push(f)}
 const sg=[];for(const a2 of Object.values(by))for(let i=0;i<a2.length;i++)for(let j=i+1;j<a2.length;j++)if(!linksOf(a2[i].id).some(l=>l.id===a2[j].id))sg.push([a2[i],a2[j]]);
-$('#gsug').innerHTML=sg.length?'<h3>Ligações que faltam</h3>'+sg.slice(0,8).map(([a,b])=>`<div class="sgr"><span>${esc(a.t)} ↔ ${esc(b.t)}</span><button class="btn" data-link="${esc(a.id)}|${esc(b.id)}">Ligar</button><span class="mu small">Mesmo diretor: ${esc(a.dir)}</span></div>`).join(''):''}
+H('#gsug').innerHTML=sg.length?'<h3>Ligações que faltam</h3>'+sg.slice(0,8).map(([a,b])=>`<div class="sgr"><span>${esc(a.t)} ↔ ${esc(b.t)}</span><button class="btn" data-link="${esc(a.id)}|${esc(b.id)}">Ligar</button><span class="mu small">Mesmo diretor: ${esc(a.dir)}</span></div>`).join(''):''}
 const ro=new ResizeObserver(()=>{if(view()==='conexoes'){const w=$('.gbox').clientWidth;if(Math.abs(w-gw)>4)renderGraph()}});ro.observe($('.gbox'));
 
 function bars(rows){const max=Math.max(1,...rows.map(r=>r[1]));return rows.map(([l,n,x])=>`<div class="br"><span class="bl">${esc(l)}</span><span class="bt"><i style="width:${n/max*100}%"></i></span><b>${n}</b>${x||''}</div>`).join('')}
@@ -475,7 +517,7 @@ function yearStats(y){const s=seen().filter(f=>(f.d||'').startsWith(y));const fm
 const G={};for(const f of s)for(const t of f.g||[])G[t]=(G[t]||0)+1;const gen=Object.entries(G).sort((a,b)=>b[1]-a[1])[0];
 const M=Array(12).fill(0);for(const f of s)M[+f.d.slice(5,7)-1]++;const mi=M.indexOf(Math.max(...M));const r=s.filter(f=>f.n);
 return {s,fm,sr,mins,gen,mi,mc:M[mi],cine:s.filter(f=>f.onde==='cinema').length,avg:r.length?r.reduce((a,f)=>a+num(f.n),0)/r.length:0,top:[...r].sort((a,b)=>num(b.n)-num(a.n)||(b.d||'').localeCompare(a.d||'')).slice(0,5)}}
-function renderNums(){const s=seen().filter(byTipo);if(!s.length){$('#nums').innerHTML='<div class="grid">'+emptyRoom('Sem números ainda','Assim que você registrar o que viu, aparecem aqui suas notas, gêneros favoritos, ritmo por mês, a meta do ano e a sua retrospectiva.')+'</div>';return}
+function renderNums(){const s=seen().filter(byTipo);if(!s.length){H('#nums').innerHTML='<div class="grid">'+emptyRoom('Sem números ainda','Assim que você registrar o que viu, aparecem aqui suas notas, gêneros favoritos, ritmo por mês, a meta do ano e a sua retrospectiva.')+'</div>';return}
 const y=String(new Date().getFullYear());const yr=s.filter(f=>(f.d||'').startsWith(y));const r=s.filter(f=>f.n);const avg=r.length?r.reduce((a,f)=>a+num(f.n),0)/r.length:0;
 const mins=s.reduce((a,f)=>a+minsOf(f),0)+watching().filter(byTipo).reduce((a,f)=>a+minsOf(f),0);const cine=s.filter(f=>f.onde==='cinema').length;
 const dist=[5,4.5,4,3.5,3,2.5,2,1.5,1,.5].map(v=>[nota(v)+' ★',r.filter(f=>num(f.n)===v).length]);
@@ -484,7 +526,7 @@ const gr=Object.entries(G).sort((a,b)=>b[1].n-a[1].n).slice(0,8).map(([t,o])=>[t
 const D={};for(const f of s)if(f.dir){const k=f.dir.trim();D[k]=(D[k]||0)+1}const dr=Object.entries(D).sort((a,b)=>b[1]-a[1]).slice(0,5);
 const now=new Date();const ms=[];for(let i=11;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);const k=d.getFullYear()+'-'+pad(d.getMonth()+1);ms.push([MES[d.getMonth()],s.filter(f=>(f.d||'').startsWith(k)).length])}
 const mm=Math.max(1,...ms.map(m=>m[1]));const best=yr.filter(f=>f.n).sort((a,b)=>num(b.n)-num(a.n)).slice(0,6);const g=num(meta.goal);const fy=seen().filter(f=>(f.d||'').startsWith(y)).length;
-$('#nums').innerHTML=`<div class="figs"><div class="fig"><b>${s.filter(f=>!isS(f)).length}</b><span>filmes vistos</span></div><div class="fig"><b>${s.filter(isS).length}</b><span>séries terminadas</span></div><div class="fig"><b>${mins?Math.round(mins/60)+'h':'–'}</b><span>${mins?'de tela':'preencha a duração'}</span></div><div class="fig"><b>${avg?avg.toFixed(1).replace('.',','):'–'}</b><span>nota média</span></div><div class="fig"><b>${Math.round(cine/s.length*100)}%</b><span>no cinema</span></div></div>
+H('#nums').innerHTML=`<div class="figs"><div class="fig"><b>${s.filter(f=>!isS(f)).length}</b><span>filmes vistos</span></div><div class="fig"><b>${s.filter(isS).length}</b><span>séries terminadas</span></div><div class="fig"><b>${mins?Math.round(mins/60)+'h':'–'}</b><span>${mins?'de tela':'preencha a duração'}</span></div><div class="fig"><b>${avg?avg.toFixed(1).replace('.',','):'–'}</b><span>nota média</span></div><div class="fig"><b>${Math.round(cine/s.length*100)}%</b><span>no cinema</span></div></div>
 <div class="goal"><div><h3>${g?`${fy} de ${g} em ${y}`:`${fy} vistos em ${y}`}</h3>${g?`<div class="track"><i style="width:${Math.min(100,fy/g*100)}%"></i></div><p class="small" style="margin:8px 0 0">${fy>=g?'Meta batida.':`Faltam ${g-fy}.`}</p>`:'<p class="small" style="margin:6px 0 0">Defina uma meta anual em Ajustes.</p>'}</div><button class="btn pri" data-retro="${y}">Minha retrospectiva ${y}</button></div>
 <div class="cols"><div class="box full"><h3>Ritmo dos últimos 12 meses</h3><div class="months">${ms.map(([l,n])=>`<div class="mc">${n?`<b>${n}</b>`:''}<i style="height:${n/mm*100}%"></i>${l}</div>`).join('')}</div></div>
 <div class="box"><h3>Como você dá nota</h3>${r.length?bars(dist):'<p class="mu">Nenhuma nota ainda.</p>'}</div>
@@ -708,6 +750,57 @@ const f={id:uid(),ts:Date.now(),tipo:r.tv?'serie':'filme',st,onde:'casa',pri:2,t
 for(const b of $$(`[data-recadd="${k}"]`)){b.disabled=true;b.textContent='Na fila'}
 try{const d=await tmDetails(r.id,r.tv);fillFrom(f,d)}catch(e){}
 saveFilm(f);if(st==='visto')openEdit(f.id);else{if(!$('#sheet').hidden&&!$('#ef'))close();toast('“'+r.t+'” entrou na fila.')}}
+// ---------- já vi? ----------
+const QM=[['mix','Misturado'],['nicho','Do meu gosto'],['filmes','Filmes'],['series','Séries'],['br','Nacionais'],['classicos','Clássicos'],['16','Animação'],['27','Terror'],['35','Comédia'],['28','Ação'],['18','Drama'],['878','Ficção científica'],['53','Suspense'],['10749','Romance'],['99','Documentário']];
+const QZ={mode:'mix',q:[],busy:false,hist:[],count:0,skip:new Set(),src:0,err:''};
+try{const m=localStorage.getItem('cinemateca-qz-mode');if(QM.some(x=>x[0]===m))QZ.mode=m}catch(e){}
+let qpages={};try{qpages=JSON.parse(localStorage.getItem('cinemateca-qz-pages')||'{}')||{}}catch(e){}
+function qsources(m){const mv='/discover/movie',tv='/discover/tv',vc={sort_by:'vote_count.desc'},lb=(QM.find(x=>x[0]===m)||[])[1];
+if(m==='filmes')return [{p:mv,a:vc,tv:false,w:'Entre os filmes mais vistos'}];
+if(m==='series')return [{p:tv,a:vc,tv:true,w:'Entre as séries mais vistas'}];
+if(m==='br')return [{p:mv,a:{...vc,with_origin_country:'BR'},tv:false,w:'Entre os nacionais mais vistos'},{p:tv,a:{...vc,with_origin_country:'BR'},tv:true,w:'Entre as séries nacionais mais vistas'}];
+if(m==='classicos')return [{p:mv,a:{...vc,'primary_release_date.lte':'1989-12-31'},tv:false,w:'Entre os clássicos mais vistos'}];
+if(/^\d+$/.test(m))return [{p:mv,a:{...vc,with_genres:m},tv:false,w:'Entre os mais vistos de '+String(lb).toLowerCase()}];
+return [{p:mv,a:vc,tv:false,w:'Entre os filmes mais vistos'},{p:mv,a:vc,tv:false,w:'Entre os filmes mais vistos'},{p:tv,a:vc,tv:true,w:'Entre as séries mais vistas'},{p:mv,a:{...vc,with_origin_country:'BR'},tv:false,w:'Entre os nacionais mais vistos'}]}
+const qSeen=()=>{const s=lib();for(const k of meta.nv||[])s.add(k);for(const k of QZ.skip)s.add(k);for(const x of QZ.q)s.add(RK(x.tv,x.id));return s};
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+async function qFill(){if(QZ.busy||!tkey())return;QZ.busy=true;QZ.err='';const mode=QZ.mode;
+try{let g=0;while(QZ.q.length<8&&g++<8&&mode===QZ.mode){const S0=qSeen();
+if(mode==='nicho'||(mode==='mix'&&g%3===0)){const L=all().filter(f=>okTm(f.tm)&&f.st!=='quero'&&(!f.n||num(f.n)>=3));if(!L.length){if(mode==='nicho')break;continue}
+const f=L[Math.floor(Math.random()*L.length)];const R=await recsFor(okTm(f.tm));const add=[];for(const r of R){const k=RK(r.tv,r.id);if(!S0.has(k)){S0.add(k);add.push({...r,why:'Parecido com '+f.t})}}QZ.q.push(...shuf(add).slice(0,6));continue}
+const src=qsources(mode);const sc=src[QZ.src++%src.length];const key=mode+'|'+sc.p+'|'+stable(sc.a);const pg=(qpages[key]||0)+1;
+const j=await tmdb(sc.p,{...sc.a,page:String(pg),include_adult:'false'});qpages[key]=pg>=Math.min(500,num(j.total_pages)||500)?0:pg;try{localStorage.setItem('cinemateca-qz-pages',JSON.stringify(qpages))}catch(e){}
+const add=[];for(const r of j.results||[])if(r&&Number.isInteger(r.id)){const x=mapR(r,sc.tv);const k=RK(x.tv,x.id);if(!S0.has(k)){S0.add(k);add.push({...x,why:sc.w})}}if(mode===QZ.mode)QZ.q.push(...shuf(add))}}
+catch(e){QZ.err=tmErr(e)}finally{QZ.busy=false}if(view()==='javi'){$('#qz')._k='';renderQuiz()}}
+function renderQuiz(){H('#qzmodes').innerHTML=QM.map(([k,l])=>`<button class="chip" data-qm="${k}" aria-pressed="${QZ.mode===k}">${l}</button>`).join('');
+const box=$('#qz');const tot=seen().length;$('#qzc').textContent=(QZ.count?QZ.count+' marcados agora · ':'')+tot+' vistos';
+if(!tkey()){box._k='';box.innerHTML=`<div class="empty"><div class="screen"></div><div class="seats"></div><h3>Conecte o TMDB</h3><p class="mu" style="max-width:46ch;margin:0">Os títulos vêm do TMDB. É só colar sua chave em Ajustes.</p><button class="btn pri" data-gosettings>Abrir Ajustes</button></div>`;return}
+const x=QZ.q[0];if(!x){box._k='';box.innerHTML=QZ.err?`<p class="mu">${esc(QZ.err)}</p><button class="btn" data-qretry>Tentar de novo</button>`:QZ.mode==='nicho'&&!QZ.busy&&!all().some(f=>okTm(f.tm)&&f.st!=='quero')?'<p class="mu">Marque alguns títulos como vistos primeiro, em outro modo, e este passa a puxar do seu gosto.</p>':'<p class="mu">Separando títulos…</p>';if(!QZ.busy&&!QZ.err)qFill();return}
+const k=RK(x.tv,x.id)+'|'+QZ.hist.length;if(box._k===k)return;box._k=k;const nx=QZ.q[1];
+const face=(y,cls)=>`<div class="qcard ${cls}"${cls?'':' id="qcard"'}>${poster({t:y.t,y:y.y,img:y.img,tipo:y.tv?'serie':'filme'},'w500')}<div class="qshade"><h3>${esc(y.t)}</h3><div class="qmeta">${[y.tv?'Série':'Filme',y.y].filter(Boolean).map(esc).join(' · ')}</div>${y.why?`<span class="qwhy">${esc(y.why)}</span>`:''}${y.sin&&!cls?`<p class="qsin">${esc(y.sin)}</p>`:''}</div>${cls?'':'<span class="qtag qy">JÁ VI</span><span class="qtag qn">NÃO VI</span><span class="qtag qw">QUERO VER</span>'}</div>`;
+box.innerHTML=`<div class="qstack">${nx?face(nx,'qback'):''}${face(x,'')}</div>
+<div class="qbar"><button class="qb s" data-qa="u" aria-label="Desfazer" ${QZ.hist.length?'':'disabled'}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffc94d" stroke-width="2.4" stroke-linecap="round"><path d="M4 9h11a5 5 0 0 1 0 10H9"/><path d="M8 5 4 9l4 4"/></svg></button><button class="qb l" data-qa="nv" aria-label="Não vi"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ff5d6e" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="qb s" data-qa="q" aria-label="Quero ver"><svg width="24" height="24" viewBox="0 0 24 24" fill="#59b8ff"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button><button class="qb l" data-qa="v" aria-label="Já vi"><svg width="32" height="32" viewBox="0 0 24 24" fill="#5fe39a"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg></button><button class="qb s" data-qa="s" aria-label="Pular"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c4ada5" stroke-width="2.4" stroke-linecap="round"><path d="M5 6l6 6-6 6M13 6l6 6-6 6"/></svg></button></div>
+<div class="qlbl" aria-hidden="true"><span class="s">voltar</span><span class="l">não vi</span><span class="s">quero ver</span><span class="l">já vi</span><span class="s">pular</span></div>`;
+for(const y of QZ.q.slice(1,3))if(y.img){const i=new Image();i.src='https://image.tmdb.org/t/p/w500'+y.img}
+const c=$('#qcard');let x0=null,y0=0;
+c.addEventListener('dragstart',e=>e.preventDefault());c.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY;try{c.setPointerCapture(e.pointerId)}catch(er){}c.style.transition='none'});
+c.addEventListener('pointermove',e=>{if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0;c.style.transform=`translate(${dx}px,${Math.min(0,dy)}px) rotate(${dx/18}deg)`;c.dataset.dir=dx>70?'v':dx<-70?'nv':dy<-80?'q':''});
+const end=()=>{if(x0===null)return;x0=null;c.style.transition='';const d=c.dataset.dir;if(d){c.style.transform=`translate(${d==='v'?700:d==='nv'?-700:0}px,${d==='q'?-800:0}px) rotate(${d==='v'?20:d==='nv'?-20:0}deg)`;setTimeout(()=>qAct(d),170)}else c.style.transform=''};
+c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end)}
+function qFly(a){const c=$('#qcard');if(!c||!['v','nv','q','s'].includes(a)||matchMedia('(prefers-reduced-motion: reduce)').matches)return qAct(a);c.dataset.dir=a==='s'?'':a;c.style.transform=`translate(${a==='v'?700:a==='nv'||a==='s'?-700:0}px,${a==='q'?-800:0}px) rotate(${a==='v'?18:a==='nv'||a==='s'?-18:0}deg)`;c.style.opacity=a==='s'?'0':'1';setTimeout(()=>qAct(a),200)}
+let qrT;
+function qRate(fid,t){let r=$('#qrate');if(!r){r=document.createElement('div');r.id='qrate';r.className='qrate';document.body.append(r)}
+r.innerHTML=`<span></span>${[1,2,3,4,5].map(n=>`<button data-qrn="${n}" aria-label="Nota ${n}">★</button>`).join('')}`;r.querySelector('span').textContent='Nota para '+t+'?';r.hidden=false;r.dataset.fid=fid;clearTimeout(qrT);qrT=setTimeout(()=>r.hidden=true,6000)}
+function qAct(a,n){const box=$('#qz');
+if(a==='u'){const h=QZ.hist.pop();if(!h)return;if(h.fid&&films.has(h.fid)){films.delete(h.fid);del[h.fid]=Date.now();changed()}if(h.nv){meta={...meta,nv:(meta.nv||[]).filter(k=>k!==h.nv)};saveMeta()}QZ.skip.delete(RK(h.x.tv,h.x.id));QZ.q.unshift(h.x);if(h.c)QZ.count=Math.max(0,QZ.count-1);box._k='';renderQuiz();return}
+const x=QZ.q.shift();if(!x)return;const k=RK(x.tv,x.id),h={x};
+if(a==='nv'){meta={...meta,nv:[...(meta.nv||[]).filter(z=>z!==k),k].slice(-4000)};h.nv=k;saveMeta()}
+else if(a==='s')QZ.skip.add(k);
+else if(!lib().has(k)){const st=a==='q'?'quero':'visto';const f={id:uid(),ts:Date.now(),tipo:x.tv?'serie':'filme',st,onde:'casa',pri:2,t:x.t,y:x.y||undefined,img:x.img||undefined,tm:{id:x.id,tv:x.tv},g:[],links:[],sin:x.sin||'',d:'',n:n||undefined};
+h.fid=f.id;h.c=1;QZ.count++;saveFilm(f);if(st==='visto'&&!n)qRate(f.id,x.t);
+tmDetails(x.id,x.tv).then(d=>{const g=films.get(f.id);if(g){const z={...g};fillFrom(z,d);z.up=Date.now();films.set(z.id,z);changed()}}).catch(()=>{});
+if(st==='visto'&&(!n||n>=3))recsFor({id:x.id,tv:x.tv}).then(R=>{const S0=qSeen();const add=R.filter(r=>!S0.has(RK(r.tv,r.id))).slice(0,4).map(r=>({...r,why:'Porque você viu '+x.t}));QZ.q.splice(1,0,...add)}).catch(()=>{})}
+QZ.hist.push(h);if(QZ.hist.length>40)QZ.hist.shift();box._k='';renderQuiz();if(QZ.q.length<6)qFill()}
 function openSettings(){const y=new Date().getFullYear();const t=lastSync?new Date(lastSync).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';
 sheet(`<h2>Ajustes</h2><div class="fg"><label class="full">Meta de títulos vistos em ${y}<input id="s-goal" type="number" min="0" inputmode="numeric" value="${num(meta.goal)}"></label></div><div class="acts" style="margin-top:10px"><button class="btn pri" id="s-save">Salvar meta</button></div>
 <h3>Sincronização</h3>${GH.token?`<p class="mu">Conectado ao repositório privado <b style="color:var(--ink)">${esc(GH.repo)}</b>, no arquivo cinemateca/filmes.json.${t?' Última sincronização às '+t+'.':''} As mudanças de outros aparelhos chegam a cada 20 segundos.</p><div class="acts" style="margin-top:0"><button class="btn" id="s-link">Conectar outro aparelho</button><button class="btn" id="s-sync">Sincronizar agora</button><button class="btn" id="s-off">Desconectar</button></div>`:`<p class="mu">Os dados estão só neste aparelho.</p><div class="acts" style="margin-top:0"><button class="btn pri" id="s-gh">Conectar ao GitHub</button></div>`}
@@ -746,6 +839,10 @@ if(el=t.closest('[data-recseen]')){addRec(el.dataset.recseen,'visto');return}
 if(el=t.closest('[data-rechide]')){const k=el.dataset.rechide;meta={...meta,hide:[...(meta.hide||[]),k].slice(-500)};saveMeta();close();toast('Não vou mais recomendar esse.',()=>{meta={...meta,hide:(meta.hide||[]).filter(x=>x!==k)};saveMeta()});return}
 if(el=t.closest('[data-rec]')){openRec(el.dataset.rec);return}
 if(t.closest('[data-gosettings]')){openSettings();return}
+if(el=t.closest('[data-qm]')){QZ.mode=el.dataset.qm;QZ.q=[];QZ.err='';QZ.src=0;try{localStorage.setItem('cinemateca-qz-mode',QZ.mode)}catch(e){}$('#qz')._k='';renderQuiz();return}
+if(el=t.closest('[data-qa]')){qFly(el.dataset.qa);return}
+if(el=t.closest('[data-qrn]')){const r=$('#qrate');const f=films.get(r.dataset.fid);const n=+el.dataset.qrn;for(const b of r.querySelectorAll('button'))b.classList.toggle('on',+b.dataset.qrn<=n);if(f){saveFilm({...f,n})}clearTimeout(qrT);qrT=setTimeout(()=>r.hidden=true,900);return}
+if(t.closest('[data-qretry]')){QZ.err='';renderQuiz();return}
 if(el=t.closest('[data-tmfind]')){const i=el.dataset.tmfind;openEdit(i);const q=($('#f-t')||{}).value||'';$('#f-t').dispatchEvent(new Event('input'));return}
 if(el=t.closest('[data-edit]')){openEdit(el.dataset.edit);return}
 if(el=t.closest('[data-fav]')){const f={...films.get(el.dataset.fav)};f.fav=!f.fav;saveFilm(f);openView(f.id);return}
@@ -756,19 +853,19 @@ if(el=t.closest('[data-where]')){S.where=el.dataset.where;renderQueue();return}
 if(el=t.closest('[data-retro]')){openRetro(el.dataset.retro);return}
 if(t.closest('#b-ics')){icsAll();return}
 if(el=t.closest('[data-link]')){const [a,b]=el.dataset.link.split('|');const f={...films.get(a)};f.links=[...(f.links||[]),{id:b,k:'dir'}];saveFilm(f);toast('Ligados.');return}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)close();if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#graph g[data-open]')){e.preventDefault();openView(e.target.dataset.open)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)close();if(view()==='javi'&&$('#sheet').hidden&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')&&QZ.q.length){const m={ArrowRight:'v',ArrowLeft:'nv',ArrowUp:'q'}[e.key];if(m){e.preventDefault();qFly(m)}}if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#graph g[data-open]')){e.preventDefault();openView(e.target.dataset.open)}});
 $('#fab').onclick=()=>openEdit(null,newInit());
 $('#b-draw').onclick=openDraw;$('#b-set').onclick=openSettings;
 $('#syncb').onclick=()=>{const s=$('#syncb').dataset.s;if(s==='auth'||s==='local')ghForm(s==='auth'?'O token venceu ou foi recusado. Crie um novo e conecte de novo; nenhum dado se perde.':'');else if(s==='err'||s==='off')sync();else openSettings()};
 $('#q').addEventListener('input',e=>{S.q=e.target.value;renderShelf()});
 $('#sort').addEventListener('change',e=>{S.sort=e.target.value;renderShelf()});
-addEventListener('hashchange',()=>{if(location.hash.startsWith('#conectar='))return;render();scrollTo(0,0)});
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#conectar='))return;if($('#qrate'))$('#qrate').hidden=true;render();scrollTo(0,0);if(view()==='javi')$('#v-javi').scrollIntoView({block:'start'})});
 
 // ---------- início ----------
 loadLocal();
 if(location.hash.startsWith('#conectar=')){const raw=location.hash.slice(10);history.replaceState(null,'',location.pathname+location.search+'#estante');render();let o=null;try{o=JSON.parse(ub64(raw))}catch(e){}
 if(o&&o.r&&o.t){sheet('<h2>Conectando…</h2><p class="mu">Ligando este aparelho à sua cinemateca.</p>');connect(o.r,o.t).then(()=>{close();toast('Conectado! Sincronizando…');sync()}).catch(er=>ghForm(er.message))}else toast('Link de conexão inválido.')}
-else{render();if(GH.token)sync();else{setSync('local');if(!films.size)ghForm()}}
+else{render();if(view()==='javi')setTimeout(()=>$('#v-javi').scrollIntoView({block:'start'}),300);if(GH.token)sync();else{setSync('local');if(!films.size)ghForm()}}
 setInterval(()=>{if(!document.hidden&&GH.token)sync()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&GH.token)sync()});
 addEventListener('online',()=>{if(GH.token)sync()});
