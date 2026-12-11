@@ -618,6 +618,8 @@ form[data-m=bank] .cf-total,form[data-m=total] .cf-bank{display:none}
 .cfbk{border:1px solid color-mix(in srgb,var(--bk) 35%,var(--ln));background:color-mix(in srgb,var(--bk) 6%,var(--sf));border-radius:14px;padding:6px 12px 0;margin:0 0 10px}
 .cfbk legend{display:flex;align-items:center;gap:7px;font-weight:800;padding:0 4px}.cfbk .fld{margin-bottom:10px}.cfsg{margin:4px 0 8px}.cfsg .opt span{padding:6px 11px;font-size:14px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.wtop>b,.fna,.fat{flex:none;white-space:nowrap}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
