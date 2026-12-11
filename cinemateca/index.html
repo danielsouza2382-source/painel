@@ -41,6 +41,7 @@ a{color:var(--gold)}
 .py{position:relative;font-size:13px;color:#ffffffcc;margin-top:4px}
 .hf{position:absolute;top:8px;right:9px;color:var(--gold);font-style:normal;font-size:18px;text-shadow:0 1px 6px #000}
 .sb{position:absolute;top:8px;left:8px;font-style:normal;font-size:11px;font-weight:700;background:#000000a0;color:#fff;border-radius:5px;padding:1px 6px}
+.po img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.po.hi::before,.po.hi .pt,.po.hi .py{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -236,6 +237,13 @@ blockquote{margin:18px 0;padding:14px 16px;border-left:3px solid var(--gold);bac
 .qrbox svg{width:100%;height:auto;display:block}
 .how{background:var(--p2);border-radius:12px;padding:10px 14px;margin-top:12px}.how summary{cursor:pointer;font-weight:600}.how li{margin:4px 0}
 .err{color:#ff8b98}
+.sugl{display:grid;gap:4px;margin-top:6px;background:var(--p2);border-radius:12px;padding:6px}
+.sugl>button{all:unset;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;padding:6px;border-radius:10px;color:var(--ink);font-size:15px}
+.sugl>button:hover,.sugl>button:focus-visible{background:#ffffff14}
+.sugl img,.sugl .ph{width:40px;height:60px;border-radius:6px;object-fit:cover;background:#ffffff14;display:block}
+.fpv{display:flex;gap:12px;align-items:center}.fpv .po{width:64px;padding:4px}
+.attr{font-size:12px;color:var(--mu);margin-top:16px}
+.wp{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;display:flex;gap:14px;align-items:center;box-shadow:0 10px 30px #000a;max-width:92vw}
 #toast button{border:0;background:none;color:var(--red);font-weight:700;min-height:36px}
 @media(max-width:520px){.vw{grid-template-columns:110px minmax(0,1fr)}.fg,.g2{grid-template-columns:minmax(0,1fr)}.draw{grid-template-columns:110px minmax(0,1fr)}}
@@ -278,8 +286,27 @@ const seen=()=>all().filter(f=>f.st==='visto');
 const watching=()=>all().filter(f=>f.st==='assistindo');
 const want=()=>all().filter(f=>f.st!=='visto'&&f.st!=='assistindo');
 const stars=n=>`<span class="st" style="--v:${num(n)/5*100}%" role="img" aria-label="${num(n)} de 5"></span>`;
-const poster=f=>{const h=hash((f.t||'?')+(f.y||''));return `<div class="po s${h%3}" style="--h:${h%360}">${isS(f)?'<i class="sb">série</i>':''}<span class="pt">${esc(f.t)}</span><span class="py">${esc(f.y||'')}</span>${f.fav?'<i class="hf" aria-label="favorito">♥</i>':''}</div>`};
+const IMG=p=>typeof p==='string'&&/^\/[\w.-]+\.(jpe?g|png|webp)$/i.test(p)?p:'';
+const poster=(f,sz)=>{const h=hash((f.t||'?')+(f.y||''));const im=IMG(f.img);return `<div class="po s${h%3}${im?' hi':''}" style="--h:${h%360}">${im?`<img src="https://image.tmdb.org/t/p/${sz||'w342'}${im}" alt="" loading="lazy" onerror="this.parentNode.classList.remove('hi');this.remove()">`:''}${isS(f)?'<i class="sb">série</i>':''}<span class="pt">${esc(f.t)}</span><span class="py">${esc(f.y||'')}</span>${f.fav?'<i class="hf" aria-label="favorito">♥</i>':''}</div>`};
 const epTxt=f=>'T'+(num(f.tAt)||1)+' · E'+(num(f.epAt)||0);
+
+// ---------- TMDB ----------
+const GMAP={'Thriller':'Suspense','Action & Adventure':'Ação','Sci-Fi & Fantasy':'Ficção científica','War & Politics':'Guerra','Música':'Musical','Cinema TV':'Filme de TV','Kids':'Infantil','Soap':'Novela','Talk':'Talk show','News':'Jornalismo','Reality':'Reality'};
+const tkey=()=>String(meta.tmdb||'').trim();
+const okTm=t=>t&&Number.isInteger(t.id)&&t.id>0?{id:t.id,tv:!!t.tv}:undefined;
+async function tmdb(path,params){const k=tkey();if(!k)throw new Error('nokey');const q=new URLSearchParams({language:'pt-BR',...(params||{})});const h={accept:'application/json'};if(k.startsWith('eyJ'))h.Authorization='Bearer '+k;else q.set('api_key',k);
+let r;try{r=await fetch('https://api.themoviedb.org/3'+path+'?'+q,{headers:h})}catch(e){const x=new Error('net');x.net=true;throw x}
+if(r.status===401){const x=new Error('auth');x.auth=true;throw x}if(!r.ok)throw new Error('http '+r.status);return r.json()}
+const mapRes=r=>{const tv=r.media_type?r.media_type==='tv':r.name!==undefined&&r.title===undefined;return {id:r.id,tv,t:String((tv?r.name:r.title)||''),o:String((tv?r.original_name:r.original_title)||''),y:parseInt((tv?r.first_air_date:r.release_date)||'',10)||'',img:IMG(r.poster_path)}};
+async function tmMulti(q){const j=await tmdb('/search/multi',{query:q,include_adult:'false'});return (j.results||[]).filter(r=>r&&Number.isInteger(r.id)&&(r.media_type==='movie'||r.media_type==='tv')).slice(0,7).map(mapRes)}
+async function tmSearch(t,tv,year){const p={query:t,include_adult:'false'};const path='/search/'+(tv?'tv':'movie');let j=await tmdb(path,year?{...p,[tv?'first_air_date_year':'year']:year}:p);if(year&&!(j.results||[]).length)j=await tmdb(path,p);return (j.results||[]).filter(r=>r&&Number.isInteger(r.id)).map(r=>({...mapRes(r),tv}))}
+async function tmDetails(id,tv){const j=await tmdb('/'+(tv?'tv':'movie')+'/'+id,{append_to_response:'credits'});const cr=(j.credits&&j.credits.crew)||[];
+const dir=(tv?(j.created_by||[]).map(c=>c.name):cr.filter(c=>c.job==='Director').map(c=>c.name)).filter(x=>typeof x==='string').slice(0,2).join(', ');
+const dur=parseInt(tv?(j.episode_run_time||[])[0]||(j.last_episode_to_air&&j.last_episode_to_air.runtime):j.runtime,10)||undefined;
+return {tm:{id:j.id,tv},t:String((tv?j.name:j.title)||''),y:parseInt((tv?j.first_air_date:j.release_date)||'',10)||undefined,dur,dir,g:(j.genres||[]).map(g=>String(GMAP[g.name]||g.name||'').slice(0,40)).filter(Boolean),sin:String(j.overview||'').slice(0,2000),img:IMG(j.poster_path),temps:tv?parseInt(j.number_of_seasons,10)||undefined:undefined}}
+const tmErr=e=>e&&e.auth?'O TMDB recusou a chave. Confira em Ajustes.':e&&e.net?'Sem internet agora.':'O TMDB não respondeu. Tente de novo.';
+const normT=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');
+function fillFrom(f,d){f.tm=d.tm;if(d.img)f.img=d.img;for(const k of ['y','dur','dir','sin','temps'])if((f[k]===undefined||f[k]===''||f[k]===null)&&d[k])f[k]=d[k];if(!(f.g||[]).length&&d.g.length)f.g=[...d.g];return f}
 
 // ---------- armazenamento local ----------
 function loadLocal(){try{const o=JSON.parse(localStorage.getItem(LS)||'null');if(o){films=new Map(Object.entries(o.films||{}).map(([k,f])=>[k,{...f,id:k}]));del=o.del||{};meta={...meta,...(o.meta||{})};dirty=!!o.dirty}}catch(e){}}
@@ -438,13 +465,14 @@ $('#nums').innerHTML=`<div class="figs"><div class="fig"><b>${s.filter(f=>!isS(f
 
 // ---------- retrospectiva ----------
 function wrapT(x,t,mw){const w=String(t).split(/\s+/),L=[];let c='';for(const p of w){const n=c?c+' '+p:p;if(x.measureText(n).width>mw&&c){L.push(c);c=p}else c=n}if(c)L.push(c);return L}
-function drawPoster(x,f,px,py,w,h){const hu=hash((f.t||'?')+(f.y||''));const H=hu%360;const g=x.createLinearGradient(px,py,px+w*.4,py+h);g.addColorStop(0,`hsl(${H} 58% 36%)`);g.addColorStop(1,`hsl(${(H+45)%360} 55% 11%)`);
+function drawPoster(x,f,px,py,w,h,img){if(img){x.save();x.beginPath();x.roundRect(px,py,w,h,14);x.clip();const s=Math.max(w/img.width,h/img.height);x.drawImage(img,px+(w-img.width*s)/2,py+(h-img.height*s)/2,img.width*s,img.height*s);x.restore();return}const hu=hash((f.t||'?')+(f.y||''));const H=hu%360;const g=x.createLinearGradient(px,py,px+w*.4,py+h);g.addColorStop(0,`hsl(${H} 58% 36%)`);g.addColorStop(1,`hsl(${(H+45)%360} 55% 11%)`);
 x.save();x.beginPath();x.roundRect(px,py,w,h,14);x.clip();x.fillStyle=g;x.fillRect(px,py,w,h);const s=hu%3;
 if(s===0){x.beginPath();x.arc(px+w/2,py+h*.32,w*.34,0,7);x.fillStyle=`hsl(${(H+170)%360} 80% 66%)`;x.fill()}
 else if(s===1){x.fillStyle=`hsla(${(H+25)%360},80%,62%,.45)`;for(let yy=py;yy<py+h*.58;yy+=17)x.fillRect(px,yy+13,w,4)}
 else{x.translate(px+w*.7,py+h*.1);x.rotate(-.42);x.fillStyle=`hsl(${(H+320)%360} 80% 60%)`;x.fillRect(-w*.6,-h*.25,w*1.3,h*.4);x.setTransform(1,0,0,1,0,0)}
 x.fillStyle='#fff';x.font='800 30px "Big Shoulders Display", Impact, sans-serif';x.shadowColor='#000a';x.shadowBlur=10;const L=wrapT(x,String(f.t||'').toUpperCase(),w-24).slice(0,4);L.forEach((l,i)=>x.fillText(l,px+12,py+h-14-(L.length-1-i)*30));x.restore()}
-async function makeRetro(y){try{await document.fonts.load('800 40px "Big Shoulders Display"');await document.fonts.load('600 20px Figtree')}catch(e){}
+const loadImg=src=>new Promise(ok=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src;setTimeout(()=>ok(null),6000)});
+async function makeRetro(y,noImg){try{await document.fonts.load('800 40px "Big Shoulders Display"');await document.fonts.load('600 20px Figtree')}catch(e){}
 const R=yearStats(y);const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
 const bg=x.createLinearGradient(0,0,0,1920);bg.addColorStop(0,'#3d0814');bg.addColorStop(.35,'#1d0b10');bg.addColorStop(1,'#150a0d');x.fillStyle=bg;x.fillRect(0,0,1080,1920);
 const cs=['#4b0a19','#741428','#5a1021','#3f0815'];let cx=0,i=0;while(cx<1080){const w=[32,24,32,16][i%4];x.fillStyle=cs[i%4];x.fillRect(cx,0,w,300);cx+=w;i++}
@@ -455,14 +483,14 @@ x.fillStyle='#ffc94d';x.font='800 300px "Big Shoulders Display", Impact, sans-se
 const fig=(v,l,px)=>{x.fillStyle='#f6eddf';x.font='800 120px "Big Shoulders Display", Impact, sans-serif';x.fillText(v,px,820);x.fillStyle='#c4ada5';x.font='600 32px Figtree, sans-serif';x.fillText(l,px,868)};
 fig(String(R.fm.length),'filmes',64);fig(String(R.sr.length),'séries',400);fig(R.mins?Math.round(R.mins/60)+'h':'–','de tela',700);
 x.fillStyle='#f6eddf';x.font='800 56px "Big Shoulders Display", Impact, sans-serif';x.fillText('MEUS FAVORITOS DO ANO',64,1000);
-const pw=180,ph=270,gap=(1080-128-pw*5)/4;R.top.forEach((f,k)=>{const px=64+k*(pw+gap);drawPoster(x,f,px,1040,pw,ph);x.fillStyle='#ffc94d';x.font='600 30px Figtree, sans-serif';x.fillText('★ '+nota(f.n),px,1350)});
+const pw=180,ph=270,gap=(1080-128-pw*5)/4;const ims=noImg?[]:await Promise.all(R.top.map(f=>IMG(f.img)?loadImg('https://image.tmdb.org/t/p/w342'+IMG(f.img)):null));R.top.forEach((f,k)=>{const px=64+k*(pw+gap);drawPoster(x,f,px,1040,pw,ph,ims[k]);x.fillStyle='#ffc94d';x.font='600 30px Figtree, sans-serif';x.fillText('★ '+nota(f.n),px,1350)});
 if(!R.top.length){x.fillStyle='#c4ada5';x.font='600 34px Figtree, sans-serif';x.fillText('Dê notas aos títulos para aparecerem aqui.',64,1100)}
 const lines=[R.gen?['Gênero do ano',R.gen[0]]:null,R.mc?['Mês mais cheio',MESL[R.mi]+' ('+R.mc+')']:null,['No cinema',R.cine+(R.cine===1?' sessão':' sessões')],R.avg?['Nota média',R.avg.toFixed(1).replace('.',',')+' de 5']:null].filter(Boolean);
 lines.forEach(([a,b],k)=>{const yy=1460+k*92;x.fillStyle='#46262f';x.fillRect(64,yy-62,952,2);x.fillStyle='#c4ada5';x.font='600 34px Figtree, sans-serif';x.fillText(a,64,yy);x.fillStyle='#f6eddf';x.font='800 52px "Big Shoulders Display", Impact, sans-serif';const tw=x.measureText(b).width;x.fillText(b,1016-tw,yy+4)});
 x.fillStyle='#c4ada5';x.font='600 28px Figtree, sans-serif';x.fillText('Minha cinemateca',64,1860);return c}
 async function openRetro(y){const ys=[...new Set(seen().map(f=>(f.d||'').slice(0,4)).filter(Boolean))].sort().reverse();if(!ys.includes(y))ys.unshift(y);
 sheet(`<h2>Retrospectiva</h2><p class="mu" style="margin:0">Uma imagem no formato de story, pronta para guardar ou postar.</p><div class="fg"><label class="full">Ano<select id="r-y">${ys.map(v=>`<option ${v===y?'selected':''}>${esc(v)}</option>`).join('')}</select></label></div><img class="rprev" id="r-img" alt="Retrospectiva do ano"><div class="acts" style="justify-content:center"><button class="btn pri" id="r-share">Compartilhar</button><button class="btn" id="r-dl">Baixar imagem</button></div>`);
-let blob=null;const draw=async()=>{const c=await makeRetro($('#r-y').value);$('#r-img').src=c.toDataURL('image/png');blob=await new Promise(ok=>c.toBlob(ok,'image/png'))};await draw();
+let blob=null;const draw=async()=>{let c=await makeRetro($('#r-y').value);try{c.toDataURL()}catch(e){c=await makeRetro($('#r-y').value,true)}$('#r-img').src=c.toDataURL('image/png');blob=await new Promise(ok=>c.toBlob(ok,'image/png'))};await draw();
 $('#r-y').onchange=draw;const name=()=>'retrospectiva-'+$('#r-y').value+'.png';
 $('#r-dl').onclick=()=>{if(!blob)return;const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name();document.body.append(a);a.click();a.remove()};
 $('#r-share').onclick=async()=>{if(!blob)return;const file=new File([blob],name(),{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Minha retrospectiva '+$('#r-y').value})}catch(e){}}else $('#r-dl').click()}}
@@ -480,7 +508,12 @@ sheet(`<div class="vw"><div>${poster(f)}</div><div><h2>${esc(f.t)}</h2><p class=
 ${(f.g||[]).length?`<div class="chips wrapc" style="margin-top:14px">${f.g.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>`:''}
 ${f.c?`<blockquote>${esc(f.c)}</blockquote>`:''}${f.sin?`<p class="mu">${esc(f.sin)}</p>`:''}
 ${L.length?`<h3>Conectado a</h3><div class="lks">${L.map(l=>{const g=films.get(l.id);return `<button class="lkc" data-open="${esc(l.id)}">${poster(g)}<span>${esc(g.t)}</span><small style="color:${KC[l.k]||'#fff'}">${esc(KINDS[l.k]||'')}</small></button>`}).join('')}</div>`:''}
-<div class="acts">${f.st==='quero'||!f.st?`<button class="btn pri" data-watch="${esc(id)}">${isS(f)?'Comecei':'Assisti'}</button>`:''}${f.st==='assistindo'&&isS(f)?`<button class="btn pri" data-ep="${esc(id)}">+1 episódio</button>`:''}${f.st==='assistindo'?`<button class="btn" data-done="${esc(id)}">Terminei</button>`:''}${f.estreia&&daysTo(f.estreia)>=0?`<a class="btn" href="${gcal(f)}" target="_blank" rel="noopener">Lembrar no Google Agenda</a>`:''}<button class="btn" data-edit="${esc(id)}">Editar</button><button class="btn" data-fav="${esc(id)}">${f.fav?'Tirar dos favoritos':'Favoritar'}</button></div>`)}
+${okTm(f.tm)?`<div id="wp"></div>`:''}
+<div class="acts">${f.st==='quero'||!f.st?`<button class="btn pri" data-watch="${esc(id)}">${isS(f)?'Comecei':'Assisti'}</button>`:''}${f.st==='assistindo'&&isS(f)?`<button class="btn pri" data-ep="${esc(id)}">+1 episódio</button>`:''}${f.st==='assistindo'?`<button class="btn" data-done="${esc(id)}">Terminei</button>`:''}${f.estreia&&daysTo(f.estreia)>=0?`<a class="btn" href="${gcal(f)}" target="_blank" rel="noopener">Lembrar no Google Agenda</a>`:''}<button class="btn" data-edit="${esc(id)}">Editar</button><button class="btn" data-fav="${esc(id)}">${f.fav?'Tirar dos favoritos':'Favoritar'}</button>${!okTm(f.tm)&&tkey()?`<button class="btn" data-tmfind="${esc(id)}">Buscar cartaz</button>`:''}</div>
+${okTm(f.tm)?`<p class="attr">Dados e cartaz: <a href="https://www.themoviedb.org/${f.tm.tv?'tv':'movie'}/${f.tm.id}" target="_blank" rel="noopener">TMDB</a></p>`:''}`);
+const tm=okTm(f.tm);if(tm&&tkey())tmdb('/'+(tm.tv?'tv':'movie')+'/'+tm.id+'/watch/providers',{}).then(j=>{const b=$('#wp');const br=j&&j.results&&j.results.BR;if(!b||!br)return;
+const g=(a,l)=>(a||[]).length?`<div style="margin-top:8px"><span class="mu small">${l}</span><div class="wp">${a.slice(0,8).map(p=>`<span class="chip">${esc(p.provider_name)}</span>`).join('')}</div></div>`:'';
+b.innerHTML=`<h3>Onde assistir no Brasil</h3>${g(br.flatrate,'Assinatura')}${g(br.free,'Grátis')}${g(br.rent,'Alugar')}${g(br.buy,'Comprar')}<p class="attr" style="margin-top:6px">Fonte: JustWatch, via TMDB</p>`}).catch(()=>{})}
 
 const segH=(k,o,cur)=>o.map(([v,l])=>`<button type="button" class="chip" data-k="${k}" data-v="${v}" aria-pressed="${cur===v}">${l}</button>`).join('');
 function openEdit(id,init){const base=id?films.get(id):null;if(id&&!base)return;
@@ -489,7 +522,9 @@ const others=all().filter(g=>g.id!==f.id).sort((a,b)=>(a.t||'').localeCompare(b.
 sheet(`<h2>${id?'Editar':'Adicionar'}</h2>
 <form id="ef" class="fg" data-st="${f.st}" data-tipo="${f.tipo}" autocomplete="off">
 <div class="full chips wrapc">${segH('tipo',[['filme','Filme'],['serie','Série']],f.tipo)}</div>
-<label class="full">Título<input id="f-t" required value="${esc(f.t||'')}" placeholder="Ex.: Central do Brasil"></label>
+<div class="full" id="f-pv"></div>
+<label class="full">Título<input id="f-t" required value="${esc(f.t||'')}" placeholder="${tkey()?'Digite e escolha na lista':'Ex.: Central do Brasil'}"></label>
+<div class="full" style="margin-top:-6px">${tkey()?'<div id="f-sug"></div>':'<span class="small mu">Para buscar cartaz e sinopse sozinho, conecte o TMDB em Ajustes.</span>'}</div>
 <div class="full chips wrapc">${segH('st',[['visto','Já vi'],['assistindo','Assistindo'],['quero','Quero ver']],f.st)}<span style="width:10px"></span>${segH('onde',[['casa','Em casa'],['cinema','No cinema']],f.onde)}</div>
 <label>Ano<input id="f-y" inputmode="numeric" value="${esc(f.y||'')}"></label>
 <label><span id="f-durl">${f.tipo==='serie'?'Minutos por episódio':'Duração (min)'}</span><input id="f-dur" inputmode="numeric" value="${esc(f.dur||'')}"></label>
@@ -512,11 +547,21 @@ const form=$('#ef');
 const drawTags=()=>{const used=new Set(all().flatMap(g=>g.g||[]));const L=[...new Set([...PRESET,...used,...draft.g])];$('#f-g').innerHTML=L.map(t=>`<button type="button" class="chip" data-gt="${esc(t)}" aria-pressed="${draft.g.includes(t)}">${esc(t)}</button>`).join('')};
 const drawLinks=()=>{$('#f-lk').innerHTML=draft.links.filter(l=>films.has(l.id)).map(l=>`<div class="lk"><i style="background:${KC[l.k]||'#fff'}"></i><span>${esc(films.get(l.id).t)} <span class="mu">· ${esc(KINDS[l.k]||'')}</span></span><button type="button" data-unlink="${esc(l.id)}|${esc(l.k)}" aria-label="Remover ligação">✕</button></div>`).join('')};
 drawTags();drawLinks();
+const drawPv=()=>{$('#f-pv').innerHTML=draft.tm?`<div class="fpv">${poster(draft,'w154')}<div><b>${esc($('#f-t')?$('#f-t').value:draft.t)}</b><div class="mu small">Dados e cartaz do TMDB</div><button type="button" class="btn sm" id="f-untm" style="margin-top:6px">Desfazer ligação</button></div></div>`:''};drawPv();
+const sugBox=$('#f-sug');let sq=0,stt;
+const runSug=async q=>{const my=++sq;if(!sugBox)return;if(q.length<2){sugBox.innerHTML='';return}sugBox.innerHTML='<p class="mu small" style="margin:6px 0">Buscando…</p>';
+try{const L=await tmMulti(q);if(my!==sq||!$('#ef'))return;sugBox.innerHTML=L.length?`<div class="sugl">${L.map((r,i)=>`<button type="button" data-tmi="${i}">${r.img?`<img src="https://image.tmdb.org/t/p/w92${r.img}" alt="" loading="lazy">`:'<span class="ph"></span>'}<span><b>${esc(r.t)}</b><br><span class="mu small">${[r.tv?'Série':'Filme',r.y,r.o&&r.o!==r.t?r.o:''].filter(Boolean).map(esc).join(' · ')}</span></span></button>`).join('')}<button type="button" data-tmx class="small mu" style="justify-content:center;display:flex;grid-template-columns:none">Nenhum desses</button></div>`:'<p class="mu small" style="margin:6px 0">Nada encontrado no TMDB. Pode salvar assim mesmo.</p>';sugBox._L=L}
+catch(e){if(my===sq&&sugBox)sugBox.innerHTML=`<p class="mu small" style="margin:6px 0">${esc(tmErr(e))}</p>`}};
+if(sugBox)$('#f-t').addEventListener('input',e=>{clearTimeout(stt);const q=e.target.value.trim();stt=setTimeout(()=>runSug(q),450)});
+const pickTm=async r=>{sugBox.innerHTML='<p class="mu small" style="margin:6px 0">Trazendo os dados…</p>';try{const d=await tmDetails(r.id,r.tv);if(!$('#ef'))return;
+draft.tipo=r.tv?'serie':'filme';if(draft.tipo==='filme'&&draft.st==='assistindo')draft.st='visto';for(const b of form.querySelectorAll('[data-k]'))b.setAttribute('aria-pressed',draft[b.dataset.k]===b.dataset.v);form.dataset.st=draft.st;form.dataset.tipo=draft.tipo;$('#f-durl').textContent=draft.tipo==='serie'?'Minutos por episódio':'Duração (min)';
+if(d.t)$('#f-t').value=d.t;const setv=(sel,v)=>{if(v&&!$(sel).value.trim())$(sel).value=String(v)};setv('#f-y',d.y);setv('#f-dur',d.dur);setv('#f-dir',d.dir);setv('#f-sin',d.sin);if(d.temps)setv('#f-ts',d.temps);
+for(const g of d.g)if(!draft.g.includes(g))draft.g.push(g);drawTags();draft.tm=d.tm;draft.img=d.img;draft.t=d.t;drawPv();sugBox.innerHTML=''}catch(e){sugBox.innerHTML=`<p class="mu small" style="margin:6px 0">${esc(tmErr(e))}</p>`}};
 const si=$('#f-n');const setN=v=>{draft.n=Math.max(0,Math.min(5,Math.round(v*2)/2));si.querySelector('.st').style.setProperty('--v',draft.n/5*100+'%');si.setAttribute('aria-valuenow',draft.n);$('#f-no').textContent=draft.n?nota(draft.n)+' de 5':'Toque nas estrelas (meia estrela vale)'};
 si.addEventListener('click',e=>{const r=si.querySelector('.st').getBoundingClientRect();const x=Math.max(.01,Math.min(1,(e.clientX-r.left)/r.width));setN(Math.ceil(x*10)/2)});
 si.addEventListener('keydown',e=>{if(['ArrowRight','ArrowUp'].includes(e.key)){setN(num(draft.n)+.5);e.preventDefault()}if(['ArrowLeft','ArrowDown'].includes(e.key)){setN(num(draft.n)-.5);e.preventDefault()}});
 setN(num(f.n));
-form.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k){const kk=k.dataset.k,v=k.dataset.v;draft[kk]=v;if(kk==='tipo'&&v==='filme'&&draft.st==='assistindo')draft.st='visto';
+form.addEventListener('click',e=>{const ti=e.target.closest('[data-tmi]');if(ti){const r=(sugBox._L||[])[+ti.dataset.tmi];if(r)pickTm(r);return}if(e.target.closest('[data-tmx]')){sugBox.innerHTML='';return}if(e.target.closest('#f-untm')){delete draft.tm;delete draft.img;drawPv();return}const k=e.target.closest('[data-k]');if(k){const kk=k.dataset.k,v=k.dataset.v;draft[kk]=v;if(kk==='tipo'&&v==='filme'&&draft.st==='assistindo')draft.st='visto';
 for(const b of form.querySelectorAll('[data-k]'))b.setAttribute('aria-pressed',draft[b.dataset.k]===b.dataset.v);form.dataset.st=draft.st;form.dataset.tipo=draft.tipo;$('#f-durl').textContent=draft.tipo==='serie'?'Minutos por episódio':'Duração (min)';
 if(kk==='st'&&v==='visto'&&!$('#f-d').value)$('#f-d').value=today();return}
 const g=e.target.closest('[data-gt]');if(g){const t=g.dataset.gt;draft.g=draft.g.includes(t)?draft.g.filter(x=>x!==t):[...draft.g,t];g.setAttribute('aria-pressed',draft.g.includes(t));return}
@@ -564,15 +609,34 @@ function openLB(){sheet(`<h2>Importar do Letterboxd</h2><ol><li>No site do Lette
 <div class="fg"><label class="full">Arquivo do Letterboxd<input id="lb-f" type="file" accept=".zip,.csv" multiple></label></div><div id="lb-out"></div>`);
 $('#lb-f').onchange=async e=>{const o=$('#lb-out');o.innerHTML='<p class="mu">Lendo…</p>';try{const r=await readLB([...e.target.files]);if(!r.files.length){o.innerHTML='<p class="err">Não achei os arquivos do Letterboxd. Escolha o .zip que ele gera.</p>';return}
 const v=r.out.filter(f=>f.st==='visto').length,q=r.out.length-v;o.innerHTML=`<p>Encontrei <b>${v}</b> filmes vistos e <b>${q}</b> na watchlist${r.dup?`. ${r.dup} já estavam aqui e ficam como estão`:''}.</p>${r.out.length?`<div class="acts"><button class="btn pri" id="lb-go">Importar ${r.out.length}</button></div>`:''}`;
-if($('#lb-go'))$('#lb-go').onclick=()=>{const now=Date.now();for(const f of r.out){f.up=now;films.set(f.id,f)}changed();close();toast(r.out.length+' filmes importados do Letterboxd.')}}catch(er){o.innerHTML='<p class="err">Não consegui ler esse arquivo.</p>'}}}
+if($('#lb-go'))$('#lb-go').onclick=()=>{const now=Date.now();for(const f of r.out){f.up=now;films.set(f.id,f)}changed();close();toast(r.out.length+' filmes importados do Letterboxd.');if(tkey())tmBatch(r.out.map(f=>f.id))}}catch(er){o.innerHTML='<p class="err">Não consegui ler esse arquivo.</p>'}}}
 
+let batchOn=0;
+async function tmBatch(ids){const my=++batchOn;const L=ids.filter(i=>films.has(i));let ok=0,miss=[],i=0;
+sheet(`<h2>Buscando cartazes</h2><p id="tb-p">0 de ${L.length}</p><div class="track" style="background:#ffffff14"><i id="tb-b" style="width:0%"></i></div><p class="mu small">Pode fechar: a busca continua enquanto o app estiver aberto.</p>`);
+for(const id of L){if(my!==batchOn)return;const f=films.get(id);i++;if(!f||okTm(f.tm))continue;
+try{const R=await tmSearch(f.t,isS(f),f.y);const n=normT(f.t);const r=R.find(x=>normT(x.t)===n||normT(x.o)===n)||R[0];
+if(r){const d=await tmDetails(r.id,r.tv);const g={...films.get(id)};if(g.t){fillFrom(g,d);g.up=Date.now();films.set(id,g);ok++}}else miss.push(f.t)}
+catch(e){if(e.auth||e.net){toast(tmErr(e));break}miss.push(f.t)}
+if($('#tb-p')){$('#tb-p').textContent=i+' de '+L.length;$('#tb-b').style.width=(i/L.length*100)+'%'}
+if(i%15===0)changed();await new Promise(z=>setTimeout(z,90))}
+changed();if(my!==batchOn)return;
+const html=`<h2>Pronto</h2><p><b>${ok}</b> ${ok===1?'título recebeu':'títulos receberam'} cartaz e dados.</p>${miss.length?`<p class="mu">Não achei: ${miss.slice(0,12).map(esc).join(', ')}${miss.length>12?'…':''}. Abra cada um e use “Buscar cartaz” para escolher na lista.</p>`:''}`;
+if(!$('#sheet').hidden&&$('#tb-p'))sheet(html);else toast(ok+' títulos receberam cartaz.')}
 function openSettings(){const y=new Date().getFullYear();const t=lastSync?new Date(lastSync).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';
 sheet(`<h2>Ajustes</h2><div class="fg"><label class="full">Meta de títulos vistos em ${y}<input id="s-goal" type="number" min="0" inputmode="numeric" value="${num(meta.goal)}"></label></div><div class="acts" style="margin-top:10px"><button class="btn pri" id="s-save">Salvar meta</button></div>
 <h3>Sincronização</h3>${GH.token?`<p class="mu">Conectado ao repositório privado <b style="color:var(--ink)">${esc(GH.repo)}</b>, no arquivo cinemateca/filmes.json.${t?' Última sincronização às '+t+'.':''} As mudanças de outros aparelhos chegam a cada 20 segundos.</p><div class="acts" style="margin-top:0"><button class="btn" id="s-link">Conectar outro aparelho</button><button class="btn" id="s-sync">Sincronizar agora</button><button class="btn" id="s-off">Desconectar</button></div>`:`<p class="mu">Os dados estão só neste aparelho.</p><div class="acts" style="margin-top:0"><button class="btn pri" id="s-gh">Conectar ao GitHub</button></div>`}
+<h3>Cartazes e dados (TMDB)</h3>${tkey()?`<p class="mu">Conectado. Ao digitar um título aparecem sugestões com cartaz, e os dados se preenchem sozinhos.</p><div class="acts" style="margin-top:0"><button class="btn pri" id="s-tmall" ${all().filter(f=>!okTm(f.tm)).length?'':'disabled'}>Buscar cartaz para ${all().filter(f=>!okTm(f.tm)).length} sem cartaz</button><button class="btn" id="s-tmoff">Remover chave</button></div>`:`<p class="mu">Cole aqui sua chave do TMDB para o app buscar cartaz, sinopse, ano, direção, duração, gêneros e temporadas pelo título.</p>
+<details class="how"><summary>Como conseguir a chave (grátis, uma vez só)</summary><ol><li>Crie uma conta em <a href="https://www.themoviedb.org/signup" target="_blank" rel="noopener">themoviedb.org/signup</a> e confirme o e-mail.</li><li>Abra <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">themoviedb.org/settings/api</a> e peça uma chave do tipo <b>Developer</b> (desenvolvedor).</li><li>Aceite os termos e preencha: nome <b>Minha cinemateca</b>, uso <b>pessoal</b>, URL <b>${esc(location.origin+location.pathname)}</b>.</li><li>Copie o <b>Token de leitura da API</b> (o longo, começa com eyJ) ou a <b>Chave da API</b> e cole abaixo.</li></ol></details>
+<div class="fg"><label class="full">Chave ou token do TMDB<input id="s-tmk" type="password" autocapitalize="off" spellcheck="false" placeholder="eyJ… ou a chave de 32 letras"></label></div><p class="err" id="s-tmerr" hidden></p><div class="acts" style="margin-top:10px"><button class="btn pri" id="s-tmsave">Salvar chave</button></div>`}
 <h3>Importar do Letterboxd</h3><p class="mu">Traz seus filmes vistos, notas, resenhas, tags, curtidas e watchlist.</p><div class="acts" style="margin-top:0"><button class="btn" id="s-lb">Importar do Letterboxd</button></div>
 <h3>Lembretes de estreias</h3><p class="mu">Coloque a data de estreia (ou de nova temporada) nos títulos da fila. Cada um ganha o botão “+ Agenda”, e dá pra mandar todos de uma vez para o Google Agenda.</p><div class="acts" style="margin-top:0"><button class="btn" id="s-ics" ${upcoming().length?'':'disabled'}>Lembretes de ${upcoming().length} ${upcoming().length===1?'estreia':'estreias'}</button></div>
 <h3>Cópia de segurança</h3><div class="acts" style="margin-top:0"><button class="btn" id="s-copy">Copiar meus dados</button><button class="btn" id="s-file">Baixar arquivo</button></div>
-<div class="fg"><label class="full">Restaurar ou trazer da versão do Claude<textarea id="s-imp" rows="3" placeholder="Cole aqui a cópia"></textarea></label></div><div class="acts" style="margin-top:10px"><button class="btn" id="s-impb">Importar cópia</button></div>`);
+<div class="fg"><label class="full">Restaurar ou trazer da versão do Claude<textarea id="s-imp" rows="3" placeholder="Cole aqui a cópia"></textarea></label></div><div class="acts" style="margin-top:10px"><button class="btn" id="s-impb">Importar cópia</button></div><p class="attr">Este app usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</p>`);
+if($('#s-tmsave'))$('#s-tmsave').onclick=async()=>{const k=$('#s-tmk').value.trim();const er=$('#s-tmerr');if(!k){$('#s-tmk').focus();return}const old=meta.tmdb;meta={...meta,tmdb:k};const b=$('#s-tmsave');b.disabled=true;b.textContent='Conferindo…';
+try{await tmdb('/configuration');saveMeta();openSettings();toast('TMDB conectado.')}catch(e){meta={...meta,tmdb:old};er.textContent=e.auth?'O TMDB recusou essa chave. Confira se copiou inteira.':tmErr(e);er.hidden=false;b.disabled=false;b.textContent='Salvar chave'}};
+if($('#s-tmoff'))$('#s-tmoff').onclick=()=>{meta={...meta,tmdb:''};saveMeta();openSettings()};
+if($('#s-tmall'))$('#s-tmall').onclick=()=>tmBatch(all().filter(f=>!okTm(f.tm)).map(f=>f.id));
 $('#s-save').onclick=()=>{meta={...meta,goal:Math.max(0,parseInt($('#s-goal').value,10)||0)};saveMeta();close();toast('Meta salva.')};
 if($('#s-link'))$('#s-link').onclick=linkSheet;if($('#s-sync'))$('#s-sync').onclick=()=>{sync();toast('Sincronizando…')};if($('#s-off'))$('#s-off').onclick=()=>{GH={repo:'',token:''};try{localStorage.removeItem(GHK)}catch(e){}setSync('local');close();toast('Desconectado. Os dados continuam neste aparelho.')};
 if($('#s-gh'))$('#s-gh').onclick=()=>ghForm();$('#s-lb').onclick=openLB;$('#s-ics').onclick=icsAll;
@@ -580,8 +644,8 @@ const txt=()=>JSON.stringify({app:'cinemateca',films:all(),meta});
 $('#s-copy').onclick=async()=>{try{await navigator.clipboard.writeText(txt());toast('Copiado.')}catch(e){$('#s-imp').value=txt();$('#s-imp').select();toast('Selecionei o texto: copie manualmente.')}};
 $('#s-file').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt()],{type:'application/json'}));a.download='cinemateca-'+today()+'.json';document.body.append(a);a.click();a.remove()};
 $('#s-impb').onclick=()=>{let o;try{o=JSON.parse($('#s-imp').value)}catch(e){toast('Esse texto não é uma cópia válida.');return}const L=Array.isArray(o)?o:(o&&o.films)?(Array.isArray(o.films)?o.films:Object.entries(o.films).map(([id,f])=>({...f,id}))):[];let n=0;
-const ok=['t','y','dir','dur','g','st','onde','plat','d','n','c','fav','rev','links','pri','estreia','com','sin','ts','tipo','temps','epv','tAt','epAt'];const now=Date.now();
-for(const x of L){if(!x||typeof x.t!=='string')continue;const f={};for(const k of ok)if(x[k]!==undefined)f[k]=x[k];f.id=/^[\w-]{1,60}$/.test(x.id||'')?x.id:uid();f.g=Array.isArray(f.g)?f.g.filter(t=>typeof t==='string'):[];f.links=Array.isArray(f.links)?f.links.filter(l=>l&&typeof l.id==='string'&&KINDS[l.k]):[];f.n=num(f.n);f.st=['visto','assistindo'].includes(f.st)?f.st:'quero';f.tipo=f.tipo==='serie'?'serie':'filme';f.up=now;films.set(f.id,f);n++}
+const ok=['t','y','dir','dur','g','st','onde','plat','d','n','c','fav','rev','links','pri','estreia','com','sin','ts','tipo','temps','epv','tAt','epAt','img','tm'];const now=Date.now();
+for(const x of L){if(!x||typeof x.t!=='string')continue;const f={};for(const k of ok)if(x[k]!==undefined)f[k]=x[k];f.id=/^[\w-]{1,60}$/.test(x.id||'')?x.id:uid();f.g=Array.isArray(f.g)?f.g.filter(t=>typeof t==='string'):[];f.links=Array.isArray(f.links)?f.links.filter(l=>l&&typeof l.id==='string'&&KINDS[l.k]):[];f.n=num(f.n);f.st=['visto','assistindo'].includes(f.st)?f.st:'quero';f.tipo=f.tipo==='serie'?'serie':'filme';f.img=IMG(f.img)||undefined;f.tm=okTm(f.tm);f.up=now;films.set(f.id,f);n++}
 if(o&&o.meta&&num(o.meta.goal))meta={...meta,goal:num(o.meta.goal),up:now};changed();close();toast(n+' títulos importados.')}}
 
 // ---------- eventos ----------
@@ -592,6 +656,7 @@ if(el=t.closest('[data-new]')){openEdit(null,newInit());return}
 if(el=t.closest('[data-watch]')){const f=films.get(el.dataset.watch);if(f&&isS(f)){saveFilm({...f,st:'assistindo',tAt:num(f.tAt)||1,epAt:num(f.epAt)||1,epv:Math.max(1,num(f.epv))});close();location.hash='estante';toast('“'+f.t+'” está em Assistindo agora.')}else openEdit(el.dataset.watch,{st:'visto',d:today()});return}
 if(el=t.closest('[data-ep]')){const f={...films.get(el.dataset.ep)};f.tAt=num(f.tAt)||1;f.epAt=num(f.epAt)+1;f.epv=num(f.epv)+1;saveFilm(f);if(!$('#sheet').hidden)openView(f.id);toast(f.t+': '+epTxt(f));return}
 if(el=t.closest('[data-done]')){openEdit(el.dataset.done,{st:'visto',d:today()});return}
+if(el=t.closest('[data-tmfind]')){const i=el.dataset.tmfind;openEdit(i);const q=($('#f-t')||{}).value||'';$('#f-t').dispatchEvent(new Event('input'));return}
 if(el=t.closest('[data-edit]')){openEdit(el.dataset.edit);return}
 if(el=t.closest('[data-fav]')){const f={...films.get(el.dataset.fav)};f.fav=!f.fav;saveFilm(f);openView(f.id);return}
 if(el=t.closest('[data-open]')){if(!$('#ef'))openView(el.dataset.open);return}
