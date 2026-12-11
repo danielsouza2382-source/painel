@@ -210,28 +210,6 @@ body[data-v=javi] #v-javi .vh h2{font-size:32px}
 </div>
 </section>
 
-<section id="v-conexoes" class="view" hidden>
-<style>
-.gbox{background:radial-gradient(ellipse at 50% 40%,#2c141b,#150a0d 75%);border:1px solid var(--ln);border-radius:16px;overflow:hidden}
-#graph{display:block;width:100%}
-#graph g[data-open]{cursor:pointer}
-#graph text{font:600 12px Figtree,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#150a0d;stroke-width:4px}
-#graph .el{font-size:11px;font-weight:400}
-.comp{padding:12px 0;border-bottom:1px solid var(--ln)}
-.comp b{font-family:var(--hd);font-size:20px;color:var(--gold);margin-right:8px}
-.sgr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln)}
-.sec h3{font-size:26px;margin:28px 0 6px}
-</style>
-<div class="wrap">
-  <div class="vh"><h2>Conexões</h2><span class="mu small" id="gcount"></span></div>
-  <div class="gbox"><svg id="graph" role="img" aria-label="Mapa de filmes e séries conectados"></svg>
-    <div id="g-empty" class="empty" hidden><h3>Nenhuma ligação ainda</h3><p class="mu" style="max-width:46ch;margin:0 16px 20px">Abra um título, toque em Editar e, em Conexões, ligue ele a outro: sequência, mesmo diretor, mesmo universo ou só “me lembrou”. O mapa se monta aqui.</p></div>
-  </div>
-  <div class="sec" id="comps"></div>
-  <div class="sec" id="gsug"></div>
-</div>
-</section>
-
 <section id="v-numeros" class="view" hidden>
 <style>
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
@@ -266,7 +244,7 @@ body[data-v=javi] #v-javi .vh h2{font-size:32px}
 </main>
 
 <style>
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:#1d0c11f2;backdrop-filter:blur(10px);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#1d0c11f2;backdrop-filter:blur(10px);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px)}
 .tabs a{display:grid;justify-items:center;gap:2px;padding:9px 0 10px;color:var(--mu);text-decoration:none;font-size:12px;min-height:56px;white-space:nowrap}
 @media(min-width:600px){.tabs a{font-size:13px}}
 .tabs a[aria-current=page]{color:var(--gold)}
@@ -316,7 +294,6 @@ blockquote{margin:18px 0;padding:14px 16px;border-left:3px solid var(--gold);bac
   <a href="#fila"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 0 0 4v6h18v-6a2 2 0 0 0 0-4V5H3z"/><path d="M9 5v14" stroke-dasharray="2 2"/></svg>Quero ver</a>
   <a href="#descobrir"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Descobrir</a>
   <a href="#javi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="13" height="18" rx="2"/><path d="M8 12l2.5 2.5L15 9"/><path d="M20 6v14"/></svg>Já vi?</a>
-  <a href="#conexoes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="10" cy="18" r="2.5"/><path d="M8.3 7l7.3.7M7.2 8.2l2 7.5M12 16.6l4.6-6.6"/></svg>Conexões</a>
   <a href="#numeros"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Números</a>
 </nav>
 <div class="ov" id="sheet" hidden><div class="panel" tabindex="-1" role="dialog" aria-modal="true"><button class="x" data-close aria-label="Fechar">✕</button><div id="sb"></div></div></div>
@@ -451,11 +428,11 @@ const loaded={};
 function loadScript(src){return loaded[src]=loaded[src]||new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete loaded[src];no(new Error('load'))};document.head.append(s)})}
 
 // ---------- telas ----------
-const VIEWS=['estante','fila','descobrir','javi','conexoes','numeros'];
+const VIEWS=['estante','fila','descobrir','javi','numeros'];
 const view=()=>{const h=location.hash.slice(1);return VIEWS.includes(h)?h:'estante'};
 function render(){const v=view();document.body.dataset.v=v;for(const s of $$('.view'))s.hidden=s.id!=='v-'+v;for(const a of $$('.tabs a'))a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false');
 for(const b of $$('[data-tipo-bar]')){const h=[['all','Tudo'],['filme','Filmes'],['serie','Séries']].map(([k,l])=>`<button class="chip" data-tipo="${k}" aria-pressed="${S.tipo===k}">${l}</button>`).join('');if(b._h!==h){b.innerHTML=h;b._h=h}}
-AL=null;renderMarq();if(v==='estante')renderShelf();else if(v==='fila')renderQueue();else if(v==='descobrir')renderDiscover();else if(v==='javi')renderQuiz();else if(v==='conexoes')renderGraph();else renderNums()}
+AL=null;renderMarq();if(v==='estante')renderShelf();else if(v==='fila')renderQueue();else if(v==='descobrir')renderDiscover();else if(v==='javi')renderQuiz();else renderNums()}
 function renderMarq(){const s=seen(),y=String(new Date().getFullYear());const yr=s.filter(f=>(f.d||'').startsWith(y)).length;
 $('#m-seen').textContent=s.length;$('#m-on').textContent=watching().length;$('#m-want').textContent=want().length;$('#m-year').textContent=meta.goal?yr+'/'+num(meta.goal):yr;$('#m-yl').textContent=meta.goal?'meta de '+y:'vistos em '+y}
 function emptyRoom(title,text){return `<div class="empty" style="grid-column:1/-1"><div class="screen"></div><div class="seats"></div><h3>${title}</h3><p class="mu" style="max-width:44ch;margin:0">${text}</p><button class="btn pri" data-new>Adicionar</button></div>`}
@@ -493,26 +470,7 @@ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cinemateca//PT-BR','CALSCA
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='estreias-cinemateca.ics';document.body.append(a);a.click();a.remove();
 sheet(`<h2>Arquivo de lembretes baixado</h2><p>Baixei <b>estreias-cinemateca.ics</b> com ${U.length} ${U.length>1?'datas':'data'}, cada uma com aviso na véspera.</p><ol><li>No computador, abra <a href="https://calendar.google.com/calendar/u/0/r/settings/export" target="_blank" rel="noopener">Google Agenda › Configurações › Importar</a>.</li><li>Escolha o arquivo e clique em Importar.</li></ol><p class="mu small">No celular, também dá pra tocar em “+ Agenda” em cada título da fila, um de cada vez.</p>`)}
 
-let gw=0;
-function renderGraph(){const svg=$('#graph');const ids=new Set(),E=[];
-const seenE=new Set();for(const f of all())for(const l of linksOf(f.id))if(l.id!==f.id){const key=[f.id,l.id].sort().join('|')+l.k;if(!seenE.has(key)){seenE.add(key);E.push({a:f.id,b:l.id,k:l.k,key,auto:!!l.auto});ids.add(f.id);ids.add(l.id)}}
-$('#gcount').textContent=ids.size?ids.size+' títulos ligados':'';$('#g-empty').hidden=!!ids.size;svg.style.display=ids.size?'block':'none';
-const W=$('.gbox').clientWidth||600;gw=W;const H=Math.round(Math.max(380,Math.min(620,W*.72)));
-if(ids.size){svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
-const N=[...ids].map(id=>{const h=hash(id);return {id,x:W/2+((h%1000)/1000-.5)*W*.7,y:H/2+(((h>>10)%1000)/1000-.5)*H*.7,vx:0,vy:0}});const ix=new Map(N.map((n,i)=>[n.id,i]));
-for(let it=0;it<320;it++){for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j];let dx=a.x-b.x,dy=a.y-b.y;const d2=dx*dx+dy*dy+.01,d=Math.sqrt(d2),f=Math.min(30,3200/d2);dx/=d;dy/=d;a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f}
-for(const e of E){const a=N[ix.get(e.a)],b=N[ix.get(e.b)];const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,f=(d-120)*.03;a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f}
-for(const n of N){n.vx+=(W/2-n.x)*.005;n.vy+=(H/2-n.y)*.005;n.x+=n.vx*.5;n.y+=n.vy*.5;n.vx*=.6;n.vy*=.6;n.x=Math.max(60,Math.min(W-60,n.x));n.y=Math.max(30,Math.min(H-34,n.y))}}
-const lab=E.length<=30;
-svg.innerHTML=E.map(e=>{const a=N[ix.get(e.a)],b=N[ix.get(e.b)],c=KC[e.k]||'#fff';return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${c}" stroke-width="${e.auto?2:2.5}" stroke-opacity="${e.auto?.6:.85}"${e.auto?' stroke-dasharray="6 4"':''}/>`+(lab?`<text class="el" x="${(a.x+b.x)/2}" y="${(a.y+b.y)/2}" text-anchor="middle" style="fill:${c}">${esc((KINDS[e.k]||'').split(' /')[0].toLowerCase())}</text>`:'')}).join('')+
-N.map(n=>{const f=films.get(n.id);const h=hash((f.t||'?')+(f.y||''))%360;const t=(f.t||'').length>20?f.t.slice(0,19)+'…':f.t;return `<g data-open="${esc(n.id)}" tabindex="0" role="button" aria-label="${esc(f.t)}">${isS(f)?`<rect x="${n.x-15}" y="${n.y-15}" width="30" height="30" rx="7"`:`<circle cx="${n.x}" cy="${n.y}" r="15"`} fill="hsl(${h} 60% 42%)" stroke="${f.fav?'#ffc94d':'#f6eddf'}" stroke-width="${f.fav?3:1.5}"/><text x="${n.x}" y="${n.y+31}" text-anchor="middle">${esc(t)}</text></g>`}).join('')}
-const par={};const fd=x=>par[x]===undefined||par[x]===x?(par[x]=x):(par[x]=fd(par[x]));for(const e of E)par[fd(e.a)]=fd(e.b);const C={};for(const id of ids)(C[fd(id)]=C[fd(id)]||[]).push(id);
-const cl=Object.values(C).sort((a,b)=>b.length-a.length);
-H('#comps').innerHTML=cl.length?'<h3>Constelações</h3><p class="mu small" style="margin:0">Grupos de títulos ligados entre si. Círculo é filme, quadrado é série; linha tracejada é ligação automática.</p>'+cl.map(c=>`<div class="comp"><b>${c.length}</b>${c.map(id=>esc(films.get(id).t)).join(' · ')}</div>`).join(''):'';
-const by={};for(const f of all())if(f.dir&&f.st!=='quero'){const k=f.dir.trim().toLowerCase();(by[k]=by[k]||[]).push(f)}
-const sg=[];for(const a2 of Object.values(by))for(let i=0;i<a2.length;i++)for(let j=i+1;j<a2.length;j++)if(!linksOf(a2[i].id).some(l=>l.id===a2[j].id))sg.push([a2[i],a2[j]]);
-H('#gsug').innerHTML=sg.length?'<h3>Ligações que faltam</h3>'+sg.slice(0,8).map(([a,b])=>`<div class="sgr"><span>${esc(a.t)} ↔ ${esc(b.t)}</span><button class="btn" data-link="${esc(a.id)}|${esc(b.id)}">Ligar</button><span class="mu small">Mesmo diretor: ${esc(a.dir)}</span></div>`).join(''):''}
-const ro=new ResizeObserver(()=>{if(view()==='conexoes'){const w=$('.gbox').clientWidth;if(Math.abs(w-gw)>4)renderGraph()}});ro.observe($('.gbox'));
+
 
 function bars(rows){const max=Math.max(1,...rows.map(r=>r[1]));return rows.map(([l,n,x])=>`<div class="br"><span class="bl">${esc(l)}</span><span class="bt"><i style="width:${n/max*100}%"></i></span><b>${n}</b>${x||''}</div>`).join('')}
 const minsOf=f=>isS(f)?num(f.dur)*num(f.epv):num(f.dur)*(1+num(f.rev));
