@@ -53,8 +53,8 @@ a{color:var(--rib)}
 <style>
 #intro{position:fixed;inset:0;z-index:100;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#2c1e13,#120c08 70%);display:grid;place-items:center;perspective:1600px;animation:inOut .4s ease 2.75s forwards;cursor:pointer;--sc:4}
 #intro .lamp{position:absolute;inset:0;background:radial-gradient(ellipse 55% 40% at 50% 50%,#ffd99a38,transparent 70%);pointer-events:none}
-#intro .bk{--w:min(38vw,210px);--s0:1;position:absolute;left:50%;top:50%;width:var(--w);height:calc(var(--w)*1.5);margin:calc(var(--w)*-.75) 0 0 calc(var(--w)*-.5);transform-style:preserve-3d;transform-origin:50% 50%;opacity:0;transform:translateY(24px) rotateX(16deg) scale(calc(var(--s0)*.85));animation:bkIn .55s cubic-bezier(.2,.8,.2,1) .1s forwards,bkSlide .95s cubic-bezier(.6,0,.3,1) .65s forwards,bkGrow 1.35s cubic-bezier(.65,0,.35,1) 1.6s forwards}
-#intro .pp{position:absolute;inset:0;border-radius:2px 6px 6px 2px;background:linear-gradient(90deg,#d6c29d,#f3e7cf 7%,#fbf3e2 60%,#efe1c4);box-shadow:calc(var(--w)*.015) calc(var(--w)*.015) 0 #e6d6b5,calc(var(--w)*.03) calc(var(--w)*.03) 0 #d6c39d,0 calc(var(--w)*.13) calc(var(--w)*.25) #000c}
+#intro .bk{--w:min(38vw,210px);--s0:1;position:absolute;left:50%;top:50%;width:var(--w);height:calc(var(--w)*1.5);margin:calc(var(--w)*-.75) 0 0 calc(var(--w)*-.5);transform-style:preserve-3d;transform-origin:50% 50%;opacity:0;will-change:transform,opacity;animation:bkIn .55s cubic-bezier(.2,.8,.2,1) .1s forwards,bkSlide .95s cubic-bezier(.6,0,.3,1) .65s forwards,bkGrow 1.35s cubic-bezier(.65,0,.35,1) 1.6s forwards}
+#intro .pp{position:absolute;inset:0;border-radius:2px 6px 6px 2px;background:linear-gradient(90deg,#d6c29d,#f3e7cf 7%,#fbf3e2 60%,#efe1c4);box-shadow:calc(var(--w)*.015) calc(var(--w)*.015) 0 #e6d6b5,calc(var(--w)*.03) calc(var(--w)*.03) 0 #d6c39d,0 calc(var(--w)*.06) calc(var(--w)*.1) #0009}
 #intro .tx{position:absolute;inset:9% 11% 8% 12%;overflow:hidden;font:calc(var(--w)*.031)/1.45 Georgia,"Times New Roman",serif;color:#3a2a1a;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 #intro .tx p{margin:0;text-indent:1.4em}
 #intro .tx h6,#intro .tx h5{margin:0;text-align:center;font-weight:400}
@@ -62,15 +62,12 @@ a{color:var(--rib)}
 #intro .tx h5{font-size:1.5em;margin:.4em 0 1.4em;font-family:var(--hd)}
 #intro .pn{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:.85em;color:#8a7455}
 #intro .bkc .tx{inset:9% 12% 8% 11%}
-#intro .cov{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;animation:turn 1s cubic-bezier(.6,0,.3,1) .65s forwards}
+#intro .cov{position:absolute;inset:0;transform-origin:left center;will-change:transform;transform-style:preserve-3d;animation:turn 1s cubic-bezier(.6,0,.3,1) .65s forwards}
 #intro .cov i{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:3px 8px 8px 3px}
 #intro .fr{font-size:calc(var(--w)*.15)!important;background:linear-gradient(160deg,#2f6f66,#17423c);box-shadow:inset calc(var(--w)*.05) 0 0 #0000004d,inset calc(var(--w)*.06) 0 0 #ffffff14;display:grid;place-content:center;text-align:center;font:clamp(20px,5.2vw,30px)/1.05 var(--hd);color:#f0bd5c;text-shadow:0 1px 0 #0006}
 #intro .fr::before{content:"";position:absolute;inset:calc(var(--w)*.05) calc(var(--w)*.05) calc(var(--w)*.05) calc(var(--w)*.09);border:calc(var(--w)*.008) solid #f0bd5c99;border-radius:3px}
 #intro .fr b{font-weight:400;display:block;margin-top:10px;font-size:26px}
 #intro .bkc{transform:rotateY(180deg);background:linear-gradient(270deg,#d6c29d,#f3e7cf 7%,#fbf3e2 60%,#efe1c4);border-radius:6px 2px 2px 6px!important}
-@keyframes bkIn{to{opacity:1;transform:translateY(0) rotateX(16deg) scale(calc(var(--s0)*.9))}}
-@keyframes bkSlide{from{opacity:1;transform:translateY(0) rotateX(16deg) scale(calc(var(--s0)*.9))}to{opacity:1;transform:translateX(calc(50% * var(--s0) * .95)) rotateX(8deg) scale(calc(var(--s0)*.95))}}
-@keyframes bkGrow{from{opacity:1;transform:translateX(calc(50% * var(--s0) * .95)) rotateX(8deg) scale(calc(var(--s0)*.95))}to{opacity:1;transform:translateX(50%) rotateX(0) scale(1)}}
 @keyframes turn{to{transform:rotateY(-179deg)}}
 @keyframes fadeIn{to{opacity:1}}
 @keyframes rise{to{opacity:1;transform:none}}
@@ -83,7 +80,9 @@ a{color:var(--rib)}
   <div class="pp"><div class="tx"><h6>Capítulo primeiro</h6><h5>Do título</h5><p>Uma noite destas, vindo da cidade para o Engenho Novo, encontrei no trem da Central um rapaz aqui do bairro, que eu conheço de vista e de chapéu. Cumprimentou-me, sentou-se ao pé de mim, falou da lua e dos ministros, e acabou recitando-me versos. A viagem era curta, e os versos pode ser que não fossem inteiramente maus. Sucedeu, porém, que, como eu estava cansado, fechei os olhos três ou quatro vezes; tanto bastou para que ele interrompesse a leitura e metesse os versos no bolso.</p><p>— Continue, disse eu acordando.</p><p>— Já acabei, murmurou ele.</p><p>— São muito bonitos.</p><p>Vi-lhe fazer um gesto para tirá-los outra vez do bolso, mas não passou do gesto; estava amuado. No dia seguinte entrou a dizer de mim nomes feios, e acabou alcunhando-me Dom Casmurro. Os vizinhos, que não gostam dos meus hábitos reclusos e calados, deram curso à alcunha, que afinal pegou.</p><span class="pn">1</span></div></div>
   <div class="cov"><i class="fr">Minha<br>biblioteca</i><i class="bkc"><span class="tx"><p>Não consultes dicionários. Casmurro não está aqui no sentido que eles lhe dão, mas no que lhe pôs o vulgo de homem calado e metido consigo. Dom veio por ironia, para atribuir-me fumos de fidalgo. Tudo por estar cochilando! Também não achei melhor título para a minha narração; se não tiver outro daqui até ao fim do livro, vai este mesmo. O meu poeta do trem ficará sabendo que não lhe guardo rancor. E com pequeno esforço, sendo o título seu, poderá cuidar que a obra é sua. Há livros que apenas terão isso dos seus autores; alguns nem tanto.</p><p>Não consultes dicionários. Casmurro não está aqui no sentido que eles lhe dão, mas no que lhe pôs o vulgo de homem calado e metido consigo. Dom veio por ironia, para atribuir-me fumos de fidalgo. Tudo por estar cochilando! Também não achei melhor título para a minha narração; se não tiver outro daqui até ao fim do livro, vai este mesmo. O meu poeta do trem ficará sabendo que não lhe guardo rancor. E com pequeno esforço, sendo o título seu, poderá cuidar que a obra é sua. Há livros que apenas terão isso dos seus autores; alguns nem tanto.</p><span class="pn">ii</span></span></i></div>
 </div>
-<script>{const it=document.getElementById('intro'),bk=it.querySelector('.bk');const w0=Math.min(innerWidth*.38,210),sc=Math.max(innerWidth/(2*w0),innerHeight/(1.5*w0))*1.7;bk.style.setProperty('--w',(w0*sc).toFixed(1)+'px');bk.style.setProperty('--s0',(1/sc).toFixed(5))}</script>
+<script>{const it=document.getElementById('intro'),bk=it.querySelector('.bk');const w0=Math.min(innerWidth*.38,210),sc=Math.max(innerWidth/(2*w0),innerHeight/(1.5*w0))*1.12,W=w0*sc,s0=1/sc,f=n=>n.toFixed(4);
+bk.style.setProperty('--w',W.toFixed(1)+'px');const tx=W/2*s0*.95;const st=document.createElement('style');
+st.textContent=`#intro .bk{transform:translateY(24px) scale(${f(s0*.85)})}@keyframes bkIn{to{opacity:1;transform:translateY(0) scale(${f(s0*.9)})}}@keyframes bkSlide{from{opacity:1;transform:translateX(0) scale(${f(s0*.9)})}to{opacity:1;transform:translateX(${tx.toFixed(1)}px) scale(${f(s0*.95)})}}@keyframes bkGrow{from{opacity:1;transform:translateX(${tx.toFixed(1)}px) scale(${f(s0*.95)})}to{opacity:1;transform:translateX(${(W/2).toFixed(1)}px) scale(1)}}`;it.append(st)}</script>
 </div>
 </div>
 
@@ -774,7 +773,7 @@ const end=()=>{if(!it.isConnected)return;it.style.transition='opacity .25s';it.s
 loadLocal();
 if(location.hash.startsWith('#conectar=')){const raw=location.hash.slice(10);history.replaceState(null,'',location.pathname+location.search+'#estante');render();let o=null;try{o=JSON.parse(ub64(raw))}catch(e){}
 if(o&&o.r&&o.t){sheet('<h2>Conectando…</h2><p class="mu">Ligando este aparelho à sua biblioteca.</p>');connect(o.r,o.t).then(()=>{close();toast('Conectado! Sincronizando…');sync()}).catch(er=>ghForm(er.message))}else toast('Link de conexão inválido.')}
-else{render();if(GH.token)sync();else{setSync('local');setTimeout(trAll,3000);if(!books.size)ghForm()}}
+else{render();const go=()=>{if(GH.token)sync();else{setSync('local');setTimeout(trAll,1500);if(!books.size)ghForm()}};if($('#intro'))setTimeout(go,3300);else go()}
 setInterval(()=>{if(!document.hidden&&GH.token)sync()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&GH.token)sync()});
 addEventListener('online',()=>{if(GH.token)sync()});
