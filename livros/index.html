@@ -97,7 +97,7 @@ st.textContent=`#intro .bk{transform:translateY(24px) scale(${f(s0*.85)})}@keyfr
 .sync{min-height:34px;padding:0 10px;border-radius:99px;border:1px solid #ffffff38;background:#0000004d;font-size:13px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .sync i{width:8px;height:8px;border-radius:50%;background:#8a8a8a}
 .sync[data-s=ok] i{background:#7ee0a0}.sync[data-s=sync] i{background:var(--gold)}.sync[data-s=err] i,.sync[data-s=auth] i{background:#ff5d6e}.sync[data-s=off] i{background:#c2ad95}
-.shelf{grid-column:1/-1;display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:18px;overflow:hidden;padding:0 4px}
+.shelf{grid-column:1/-1;display:flex;align-items:flex-end;gap:3px;height:140px;margin-top:18px;overflow:hidden;padding:0 4px}
 .sp{all:unset;cursor:pointer;flex:none;border-radius:3px 3px 1px 1px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:inset -3px 0 0 #0000004d,inset 2px 0 0 #ffffff1a;writing-mode:vertical-rl;transform:rotate(180deg);font:13px/1 var(--hd);color:#fbf3e2;padding:8px 0;text-overflow:ellipsis;white-space:nowrap}
 .sp::after{content:"";position:absolute;left:0;right:0;top:12%;height:5px;border-block:1px solid #f0bd5c88}
 .sp.lean{transform:rotate(172deg);transform-origin:bottom left;margin-left:10px}
@@ -382,7 +382,7 @@ return {ol:/^\/works\/OL\d+W$/.test(d.key)?d.key:undefined,t:str(d.title,200),a:
 async function gb(q,extra){const p=new URLSearchParams({q,maxResults:'12',printType:'books',...(extra||{})});const r=await fetch('https://www.googleapis.com/books/v1/volumes?'+p);if(!r.ok)throw new Error('gb '+r.status);const j=await r.json();return (j.items||[]).map(mapGB).filter(Boolean)}
 async function ol(params){const p=new URLSearchParams({fields:'key,title,author_name,first_publish_year,cover_i,number_of_pages_median,subject',limit:'30',lang:'pt',...params});let r=await fetch('https://openlibrary.org/search.json?'+p);
 if(!r.ok&&p.has('sort')){p.delete('sort');r=await fetch('https://openlibrary.org/search.json?'+p)}if(!r.ok)throw new Error('ol '+r.status);const j=await r.json();return (j.docs||[]).map(mapOL).filter(Boolean)}
-async function findBooks(q){let L=[];try{L=await gb(q,{langRestrict:'pt'});if(L.length<4){const M=await gb(q);for(const x of M)if(!L.some(y=>y.gb===x.gb))L.push(x)}}catch(e){}
+async function findBooks(q){let L=[];try{L=await gb(q,{langRestrict:'pt',maxResults:'20'});if(L.length<4){const M=await gb(q);for(const x of M)if(!L.some(y=>y.gb===x.gb))L.push(x)}const sc=x=>(isBR(x.isbn)?4:0)+(x.lang==='pt'&&!isPTPT(x.isbn)&&!PTPUB.test(x.ed||'')?2:0)-(isPTPT(x.isbn)||PTPUB.test(x.ed||'')?3:0)+(x.img?1:0);L=L.map((x,i)=>[sc(x),i,x]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).map(z=>z[2])}catch(e){}
 if(!L.length){try{L=await toPT(await ol({q,limit:'10'}),true)}catch(e){throw new Error('net')}}
 return L.slice(0,12)}
 async function olDesc(key){const r=await fetch('https://openlibrary.org'+key+'.json');if(!r.ok)return '';const j=await r.json();const d=j&&j.description;return str(typeof d==='string'?d:d&&d.value,700).replace(/\s*\(\[source\].*$/i,'').replace(/-{3,}.*$/,'')}
@@ -393,19 +393,28 @@ try{const r=await fetch('https://translate.googleapis.com/translate_a/single?cli
 if(!out)try{const r=await fetch('https://lingva.ml/api/v1/auto/pt/'+encodeURIComponent(text.slice(0,1500)));if(r.ok){const j=await r.json();if(j&&typeof j.translation==='string')out=j.translation}}catch(e){}
 if(!out)try{const parts=text.slice(0,1400).match(/[^.!?]+[.!?]*\s*/g)||[text];let buf='',ch=[];for(const p of parts){if((buf+p).length>450){ch.push(buf);buf=''}buf+=p}if(buf)ch.push(buf);const res=[];for(const c of ch){const r=await fetch('https://api.mymemory.translated.net/get?langpair=en|pt-BR&q='+encodeURIComponent(c.trim()));const j=await r.json();const t=j&&j.responseData&&j.responseData.translatedText;if(typeof t!=='string'||/MYMEMORY WARNING|QUERY LENGTH/i.test(t))throw new Error('mm');res.push(t)}out=res.join(' ')}catch(e){out=''}
 out=str(out,1200);if(out){TRC.set(text,out);return out}return text}
-let PTC={};try{PTC=JSON.parse(localStorage.getItem('biblioteca-pt-v2')||'{}')||{}}catch(e){}
-const savePTC=()=>{try{const k=Object.keys(PTC);if(k.length>3000)for(const x of k.slice(0,k.length-3000))delete PTC[x];localStorage.setItem('biblioteca-pt-v2',JSON.stringify(PTC))}catch(e){}};
-// edição em português: primeiro pelas edições da obra no Open Library, depois pelo Google Livros
+let PTC={};try{PTC=JSON.parse(localStorage.getItem('biblioteca-pt-v3')||'{}')||{}}catch(e){}
+const savePTC=()=>{try{const k=Object.keys(PTC);if(k.length>3000)for(const x of k.slice(0,k.length-3000))delete PTC[x];localStorage.setItem('biblioteca-pt-v3',JSON.stringify(PTC))}catch(e){}};
+// edição brasileira: ISBN 978-85/978-65 é do Brasil; 978-972/978-989 é de Portugal
+const isbnOf=v=>String(v||'').replace(/[^0-9X]/gi,'');
+const isBR=i=>/^(978(85|65)|85)/.test(isbnOf(i));
+const isPTPT=i=>/^(978(972|989)|972|989)/.test(isbnOf(i));
+const PTPUB=/presen[cç]a|bertrand|porto editora|\basa\b|leya|gailivro|sa[ií]da de emerg|europa-am[eé]rica|quixote|rel[oó]gio d.[aá]gua|editorial not[ií]cias|casa das letras|livros do brasil|topseller|guerra e paz|tinta-da-china|quetzal|biz[aâ]ncio|c[ií]rculo de leitores|edi[cç][oõ]es 70|\bcaminho\b|teorema|marcador|clube do autor|11x17|vogais|nascente|booksmile|edi[cç][oõ]es asa/i;
+const BRPL=/brasil|brazil|rio de janeiro|s[aã]o paulo|porto alegre|belo horizonte|curitiba|bras[ií]lia|recife|salvador/i,PTPL=/lisboa|lisbon|portugal|amadora|mem martins|carnaxide|cac[eé]m|coimbra|\bporto\b|algueir[aã]o|alfragide|matosinhos|queluz/i;
+const cleanT=t=>String(t||'').replace(/\s*[.\-–:,]?\s*\(?\s*(livro|vol\.?|volume|v\.|tomo)\s*\d+\s*\)?\s*$/i,'').replace(/\s+/g,' ').trim();
+function edScore(e){const I=[...(e.isbn_13||[]),...(e.isbn_10||[])];let s=0;if(I.some(isBR))s+=10;if(I.some(isPTPT))s-=100;const pl=(e.publish_places||[]).join(' ');if(BRPL.test(pl))s+=6;else if(PTPL.test(pl))s-=100;if(PTPUB.test((e.publishers||[]).join(' ')))s-=100;if(Array.isArray(e.covers)&&e.covers[0]>0)s+=2;return s}
 async function olPtEdition(work){let off=0;for(let pg=0;pg<3;pg++){const r=await fetch(`https://openlibrary.org${work}/editions.json?limit=100&offset=${off}`);if(!r.ok)throw new Error('ol');const j=await r.json();const E=Array.isArray(j.entries)?j.entries:[];
-const pt=E.filter(e=>e&&typeof e.title==='string'&&Array.isArray(e.languages)&&e.languages.some(l=>l&&l.key==='/languages/por'));
-if(pt.length){pt.sort((x,y)=>(Array.isArray(y.covers)&&y.covers[0]>0?2:0)+(y.isbn_13||y.isbn_10?1:0)-((Array.isArray(x.covers)&&x.covers[0]>0?2:0)+(x.isbn_13||x.isbn_10?1:0)));const e=pt[0];const cv=Array.isArray(e.covers)?e.covers.find(c=>Number.isInteger(c)&&c>0):0;const isb=[...(e.isbn_13||[]),...(e.isbn_10||[])].find(x=>typeof x==='string');
-return {t:str(e.title,200),img:cv?`https://covers.openlibrary.org/b/id/${cv}-L.jpg`:'',isbn:str(isb,20),pg:int(e.number_of_pages),ed:str((e.publishers||[])[0],80)}}
+const pt=E.filter(e=>e&&typeof e.title==='string'&&Array.isArray(e.languages)&&e.languages.some(l=>l&&l.key==='/languages/por')).map(e=>[edScore(e),e]).filter(x=>x[0]>-50).sort((x,y)=>y[0]-x[0]);
+if(pt.length){const e=pt[0][1];const cv=Array.isArray(e.covers)?e.covers.find(c=>Number.isInteger(c)&&c>0):0;const isb=[...(e.isbn_13||[]),...(e.isbn_10||[])].find(x=>typeof x==='string');
+return {t:cleanT(str(e.title,200)),img:cv?`https://covers.openlibrary.org/b/id/${cv}-L.jpg`:'',isbn:str(isb,20),pg:int(e.number_of_pages),ed:str((e.publishers||[])[0],80),br:pt[0][0]>=6}}
 off+=E.length;if(E.length<100||off>=num(j.size))break}return null}
-async function ptInfo(x){const key=x.ol||normT(x.t)+'|'+normT(x.a);if(key in PTC)return PTC[key];const a1=(x.a||'').split(',')[0].trim(),sur=normT(a1).split(' ').pop();let out=null,net=0,okAny=0;
-if(x.ol)try{out=await olPtEdition(x.ol);okAny=1}catch(e){net++}
-try{let g=null;if(out&&out.isbn){const L=await gb('isbn:'+out.isbn);g=L[0]||null}
-if(!g){const L=await gb(`intitle:${out?out.t:x.t}`+(a1?` inauthor:${a1}`:''),{langRestrict:'pt',maxResults:'10'});g=L.find(y=>y.lang==='pt'&&(!sur||normT(y.a).includes(sur)))||null}okAny=1;
-if(g&&(g.lang==='pt'||out)){out={t:out?out.t:g.t,img:(out&&out.img)||g.img,isbn:(out&&out.isbn)||g.isbn,pg:(out&&out.pg)||g.pg,ed:(out&&out.ed)||g.ed,gb:g.gb,sin:g.lang==='pt'?g.sin:''}}}catch(e){net++}
+const gbBR=y=>y.lang==='pt'&&!isPTPT(y.isbn)&&!PTPUB.test(y.ed||'');
+async function ptInfo(x){const key=x.ol||normT(x.t)+'|'+normT(x.a);if(key in PTC)return PTC[key];const a1=(x.a||'').split(',')[0].trim(),sur=normT(a1).split(' ').pop();let out=null,okAny=0;
+if(x.ol)try{out=await olPtEdition(x.ol);okAny=1}catch(e){}
+try{let g=null;if(out&&out.isbn){const L=await gb('isbn:'+isbnOf(out.isbn));g=L[0]||null}
+if(!out||!out.br){const L=await gb(`intitle:${out?out.t:x.t}`+(a1?` inauthor:${a1}`:''),{langRestrict:'pt',maxResults:'15'});const M=L.filter(y=>gbBR(y)&&(!sur||normT(y.a).includes(sur)));M.sort((p,q)=>(isBR(q.isbn)?1:0)-(isBR(p.isbn)?1:0));const h=M[0];
+if(h&&(isBR(h.isbn)||!out)){out={t:cleanT(h.t),img:h.img,isbn:h.isbn,pg:h.pg,ed:h.ed,br:isBR(h.isbn)};g=h}}okAny=1;
+if(out&&g&&g.lang==='pt'){out={...out,img:out.img||g.img,pg:out.pg||g.pg,ed:out.ed||g.ed,gb:g.gb,sin:g.sin||''}}}catch(e){}
 if(!okAny)return undefined;PTC[key]=out;savePTC();return out}
 async function toPT(list,keepMissing){const out=[];let i=0;const work=async()=>{while(i<list.length){const x=list[i++];const p=await ptInfo(x);if(p===undefined){out.push(x);continue}if(!p){if(keepMissing)out.push(x);continue}
 const y={...x,to:normT(p.t)!==normT(x.t)?x.t:undefined,t:p.t||x.t,img:IMG(x.img)||IMG(p.img)||'',isbn:p.isbn||x.isbn,gb:p.gb,ed:p.ed,pg:x.pg||p.pg,sin:p.sin||undefined,pt:1};if(IMG(p.img)&&p.t!==x.t)y.img=IMG(p.img);out.push(y)}};
@@ -413,13 +422,13 @@ await Promise.all([work(),work(),work(),work()]);return out}
 let trOn=false;
 async function trAll(){if(trOn)return;const L=all().filter(b=>b.sin&&!b.tr&&looksEn(b.sin));trOn=true;let n=0;
 for(const b0 of L){const t=await tr(b0.sin);const b=books.get(b0.id);if(b&&t&&t!==b0.sin&&b.sin===b0.sin){books.set(b.id,{...b,sin:t,tr:1,up:Date.now()});n++}await new Promise(z=>setTimeout(z,300))}
-for(const b0 of all().filter(b=>b.ol&&!b.to&&!b.ptc2)){const p=await ptInfo(b0);if(p===undefined)break;const b=books.get(b0.id);if(!b)continue;const z={...b,ptc2:1};if(p){if(normT(p.t)!==normT(b.t)){z.to=b.t;z.t=p.t;n++}if(p.img&&!IMG(z.img))z.img=p.img;if(p.sin&&(!z.sin||looksEn(z.sin))){z.sin=p.sin;z.tr=1;n++}}books.set(b.id,z);await new Promise(r=>setTimeout(r,250))}
+for(const b0 of all().filter(b=>b.ol&&!b.ptc3)){const base={ol:b0.ol,t:b0.to||b0.t,a:b0.a};const p=await ptInfo(base);if(p===undefined)break;const b=books.get(b0.id);if(!b)continue;const z={...b,ptc3:1};delete z.ptc2;const was=z.t;if(p){if(normT(p.t)!==normT(base.t)){z.to=base.t;z.t=p.t}else{z.t=p.t;delete z.to}if(p.img&&(b.ptc2||!IMG(z.img)))z.img=p.img;if(p.sin&&(!z.sin||looksEn(z.sin)||b.ptc2))z.sin=p.sin}else if(b.to){z.t=b.to;delete z.to}if(z.t!==was)n++;books.set(b.id,z);await new Promise(r=>setTimeout(r,250))}
 trOn=false;if(n)changed();else persist()}
 function fillFrom(b,x){for(const k of ['a','y','pg','sin','isbn','ed','gb','ol','serie'])if((b[k]===undefined||b[k]===''||b[k]===null)&&x[k])b[k]=x[k];if(!IMG(b.img)&&IMG(x.img))b.img=x.img;if(!(b.g||[]).length&&(x.g||[]).length)b.g=[...x.g];if(!(b.sub||[]).length&&(x.sub||[]).length)b.sub=[...x.sub];return b}
 async function enrich(id){const b0=books.get(id);if(!b0)return;let x=null;const a1=(b0.a||'').split(',')[0].trim();
 try{const L=b0.isbn?await gb('isbn:'+b0.isbn):await gb(`intitle:${b0.t}`+(a1?` inauthor:${a1}`:''),{langRestrict:'pt'});const sur=normT(a1).split(' ').pop();x=L.find(y=>!sur||normT(y.a).includes(sur))||null;
 if(!x&&!b0.isbn){const M=await gb(`intitle:${b0.t}`+(a1?` inauthor:${a1}`:''));x=M.find(y=>!sur||normT(y.a).includes(sur))||null}}catch(e){}
-const b=books.get(id);if(!b)return;const z={...b};if(x){if(x.lang==='pt'&&b.src==='jali'&&!b.ptc2&&normT(x.t)&&normT(x.t)!==normT(b.t)){z.to=b.t;z.t=x.t}fillFrom(z,{...x,y:undefined,pg:z.pg?undefined:x.pg})}
+const b=books.get(id);if(!b)return;const z={...b};if(x){if(gbBR(x)&&b.src==='jali'&&!b.ptc3&&normT(x.t)&&normT(x.t)!==normT(b.t)){z.to=b.t;z.t=x.t}fillFrom(z,{...x,y:undefined,pg:z.pg?undefined:x.pg})}
 if(!z.sin&&z.ol){try{z.sin=await olDesc(z.ol)}catch(e){}}if(z.sin&&looksEn(z.sin)){const t=await tr(z.sin);if(t!==z.sin){z.sin=t;z.tr=1}}const b2=books.get(id);if(!b2)return;if(b2.up!==b.up){for(const k of ['n','st','c','fav','d','fmt'])z[k]=b2[k]}delete z.src;z.up=Date.now();books.set(id,z);changed()}
 
 function loadLocal(){try{const o=JSON.parse(localStorage.getItem(LS)||'null');if(o){books=new Map(Object.entries(o.books||{}).map(([k,b])=>[k,{...b,id:k}]));del=o.del||{};meta={...meta,...(o.meta||{})};dirty=!!o.dirty}}catch(e){}}
@@ -497,7 +506,7 @@ const DECO=[[34,88,28],[26,74,200],[40,96,12],[22,66,150],[30,82,330],[36,92,40]
 function renderTop(){const r=read(),y=String(new Date().getFullYear());const yr=r.filter(b=>(b.d||'').startsWith(y)).length;
 $('#m-read').textContent=r.length;$('#m-now').textContent=now().length;$('#m-want').textContent=want().length;$('#m-year').textContent=meta.goal?yr+'/'+num(meta.goal):yr;$('#m-yl').textContent=meta.goal?'meta de '+y:'lidos em '+y;
 const L=[...now(),...r.sort((a,b)=>(b.d||'').localeCompare(a.d||'')||num(b.up)-num(a.up))].slice(0,40);
-H('#spines').innerHTML=L.length?L.map((b,i)=>{const h=hash((b.t||'?')+(b.a||''));const w=26+Math.min(18,Math.round(num(b.pg)/60))+(h%6);return `<button class="sp${i===L.length-1&&L.length>3?' lean':''}" data-open="${esc(b.id)}" aria-label="${esc(b.t)}" style="width:${w}px;height:${70+h%30}%;background:linear-gradient(90deg,hsl(${h%360} 42% 24%),hsl(${h%360} 42% 34%) 40%,hsl(${h%360} 42% 22%))">${esc((b.t||'').slice(0,26))}</button>`}).join(''):DECO.concat(DECO).map(([w,ht,hu])=>`<span class="sp" aria-hidden="true" style="width:${w}px;height:${ht}%;background:linear-gradient(90deg,hsl(${hu} 38% 22%),hsl(${hu} 38% 32%) 40%,hsl(${hu} 38% 20%))"></span>`).join('')}
+H('#spines').innerHTML=L.length?L.map((b,i)=>{const h=hash((b.t||'?')+(b.a||''));const w=28+Math.min(18,Math.round(num(b.pg)/60))+(h%6);const lb=cleanT(String(b.t||'').split(/\s[:—–]\s|:\s|\.\s/)[0])||b.t||'';const hp=Math.round(140*(72+h%27)/100);const room=hp-18,n=Math.max(4,lb.length);let fs=Math.min(14,room/(n*.56)),two=false;if(fs<11&&n>10){two=true;fs=Math.min(13,room*2/(n*.58))}fs=Math.max(8,fs);const ww=two?Math.max(w,Math.round(fs*2.3+12)):w;return `<button class="sp${i===L.length-1&&L.length>3?' lean':''}" data-open="${esc(b.id)}" aria-label="${esc(b.t)}" style="width:${ww}px;height:${hp}px;font-size:${fs.toFixed(1)}px;${two?'white-space:normal;line-height:1.05;text-align:center;':''}background:linear-gradient(90deg,hsl(${h%360} 42% 24%),hsl(${h%360} 42% 34%) 40%,hsl(${h%360} 42% 22%))">${esc(lb)}</button>`}).join(''):DECO.concat(DECO).map(([w,ht,hu])=>`<span class="sp" aria-hidden="true" style="width:${w}px;height:${ht}%;background:linear-gradient(90deg,hsl(${hu} 38% 22%),hsl(${hu} 38% 32%) 40%,hsl(${hu} 38% 20%))"></span>`).join('')}
 
 function emptyRoom(title,text,btn){return `<div class="empty"><div class="ebook"></div><h3>${title}</h3><p class="mu" style="max-width:44ch;margin:0">${text}</p>${btn===false?'':'<button class="btn pri" data-new>Adicionar um livro</button>'}</div>`}
 const SORTS={rec:(a,b)=>(b.d||'').localeCompare(a.d||'')||num(b.up)-num(a.up),nota:(a,b)=>num(b.n)-num(a.n)||(b.d||'').localeCompare(a.d||''),tit:(a,b)=>(a.t||'').localeCompare(b.t||'','pt'),aut:(a,b)=>(a.a||'').localeCompare(b.a||'','pt')||(a.t||'').localeCompare(b.t||'','pt'),pg:(a,b)=>num(b.pg)-num(a.pg)};
@@ -709,7 +718,7 @@ if(a==='u'){const h=QZ.hist.pop();if(!h)return;if(h.fid&&books.has(h.fid)){books
 const x=QZ.q.shift();if(!x)return;const k=RK(x),h={x};
 if(a==='nv'){meta={...meta,nv:[...(meta.nv||[]).filter(z=>z!==k),k].slice(-4000)};h.nv=k;saveMeta()}
 else if(a==='s')QZ.skip.add(k);
-else if(!lib().has(k)&&!lib().has('t:'+normT(x.t))){const st=a==='q'?'quero':'lido';const b={id:uid(),ts:Date.now(),st,fmt:'fisico',pri:2,t:x.t,to:x.to,ptc2:x.pt?1:undefined,isbn:x.isbn,gb:x.gb,ed:x.ed,a:x.a||'',y:x.y,pg:x.pg,img:IMG(x.img)||undefined,ol:x.ol,sub:x.sub||[],g:[...(x.g||[])],sin:x.sin||'',d:'',src:'jali'};
+else if(!lib().has(k)&&!lib().has('t:'+normT(x.t))){const st=a==='q'?'quero':'lido';const b={id:uid(),ts:Date.now(),st,fmt:'fisico',pri:2,t:x.t,to:x.to,ptc3:x.pt?1:undefined,isbn:x.isbn,gb:x.gb,ed:x.ed,a:x.a||'',y:x.y,pg:x.pg,img:IMG(x.img)||undefined,ol:x.ol,sub:x.sub||[],g:[...(x.g||[])],sin:x.sin||'',d:'',src:'jali'};
 h.fid=b.id;h.c=1;QZ.count++;saveBook(b);if(st==='lido')qRate(b.id,b.t);enrich(b.id);
 if(st==='lido')recsFor(x).then(R=>{const S0=qSeen();return toPT(R.filter(r=>!S0.has(RK(r))&&!S0.has('t:'+normT(r.t))).slice(0,6).map(r=>({...r,why:'Porque você leu '+x.t})))}).then(add=>{const S1=qSeen();QZ.q.splice(1,0,...add.filter(r=>!lib().has('t:'+normT(r.t))&&!QZ.q.some(q=>q.t===r.t)).slice(0,4))}).catch(()=>{})}
 QZ.hist.push(h);if(QZ.hist.length>40)QZ.hist.shift();box._k='';renderQuiz();if(QZ.q.length<6)qFill()}
