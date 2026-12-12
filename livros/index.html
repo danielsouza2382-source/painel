@@ -380,32 +380,46 @@ return {gb:str(it.id,40),t:str(v.title,200),a:(Array.isArray(v.authors)?v.author
 function mapOL(d){if(!d||typeof d.title!=='string'||typeof d.key!=='string')return null;const sub=(Array.isArray(d.subject)?d.subject:[]).filter(x=>typeof x==='string').slice(0,10).map(x=>x.slice(0,60));
 return {ol:/^\/works\/OL\d+W$/.test(d.key)?d.key:undefined,t:str(d.title,200),a:(Array.isArray(d.author_name)?d.author_name:[]).filter(x=>typeof x==='string').slice(0,2).join(', '),y:int(d.first_publish_year),pg:int(d.number_of_pages_median),img:Number.isInteger(d.cover_i)&&d.cover_i>0?`https://covers.openlibrary.org/b/id/${d.cover_i}-L.jpg`:'',sub,g:mapG(sub)}}
 async function gb(q,extra){const p=new URLSearchParams({q,maxResults:'12',printType:'books',...(extra||{})});const r=await fetch('https://www.googleapis.com/books/v1/volumes?'+p);if(!r.ok)throw new Error('gb '+r.status);const j=await r.json();return (j.items||[]).map(mapGB).filter(Boolean)}
-async function ol(params){const p=new URLSearchParams({fields:'key,title,author_name,first_publish_year,cover_i,number_of_pages_median,subject',limit:'30',...params});let r=await fetch('https://openlibrary.org/search.json?'+p);
+async function ol(params){const p=new URLSearchParams({fields:'key,title,author_name,first_publish_year,cover_i,number_of_pages_median,subject',limit:'30',lang:'pt',...params});let r=await fetch('https://openlibrary.org/search.json?'+p);
 if(!r.ok&&p.has('sort')){p.delete('sort');r=await fetch('https://openlibrary.org/search.json?'+p)}if(!r.ok)throw new Error('ol '+r.status);const j=await r.json();return (j.docs||[]).map(mapOL).filter(Boolean)}
 async function findBooks(q){let L=[];try{L=await gb(q,{langRestrict:'pt'});if(L.length<4){const M=await gb(q);for(const x of M)if(!L.some(y=>y.gb===x.gb))L.push(x)}}catch(e){}
-if(!L.length){try{L=(await ol({q,limit:'12'}))}catch(e){throw new Error('net')}}
+if(!L.length){try{L=await toPT(await ol({q,limit:'10'}),true)}catch(e){throw new Error('net')}}
 return L.slice(0,12)}
 async function olDesc(key){const r=await fetch('https://openlibrary.org'+key+'.json');if(!r.ok)return '';const j=await r.json();const d=j&&j.description;return str(typeof d==='string'?d:d&&d.value,700).replace(/\s*\(\[source\].*$/i,'').replace(/-{3,}.*$/,'')}
 const looksEn=t=>{const en=(String(t).match(/\b(the|and|of|with|his|her|is|was|their|from|this|that)\b/gi)||[]).length,pt=(String(t).match(/\b(que|não|uma|com|para|ele|ela|seu|sua|dos|das|como)\b/gi)||[]).length;return en>=2&&en>pt};
 const TRC=new Map();
 async function tr(text){text=String(text||'').trim();if(!text||!looksEn(text))return text;if(TRC.has(text))return TRC.get(text);let out='';
 try{const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=pt&dt=t&q='+encodeURIComponent(text.slice(0,1800)));if(r.ok){const j=await r.json();if(j&&j[2]==='pt')out=text;else out=(Array.isArray(j&&j[0])?j[0]:[]).map(x=>Array.isArray(x)&&typeof x[0]==='string'?x[0]:'').join('')}}catch(e){}
+if(!out)try{const r=await fetch('https://lingva.ml/api/v1/auto/pt/'+encodeURIComponent(text.slice(0,1500)));if(r.ok){const j=await r.json();if(j&&typeof j.translation==='string')out=j.translation}}catch(e){}
 if(!out)try{const parts=text.slice(0,1400).match(/[^.!?]+[.!?]*\s*/g)||[text];let buf='',ch=[];for(const p of parts){if((buf+p).length>450){ch.push(buf);buf=''}buf+=p}if(buf)ch.push(buf);const res=[];for(const c of ch){const r=await fetch('https://api.mymemory.translated.net/get?langpair=en|pt-BR&q='+encodeURIComponent(c.trim()));const j=await r.json();const t=j&&j.responseData&&j.responseData.translatedText;if(typeof t!=='string'||/MYMEMORY WARNING|QUERY LENGTH/i.test(t))throw new Error('mm');res.push(t)}out=res.join(' ')}catch(e){out=''}
 out=str(out,1200);if(out){TRC.set(text,out);return out}return text}
-let PTC={};try{PTC=JSON.parse(localStorage.getItem('biblioteca-pt-titulos')||'{}')||{}}catch(e){}
-async function ptTitle(t,a){const key=normT(t)+'|'+normT(a);if(key in PTC)return PTC[key];const a1=(a||'').split(',')[0].trim(),sur=normT(a1).split(' ').pop();let out='';
-try{const L=await gb(`intitle:${t}`+(a1?` inauthor:${a1}`:''),{langRestrict:'pt',maxResults:'8'});const x=L.find(y=>y.lang==='pt'&&(!sur||normT(y.a).includes(sur)));if(x)out=x.t}catch(e){return ''}
-PTC[key]=out;try{localStorage.setItem('biblioteca-pt-titulos',JSON.stringify(PTC))}catch(e){}return out}
+let PTC={};try{PTC=JSON.parse(localStorage.getItem('biblioteca-pt-v2')||'{}')||{}}catch(e){}
+const savePTC=()=>{try{const k=Object.keys(PTC);if(k.length>3000)for(const x of k.slice(0,k.length-3000))delete PTC[x];localStorage.setItem('biblioteca-pt-v2',JSON.stringify(PTC))}catch(e){}};
+// edição em português: primeiro pelas edições da obra no Open Library, depois pelo Google Livros
+async function olPtEdition(work){let off=0;for(let pg=0;pg<3;pg++){const r=await fetch(`https://openlibrary.org${work}/editions.json?limit=100&offset=${off}`);if(!r.ok)throw new Error('ol');const j=await r.json();const E=Array.isArray(j.entries)?j.entries:[];
+const pt=E.filter(e=>e&&typeof e.title==='string'&&Array.isArray(e.languages)&&e.languages.some(l=>l&&l.key==='/languages/por'));
+if(pt.length){pt.sort((x,y)=>(Array.isArray(y.covers)&&y.covers[0]>0?2:0)+(y.isbn_13||y.isbn_10?1:0)-((Array.isArray(x.covers)&&x.covers[0]>0?2:0)+(x.isbn_13||x.isbn_10?1:0)));const e=pt[0];const cv=Array.isArray(e.covers)?e.covers.find(c=>Number.isInteger(c)&&c>0):0;const isb=[...(e.isbn_13||[]),...(e.isbn_10||[])].find(x=>typeof x==='string');
+return {t:str(e.title,200),img:cv?`https://covers.openlibrary.org/b/id/${cv}-L.jpg`:'',isbn:str(isb,20),pg:int(e.number_of_pages),ed:str((e.publishers||[])[0],80)}}
+off+=E.length;if(E.length<100||off>=num(j.size))break}return null}
+async function ptInfo(x){const key=x.ol||normT(x.t)+'|'+normT(x.a);if(key in PTC)return PTC[key];const a1=(x.a||'').split(',')[0].trim(),sur=normT(a1).split(' ').pop();let out=null,net=0,okAny=0;
+if(x.ol)try{out=await olPtEdition(x.ol);okAny=1}catch(e){net++}
+try{let g=null;if(out&&out.isbn){const L=await gb('isbn:'+out.isbn);g=L[0]||null}
+if(!g){const L=await gb(`intitle:${out?out.t:x.t}`+(a1?` inauthor:${a1}`:''),{langRestrict:'pt',maxResults:'10'});g=L.find(y=>y.lang==='pt'&&(!sur||normT(y.a).includes(sur)))||null}okAny=1;
+if(g&&(g.lang==='pt'||out)){out={t:out?out.t:g.t,img:(out&&out.img)||g.img,isbn:(out&&out.isbn)||g.isbn,pg:(out&&out.pg)||g.pg,ed:(out&&out.ed)||g.ed,gb:g.gb,sin:g.lang==='pt'?g.sin:''}}}catch(e){net++}
+if(!okAny)return undefined;PTC[key]=out;savePTC();return out}
+async function toPT(list,keepMissing){const out=[];let i=0;const work=async()=>{while(i<list.length){const x=list[i++];const p=await ptInfo(x);if(p===undefined){out.push(x);continue}if(!p){if(keepMissing)out.push(x);continue}
+const y={...x,to:normT(p.t)!==normT(x.t)?x.t:undefined,t:p.t||x.t,img:IMG(x.img)||IMG(p.img)||'',isbn:p.isbn||x.isbn,gb:p.gb,ed:p.ed,pg:x.pg||p.pg,sin:p.sin||undefined,pt:1};if(IMG(p.img)&&p.t!==x.t)y.img=IMG(p.img);out.push(y)}};
+await Promise.all([work(),work(),work(),work()]);return out}
 let trOn=false;
 async function trAll(){if(trOn)return;const L=all().filter(b=>b.sin&&!b.tr&&looksEn(b.sin));trOn=true;let n=0;
 for(const b0 of L){const t=await tr(b0.sin);const b=books.get(b0.id);if(b&&t&&t!==b0.sin&&b.sin===b0.sin){books.set(b.id,{...b,sin:t,tr:1,up:Date.now()});n++}await new Promise(z=>setTimeout(z,300))}
-for(const b0 of all().filter(b=>b.ol&&!b.to&&!b.ptc)){const pt=await ptTitle(b0.t,b0.a);const b=books.get(b0.id);if(!b)continue;const z={...b,ptc:1};if(pt&&normT(pt)!==normT(b.t)){z.to=b.t;z.t=pt;n++}books.set(b.id,z);await new Promise(r=>setTimeout(r,300))}
+for(const b0 of all().filter(b=>b.ol&&!b.to&&!b.ptc2)){const p=await ptInfo(b0);if(p===undefined)break;const b=books.get(b0.id);if(!b)continue;const z={...b,ptc2:1};if(p){if(normT(p.t)!==normT(b.t)){z.to=b.t;z.t=p.t;n++}if(p.img&&!IMG(z.img))z.img=p.img;if(p.sin&&(!z.sin||looksEn(z.sin))){z.sin=p.sin;z.tr=1;n++}}books.set(b.id,z);await new Promise(r=>setTimeout(r,250))}
 trOn=false;if(n)changed();else persist()}
 function fillFrom(b,x){for(const k of ['a','y','pg','sin','isbn','ed','gb','ol','serie'])if((b[k]===undefined||b[k]===''||b[k]===null)&&x[k])b[k]=x[k];if(!IMG(b.img)&&IMG(x.img))b.img=x.img;if(!(b.g||[]).length&&(x.g||[]).length)b.g=[...x.g];if(!(b.sub||[]).length&&(x.sub||[]).length)b.sub=[...x.sub];return b}
 async function enrich(id){const b0=books.get(id);if(!b0)return;let x=null;const a1=(b0.a||'').split(',')[0].trim();
 try{const L=b0.isbn?await gb('isbn:'+b0.isbn):await gb(`intitle:${b0.t}`+(a1?` inauthor:${a1}`:''),{langRestrict:'pt'});const sur=normT(a1).split(' ').pop();x=L.find(y=>!sur||normT(y.a).includes(sur))||null;
 if(!x&&!b0.isbn){const M=await gb(`intitle:${b0.t}`+(a1?` inauthor:${a1}`:''));x=M.find(y=>!sur||normT(y.a).includes(sur))||null}}catch(e){}
-const b=books.get(id);if(!b)return;const z={...b};if(x){if(x.lang==='pt'&&b.src==='jali'&&normT(x.t)&&normT(x.t)!==normT(b.t)){z.to=b.t;z.t=x.t}fillFrom(z,{...x,y:undefined,pg:z.pg?undefined:x.pg})}
+const b=books.get(id);if(!b)return;const z={...b};if(x){if(x.lang==='pt'&&b.src==='jali'&&!b.ptc2&&normT(x.t)&&normT(x.t)!==normT(b.t)){z.to=b.t;z.t=x.t}fillFrom(z,{...x,y:undefined,pg:z.pg?undefined:x.pg})}
 if(!z.sin&&z.ol){try{z.sin=await olDesc(z.ol)}catch(e){}}if(z.sin&&looksEn(z.sin)){const t=await tr(z.sin);if(t!==z.sin){z.sin=t;z.tr=1}}const b2=books.get(id);if(!b2)return;if(b2.up!==b.up){for(const k of ['n','st','c','fav','d','fmt'])z[k]=b2[k]}delete z.src;z.up=Date.now();books.set(id,z);changed()}
 
 function loadLocal(){try{const o=JSON.parse(localStorage.getItem(LS)||'null');if(o){books=new Map(Object.entries(o.books||{}).map(([k,b])=>[k,{...b,id:k}]));del=o.del||{};meta={...meta,...(o.meta||{})};dirty=!!o.dirty}}catch(e){}}
@@ -665,10 +679,10 @@ return shuf(out)}
 async function qFill(){if(QZ.busy)return;QZ.busy=true;QZ.err='';const mode=QZ.mode;
 try{let g=0;while(QZ.q.length<8&&g++<8&&mode===QZ.mode){const S0=qSeen();const fresh=r=>{const k=RK(r),t='t:'+normT(r.t);if(S0.has(k)||S0.has(t)||!r.t)return false;S0.add(k);S0.add(t);return true};
 if(mode==='nicho'||(mode==='mix'&&g%3===0)){const L=read().filter(b=>(b.a||(b.sub||[]).length)&&(!b.n||num(b.n)>=3));if(!L.length){if(mode==='nicho')break;continue}
-const b=L[Math.floor(Math.random()*L.length)];const R=await recsFor(b);QZ.q.push(...R.filter(fresh).slice(0,6));continue}
+const b=L[Math.floor(Math.random()*L.length)];const R=await toPT((await recsFor(b)).filter(fresh).slice(0,10));if(mode===QZ.mode)QZ.q.push(...R.filter(r=>!lib().has('t:'+normT(r.t))).slice(0,6));continue}
 const src=qsources(mode);const sc=src[QZ.src++%src.length];const key=mode+'|'+sc.q;const pg=(qpages[key]||0)+1;
 const R=await ol({q:sc.q,sort:'readinglog',page:String(pg),limit:'30'});qpages[key]=R.length<30||pg>=30?0:pg;try{localStorage.setItem('biblioteca-qz-pages',JSON.stringify(qpages))}catch(e){}
-if(mode===QZ.mode)QZ.q.push(...shuf(R.filter(fresh).map(r=>({...r,why:sc.w}))))}}
+const R2=await toPT(shuf(R.filter(fresh)).slice(0,16).map(r=>({...r,why:sc.w})));if(mode===QZ.mode)QZ.q.push(...R2.filter(r=>!lib().has('t:'+normT(r.t))))}}
 catch(e){QZ.err='Não consegui buscar livros agora. Confira a internet.'}finally{QZ.busy=false}if(view()==='jali'){$('#qz')._k='';renderQuiz()}}
 function renderQuiz(){H('#qzmodes').innerHTML=QM.map(([k,l])=>`<button class="chip" data-qm="${esc(k)}" aria-pressed="${QZ.mode===k}">${l}</button>`).join('');
 const box=$('#qz');const tot=read().length;$('#qzc').textContent=(QZ.count?QZ.count+' marcados agora · ':'')+tot+' lidos';
@@ -680,7 +694,6 @@ box.innerHTML=`<div class="qstack">${nx?face(nx,'qback'):''}${face(x,'')}</div>
 <div class="qlbl" aria-hidden="true"><span class="s">voltar</span><span class="l">não li</span><span class="s">quero ler</span><span class="l">já li</span><span class="s">pular</span></div>
 <p class="attr" style="text-align:center">Livros e capas do <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a></p>`;
 for(const y of QZ.q.slice(1,3))if(IMG(y.img)){const i=new Image();i.referrerPolicy='no-referrer';i.src=y.img}
-for(const y of QZ.q.slice(0,4))if(y.pt===undefined){y.pt=null;ptTitle(y.t,y.a).then(pt=>{y.pt=pt||'';if(pt&&normT(pt)!==normT(y.t)){y.to=y.t;y.t=pt;if(QZ.q[0]===y){const h=$('#qcard .qshade h3');if(h)h.textContent=pt}}}).catch(()=>{y.pt=''})}
 if(x.sin===undefined&&x.ol){x.sin='';olDesc(x.ol).then(tr).then(d=>{x.sin=d;const p=$('#qsin');if(p&&QZ.q[0]===x)p.textContent=d}).catch(()=>{})}
 const c=$('#qcard');let x0=null,y0=0;
 c.addEventListener('dragstart',e=>e.preventDefault());c.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY;try{c.setPointerCapture(e.pointerId)}catch(er){}c.style.transition='none'});
@@ -696,9 +709,9 @@ if(a==='u'){const h=QZ.hist.pop();if(!h)return;if(h.fid&&books.has(h.fid)){books
 const x=QZ.q.shift();if(!x)return;const k=RK(x),h={x};
 if(a==='nv'){meta={...meta,nv:[...(meta.nv||[]).filter(z=>z!==k),k].slice(-4000)};h.nv=k;saveMeta()}
 else if(a==='s')QZ.skip.add(k);
-else if(!lib().has(k)&&!lib().has('t:'+normT(x.t))){const st=a==='q'?'quero':'lido';const b={id:uid(),ts:Date.now(),st,fmt:'fisico',pri:2,t:x.t,to:x.to,ptc:x.pt!==undefined?1:undefined,a:x.a||'',y:x.y,pg:x.pg,img:IMG(x.img)||undefined,ol:x.ol,sub:x.sub||[],g:[...(x.g||[])],sin:x.sin||'',d:'',src:'jali'};
+else if(!lib().has(k)&&!lib().has('t:'+normT(x.t))){const st=a==='q'?'quero':'lido';const b={id:uid(),ts:Date.now(),st,fmt:'fisico',pri:2,t:x.t,to:x.to,ptc2:x.pt?1:undefined,isbn:x.isbn,gb:x.gb,ed:x.ed,a:x.a||'',y:x.y,pg:x.pg,img:IMG(x.img)||undefined,ol:x.ol,sub:x.sub||[],g:[...(x.g||[])],sin:x.sin||'',d:'',src:'jali'};
 h.fid=b.id;h.c=1;QZ.count++;saveBook(b);if(st==='lido')qRate(b.id,b.t);enrich(b.id);
-if(st==='lido')recsFor(x).then(R=>{const S0=qSeen();const add=R.filter(r=>!S0.has(RK(r))&&!S0.has('t:'+normT(r.t))).slice(0,4).map(r=>({...r,why:'Porque você leu '+x.t}));QZ.q.splice(1,0,...add)}).catch(()=>{})}
+if(st==='lido')recsFor(x).then(R=>{const S0=qSeen();return toPT(R.filter(r=>!S0.has(RK(r))&&!S0.has('t:'+normT(r.t))).slice(0,6).map(r=>({...r,why:'Porque você leu '+x.t})))}).then(add=>{const S1=qSeen();QZ.q.splice(1,0,...add.filter(r=>!lib().has('t:'+normT(r.t))&&!QZ.q.some(q=>q.t===r.t)).slice(0,4))}).catch(()=>{})}
 QZ.hist.push(h);if(QZ.hist.length>40)QZ.hist.shift();box._k='';renderQuiz();if(QZ.q.length<6)qFill()}
 
 // ---------- capas em lote e importação ----------
@@ -719,7 +732,7 @@ c:str(g('My Review'),4000),rel:Math.max(0,num(g('Read Count'))-1),fav:/favorites
 function openSettings(){const y=new Date().getFullYear();const t=lastSync?new Date(lastSync).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';const nc=all().filter(b=>!IMG(b.img)).length;
 sheet(`<h2>Ajustes</h2><div class="fg"><label class="full">Meta de livros em ${y}<input id="s-goal" type="number" min="0" inputmode="numeric" value="${num(meta.goal)}"></label></div><div class="acts" style="margin-top:10px"><button class="btn pri" id="s-save">Salvar meta</button></div>
 <h3>Sincronização</h3>${GH.token?`<p class="mu">Conectado ao repositório privado <b style="color:var(--ink)">${esc(GH.repo)}</b>, no arquivo ${FILE}.${t?' Última sincronização às '+t+'.':''} As mudanças de outros aparelhos chegam a cada 20 segundos.</p><div class="acts" style="margin-top:0"><button class="btn" id="s-link">Conectar outro aparelho</button><button class="btn" id="s-sync">Sincronizar agora</button><button class="btn" id="s-off">Desconectar</button></div>`:`<p class="mu">Os dados estão só neste aparelho.</p><div class="acts" style="margin-top:0"><button class="btn pri" id="s-gh">Conectar ao GitHub</button></div>`}
-<h3>Capas e dados</h3><p class="mu">A busca usa o Google Livros e o Open Library, que não pedem chave. Ao digitar um título aparecem sugestões com capa, e os dados se preenchem sozinhos.</p><div class="acts" style="margin-top:0"><button class="btn" id="s-cov" ${nc?'':'disabled'}>Buscar capa para ${nc} sem capa</button></div>
+<h3>Capas e dados</h3><p class="mu">A busca usa o Google Livros e o Open Library, que não pedem chave. Ao digitar um título aparecem sugestões com capa, e os dados se preenchem sozinhos.</p><div class="acts" style="margin-top:0"><button class="btn" id="s-cov" ${nc?'':'disabled'}>Buscar capa para ${nc} sem capa</button><button class="btn" id="s-test">Testar busca e tradução</button></div><div id="s-res" class="small"></div>
 <h3>Importar do Goodreads</h3><p class="mu">No Goodreads, vá em My Books › Import and export › Export Library e escolha aqui o arquivo .csv. Vêm lidos, lendo, quero ler, notas, resenhas, datas e estantes. O que já estiver no app fica como está.</p><div class="acts" style="margin-top:0"><label class="btn" style="display:inline-flex;align-items:center">Escolher arquivo<input id="s-gr" type="file" accept=".csv,text/csv" hidden></label></div>
 <h3>Cópia de segurança</h3><p class="mu">Copia todos os seus livros e trechos em texto. Para restaurar, ou trazer da versão que ficava no Claude, cole o texto aqui e importe.</p>
 <div class="acts" style="margin-top:0"><button class="btn" id="s-copy">Copiar meus dados</button></div>
@@ -728,6 +741,12 @@ $('#s-save').onclick=()=>{meta={...meta,goal:Math.max(0,parseInt($('#s-goal').va
 if($('#s-gh'))$('#s-gh').onclick=()=>ghForm();if($('#s-link'))$('#s-link').onclick=linkSheet;if($('#s-sync'))$('#s-sync').onclick=()=>{close();sync()};
 if($('#s-off'))$('#s-off').onclick=()=>{GH={repo:'',token:''};try{localStorage.removeItem(GHK)}catch(e){}close();setSync('local');toast('Desconectado. Os dados continuam neste aparelho.')};
 $('#s-cov').onclick=()=>{close();fetchCovers()};
+$('#s-test').onclick=async()=>{const out=$('#s-res');const T=[['Google Livros',async()=>(await gb('intitle:dom casmurro',{langRestrict:'pt'})).length>0],['Open Library',async()=>(await ol({q:'dom casmurro',limit:'3'})).length>0],
+['Edições em português',async()=>{const p=await olPtEdition('/works/OL82563W');return !!p}],
+['Google Tradutor',async()=>{const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=pt&dt=t&q=good%20morning');const j=await r.json();return /bom dia/i.test(JSON.stringify(j))}],
+['Lingva',async()=>{const r=await fetch('https://lingva.ml/api/v1/en/pt/good%20morning');const j=await r.json();return /bom dia/i.test(j.translation||'')}],
+['MyMemory',async()=>{const r=await fetch('https://api.mymemory.translated.net/get?langpair=en|pt-BR&q=good%20morning');const j=await r.json();return /bom dia/i.test(JSON.stringify(j))}]];
+out.innerHTML='<p class="mu">Testando…</p>';const R=[];for(const [n,f] of T){let ok=false,er='';try{ok=await f()}catch(e){er=e.message||'erro'}R.push(`<div>${ok?'✅':'❌'} ${n}${ok?'':' <span class="mu">('+esc(er||'sem resposta')+')</span>'}</div>`);out.innerHTML=R.join('')}};
 $('#s-gr').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const n=importGR(await f.text());close();toast(n+' livros importados. Buscando capas…');fetchCovers()}catch(er){toast(er.message||'Não consegui ler esse arquivo.')}};
 $('#s-copy').onclick=async()=>{const txt=JSON.stringify({app:'biblioteca',books:all(),meta});try{await navigator.clipboard.writeText(txt);toast('Copiado. Guarde em um lugar seguro.')}catch(e){$('#s-imp').value=txt;$('#s-imp').select();toast('Selecionei o texto: copie manualmente.')}};
 $('#s-impb').onclick=()=>{let o;try{o=JSON.parse($('#s-imp').value)}catch(e){toast('Esse texto não é uma cópia válida.');return}const L=Array.isArray(o)?o:o&&Array.isArray(o.books)?o.books:o&&o.books&&typeof o.books==='object'?Object.entries(o.books).map(([k,v])=>({...v,id:k})):[];let n=0;
