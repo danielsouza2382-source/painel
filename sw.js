@@ -34,7 +34,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (u.origin !== location.origin) return;
-  if (u.pathname.includes('/cinemateca/')) return; // a cinemateca tem o próprio service worker
+  if (u.pathname.includes('/cinemateca/') || u.pathname.includes('/livros/')) return; // cinemateca e biblioteca têm o próprio service worker
   const key = req.mode === 'navigate' ? './index.html' : req;
   e.respondWith(new Promise(resolve => {
     let done = false;

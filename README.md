@@ -29,3 +29,7 @@ O indicador no topo fica vermelho (“Reconectar GitHub”). Crie um token novo 
 ## Minha cinemateca
 
 Em <https://danielsouza2382-source.github.io/painel/cinemateca/> fica o app de filmes e séries (pasta `cinemateca/`). Ele usa o mesmo repositório privado de dados e o mesmo token do painel, num arquivo só dele: `cinemateca/filmes.json`. No mesmo navegador do painel ele já entra conectado; também pode ser instalado na tela inicial.
+
+## Minha biblioteca
+
+Em <https://danielsouza2382-source.github.io/painel/livros/> fica o app de livros (pasta `livros/`). Ele usa o mesmo repositório privado de dados e o mesmo token do painel, num arquivo só dele: `livros/livros.json`. A busca de capas e dados usa o Google Livros e o Open Library, que não pedem chave. No mesmo navegador do painel ou da cinemateca ele já entra conectado; também pode ser instalado na tela inicial.
