@@ -246,6 +246,7 @@ body[data-v=jali] #v-jali .vh h2{font-size:32px}
   <div class="vh"><h2>Trechos marcados</h2><span class="mu small" id="tcount"></span></div>
   <div id="qday"></div>
   <div class="bar"><input id="tq" type="search" placeholder="Buscar nos trechos" aria-label="Buscar nos trechos"><button class="btn pri" id="b-addq">+ Trecho</button></div>
+  <div class="acts" style="margin:0 0 10px"><button class="btn" id="b-photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px;margin-right:6px"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto de um grifo</button></div>
   <div id="quotes"></div>
 </div>
 </section>
@@ -315,6 +316,9 @@ blockquote{margin:18px 0;padding:14px 16px;border-left:3px solid var(--gold);bac
 .vq p{margin:0;font:18px/1.35 var(--hd);white-space:pre-wrap}.vq button{width:36px;height:36px;border-radius:10px;border:1px solid var(--ln);background:none}
 .panel h3{font-size:24px;margin-top:20px}
 .draw{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;align-items:center;min-height:30px;margin-top:16px}
+.ocr{position:relative;margin-top:12px;border-radius:12px;overflow:hidden;background:#000;touch-action:manipulation}.ocr img{display:block;width:100%;height:auto}
+.ocr b{position:absolute;border-radius:3px;cursor:pointer;background:#ffffff08;outline:1px solid #ffffff30}.ocr b.on{background:#3fb8a666;outline:2px solid #3fb8a6}
+.ocrp{height:8px;border-radius:99px;background:#ffffff14;overflow:hidden;margin-top:10px}.ocrp i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
 .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 input[type=range]{width:100%;accent-color:var(--rib);min-height:44px}
 .how{overflow-wrap:anywhere;background:var(--p2);border-radius:12px;padding:10px 14px;margin-top:12px}
@@ -591,12 +595,45 @@ n.oninput=()=>{r.value=n.value;o()};r.oninput=()=>{n.value=r.value;o()};
 for(const c of $$('[data-plus]'))c.onclick=()=>{n.value=Math.min(num(b.pg)||1e5,num(n.value)+num(c.dataset.plus));r.value=n.value;o()};
 $('#p-s').onclick=()=>{const v=Math.max(0,parseInt(n.value,10)||0);const f={...books.get(id),cur:v};close();saveBook(f);if(num(f.pg)&&v>=num(f.pg))openEdit(id,{st:'lido',d:today()});else toast('Página '+v+' marcada.')}}
 
-function openQuote(id){const opts=all().filter(b=>b.st!=='quero').sort((a,b)=>num(b.up)-num(a.up));const L=opts.length?opts:all();if(!L.length){toast('Cadastre um livro primeiro.');return}const cur=id&&books.get(id);
+function openQuote(id,photo){const opts=all().filter(b=>b.st!=='quero').sort((a,b)=>num(b.up)-num(a.up));const L=opts.length?opts:all();if(!L.length){toast('Cadastre um livro primeiro.');return}const cur=id&&books.get(id);
 sheet(`<h2>Guardar um trecho</h2><div class="fg"><label class="full">Livro<select id="x-b">${L.map(b=>`<option value="${esc(b.id)}" ${b.id===id?'selected':''}>${esc(b.t)}</option>`).join('')}</select></label>
+<div class="full"><div class="acts" style="margin:0"><label class="btn" style="display:inline-flex;align-items:center">Tirar foto do grifo<input id="x-cam" type="file" accept="image/*" capture="environment" hidden></label><label class="btn" style="display:inline-flex;align-items:center">Escolher da galeria<input id="x-gal" type="file" accept="image/*" hidden></label></div>
+<p class="mu small" style="margin:8px 0 0" id="x-msg">Fotografe a página com a parte grifada (marca-texto ou sublinhado). O app lê o texto e copia só o que está grifado.</p><div class="ocrp" id="x-bar" hidden><i></i></div><div id="x-img"></div></div>
 <label class="full">Trecho<textarea id="x-t" rows="5" placeholder="Copie aqui a frase que ficou com você"></textarea></label><label>Página<input id="x-p" inputmode="numeric" value="${cur&&cur.st==='lendo'&&num(cur.cur)?num(cur.cur):''}"></label></div>
 <div class="acts"><span style="flex:1"></span><button class="btn" data-close>Cancelar</button><button class="btn pri" id="x-s">Guardar</button></div>`);
-setTimeout(()=>$('#x-t').focus(),50);
+if(!photo)setTimeout(()=>$('#x-t').focus(),50);
+for(const i of ['#x-cam','#x-gal'])$(i).onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)readHighlight(f);e.target.value=''};
+
 $('#x-s').onclick=()=>{const tx=$('#x-t').value.trim();if(!tx){$('#x-t').focus();return}const b={...books.get($('#x-b').value)};if(!b.id)return;b.qs=[...(b.qs||[]),{tx:tx.slice(0,2000),p:$('#x-p').value.trim().slice(0,12),ts:Date.now()}];close();saveBook(b);S.qi=-1;toast('Trecho guardado.')}}
+// ---------- foto do grifo: lê o texto (Tesseract) e acha o que está marcado ----------
+let ocrW=null;
+async function ocrWorker(prog){await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');if(!ocrW)ocrW=Tesseract.createWorker('por',1,{logger:m=>{if(m&&typeof m.progress==='number'&&ocrW.prog)ocrW.prog(m.status,m.progress)}}).catch(e=>{ocrW=null;throw e});const w=await ocrW;ocrW.prog=prog;return w}
+async function shrink(file){const url=URL.createObjectURL(file);try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});const k=Math.min(1,1800/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c}finally{URL.revokeObjectURL(url)}}
+function marked(ctx,b){const x0=Math.max(0,b.x0|0),y0=Math.max(0,b.y0|0),w=Math.max(1,(b.x1|0)-x0),h=Math.max(1,(b.y1|0)-y0);
+let d;try{d=ctx.getImageData(x0,y0,w,h).data}catch(e){return 0}let hi=0,bg=0,tot=0;for(let i=0;i<d.length;i+=16){tot++;const r=d[i],g=d[i+1],bl=d[i+2],mx=Math.max(r,g,bl),mn=Math.min(r,g,bl),v=mx/255,sat=mx?(mx-mn)/mx:0;if(v<.35)continue;bg++;if(sat>.28)hi++}
+if(bg<tot*.4)return -1;let score=bg?hi/bg:0;
+// sublinhado: faixa logo abaixo da palavra
+const uy=Math.min(ctx.canvas.height-1,(b.y1|0)+1),uh=Math.max(2,Math.round(h*.35));try{const u=ctx.getImageData(x0,uy,w,Math.min(uh,ctx.canvas.height-uy)).data;const cols=new Array(w).fill(0);for(let i=0;i<u.length;i+=4){const r=u[i],g=u[i+1],bl=u[i+2],mx=Math.max(r,g,bl),mn=Math.min(r,g,bl);const dark=mx<110,col=mx>60&&(mx-mn)/Math.max(1,mx)>.35;if(dark||col)cols[(i/4)%w]=1}const cov=cols.reduce((a,c)=>a+c,0)/w;if(cov>.7)score=Math.max(score,.5)}catch(e){}
+return score}
+async function readHighlight(file){const msg=$('#x-msg'),bar=$('#x-bar'),box=$('#x-img');if(!msg)return;bar.hidden=false;const fill=v=>{const i=bar.querySelector('i');if(i)i.style.width=Math.round(v*100)+'%'};fill(.03);msg.textContent='Preparando a foto…';
+let cv;try{cv=await shrink(file)}catch(e){msg.textContent='Não consegui abrir essa imagem.';bar.hidden=true;return}
+const ctx=cv.getContext('2d',{willReadFrequently:true});const src=cv.toDataURL('image/jpeg',.9);
+box.innerHTML=`<div class="ocr"><img src="${src}" alt="Foto da página"></div>`;
+msg.textContent='Baixando o leitor de texto (só na primeira vez)…';
+let data;try{const w=await ocrWorker((st,p)=>{if(!$('#x-msg'))return;if(/recogniz/.test(st)){$('#x-msg').textContent='Lendo o texto da página…';fill(.3+p*.7)}else fill(Math.min(.3,p*.3))});data=(await w.recognize(cv)).data}
+catch(e){if($('#x-msg')){$('#x-msg').textContent='Não consegui ler o texto agora. Confira a internet (o leitor é baixado na primeira vez) e tente de novo.';bar.hidden=true}return}
+if(!$('#x-msg'))return;bar.hidden=true;
+const W0=(data.words||[]).filter(w=>w&&w.text&&/[\p{L}\d]/u.test(w.text)&&w.bbox&&w.confidence>30);const sc0=W0.map(w=>marked(ctx,w.bbox));const W=W0.filter((w,i)=>sc0[i]>=0&&(w.confidence>45||/^\d{1,4}$/.test(w.text.trim())));
+if(!W.length){$('#x-msg').textContent='Não achei texto nessa foto. Tente com mais luz e a página reta.';return}
+const sc=W.map(w=>sc0[W0.indexOf(w)]);const sorted=[...sc].sort((a,b)=>a-b);const base=sorted[Math.floor(sorted.length*.3)]||0;
+let on=W.map((w,i)=>sc[i]>Math.max(.32,base+.2)&&w.confidence>45);
+// número da página: só dígitos perto da margem de cima ou de baixo
+const pn=W.filter(w=>/^[1-9]\d{0,3}$/.test(w.text.trim())&&(w.bbox.y0<cv.height*.12||w.bbox.y1>cv.height*.85)).sort((x,y)=>y.confidence-x.confidence)[0];if(pn&&!$('#x-p').value)$('#x-p').value=pn.text.trim();
+const build=()=>{let out='',prev=-2;W.forEach((w,i)=>{if(!on[i])return;let t=w.text.trim();if(out){if(i!==prev+1)out+=' […] ';else if(/[-‐]$/.test(out)&&w.line&&W[prev].line!==w.line)out=out.replace(/[-‐]$/,'');else out+=' '}out+=t;prev=i});return out.replace(/\s+([,.;:!?])/g,'$1').trim()};
+const draw=()=>{const o=box.querySelector('.ocr');if(!o)return;o.querySelectorAll('b').forEach(x=>x.remove());W.forEach((w,i)=>{const e=document.createElement('b');const B=w.bbox;e.style.cssText=`left:${B.x0/cv.width*100}%;top:${B.y0/cv.height*100}%;width:${(B.x1-B.x0)/cv.width*100}%;height:${(B.y1-B.y0)/cv.height*100}%`;if(on[i])e.className='on';e.dataset.w=i;o.append(e)});$('#x-t').value=build()};
+draw();box.querySelector('.ocr').addEventListener('click',e=>{const t=e.target.closest('b[data-w]');if(!t)return;const i=+t.dataset.w;on[i]=!on[i];t.className=on[i]?'on':'';$('#x-t').value=build()});
+const n=on.filter(Boolean).length;$('#x-msg').textContent=n?`Achei ${n} palavras grifadas. Toque numa palavra da foto para incluir ou tirar, e ajuste o texto se precisar.`:'Não achei grifo nessa foto. Toque nas palavras da foto para escolher o trecho.'}
+
 
 const segH=(k,o,cur)=>o.map(([v,l])=>`<button type="button" class="chip" data-k="${k}" data-v="${v}" aria-pressed="${cur===v}">${l}</button>`).join('');
 let srT=0,srN=0,RES=[];
@@ -787,7 +824,7 @@ if(el=t.closest('[data-tag]')){S.tag=el.dataset.tag;renderShelf();return}
 if(el=t.closest('[data-fmt]')){S.fmt=el.dataset.fmt;renderReading();return}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)close();if(view()==='jali'&&$('#sheet').hidden&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')&&QZ.q.length){const m={ArrowRight:'v',ArrowLeft:'nv',ArrowUp:'q'}[e.key];if(m){e.preventDefault();qFly(m)}}});
 $('#fab').onclick=newBook;
-$('#b-draw').onclick=openDraw;$('#b-set').onclick=openSettings;$('#b-addq').onclick=()=>openQuote(null);
+$('#b-draw').onclick=openDraw;$('#b-set').onclick=openSettings;$('#b-addq').onclick=()=>openQuote(null);$('#b-photo').onclick=()=>openQuote(null,'cam');
 $('#syncb').onclick=()=>{const s=$('#syncb').dataset.s;if(s==='auth'||s==='local')ghForm(s==='auth'?'O token venceu ou foi recusado. Crie um novo e conecte de novo; nenhum dado se perde.':'');else if(s==='err'||s==='off')sync();else openSettings()};
 $('#q').addEventListener('input',e=>{S.q=e.target.value;renderShelf()});
 $('#tq').addEventListener('input',e=>{S.tq=e.target.value;renderQuotes()});
