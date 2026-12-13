@@ -471,6 +471,11 @@ button.blk:not([aria-disabled]):hover{filter:brightness(1.08)}
 .chartgrid{grid-template-columns:minmax(0,1fr)!important}
 @container (min-width:560px){.chartgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @container (min-width:960px){.chartgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+/* frase do dia */
+.fdia{position:relative;margin:0 0 16px;padding:2px 0 0 34px;max-width:720px}
+.fdia::before{content:"\201C";position:absolute;left:0;top:-6px;font:700 48px/1 Georgia,'Times New Roman',serif;color:var(--ag);opacity:.85}
+.fdia blockquote{margin:0;font-family:Georgia,'Iowan Old Style','Palatino Linotype','Times New Roman',serif;font-style:italic;font-size:clamp(17px,1.2vw + 12px,20px);line-height:1.42;color:var(--ink);text-wrap:balance}
+.fdia figcaption{margin-top:5px;font-size:13px;color:var(--mu)}.fdia figcaption span{font-weight:650}
 /* mensagens */
 .chat{display:flex;gap:10px;align-items:flex-start;margin:0 0 18px}
 .cav{width:32px;height:32px;border-radius:10px;flex:none;margin-top:3px}
@@ -1179,10 +1184,116 @@ function chatHTML(){
   return `<div class="chat ${anim?'anim':''}" aria-live="polite"><img class="cav" src="favicon.png" alt="" width="32" height="32"><div class="msgs">${show.map((m,i)=>`<div class="msg" style="--i:${i}"><p>${m.html}</p>${m.act?`<button class="btn sm ghost ma" data-act="${m.act.a}" ${Object.entries(m.act.d||{}).map(([k,v])=>`data-${k}="${h(v)}"`).join(' ')}>${h(m.act.l)}</button>`:''}<button class="mx" data-act="nudx" data-id="${m.id}" aria-label="Dispensar mensagem">${ic('x')}</button></div>`).join('')}${all.length>3?`<button class="lnk mmore" data-act="nudn">Outras mensagens</button>`:''}</div></div>`;
 }
 
+/* ---------- frase do dia: troca à meia-noite e só repete depois de passar por todas ---------- */
+const FRASES=[
+['Enquanto adiamos, a vida passa.','Sêneca, Cartas a Lucílio'],
+['Não é que tenhamos pouco tempo; é que perdemos muito dele.','Sêneca, Sobre a brevidade da vida'],
+['Nenhum vento ajuda quem não sabe para que porto navega.','Sêneca, Cartas a Lucílio'],
+['Às vezes, até viver é um ato de coragem.','Sêneca, Cartas a Lucílio'],
+['Sofremos mais na imaginação do que na realidade.','Sêneca, Cartas a Lucílio'],
+['Enquanto ensinamos, aprendemos.','Sêneca, Cartas a Lucílio'],
+['Ao amanhecer, quando custar a levantar, lembre-se: você está se levantando para fazer o trabalho de um ser humano.','Marco Aurélio, Meditações'],
+['O que impede a ação faz a ação avançar. O que está no caminho vira o caminho.','Marco Aurélio, Meditações'],
+['A alma ganha a cor dos pensamentos que cultiva.','Marco Aurélio, Meditações'],
+['Não perca mais tempo discutindo como deve ser uma pessoa boa. Seja uma.','Marco Aurélio, Meditações'],
+['Muito pouco é necessário para uma vida feliz.','Marco Aurélio, Meditações'],
+['Não são as coisas que nos perturbam, mas o que pensamos sobre elas.','Epicteto, Manual'],
+['Primeiro diga a si mesmo quem você quer ser; depois faça o que precisa ser feito.','Epicteto, Diatribes'],
+['Nada grande nasce de repente, nem mesmo um cacho de uvas ou um figo.','Epicteto, Diatribes'],
+['Se quer progredir, aceite parecer ingênuo de vez em quando.','Epicteto, Manual'],
+['A vida é breve, a arte é longa, a ocasião é fugaz, a experiência enganosa, o julgamento difícil.','Hipócrates, Aforismos'],
+['Ajudar, ou pelo menos não causar dano.','Hipócrates, Epidemias'],
+['No campo da observação, o acaso só favorece os espíritos preparados.','Louis Pasteur'],
+['Uma viagem de mil léguas começa sob os seus pés.','Lao-Tsé, Tao Te Ching'],
+['Aprender sem refletir é trabalho perdido; refletir sem aprender é perigoso.','Confúcio, Analectos'],
+['Tornamo-nos justos praticando atos justos, e corajosos praticando atos corajosos.','Aristóteles, Ética a Nicômaco'],
+['Aproveite o dia e confie o mínimo possível no amanhã.','Horácio, Odes'],
+['A gota escava a pedra.','Ovídio'],
+['Não basta saber, é preciso aplicar; não basta querer, é preciso fazer.','Goethe'],
+['Bem feito é melhor do que bem dito.','Benjamin Franklin'],
+['Viva em compartimentos de um dia: feche a porta de ontem e a de amanhã.','William Osler'],
+['A mente não é um vaso para encher, mas uma lenha para acender.','Plutarco'],
+['É mau o plano que não pode ser mudado.','Publílio Siro'],
+['Um capítulo hoje vale mais que o livro inteiro "amanhã".'],
+['Quinze minutos de revisão hoje poupam uma madrugada antes da prova.'],
+['Não precisa entender tudo hoje. Precisa entender um pouco mais que ontem.'],
+['O médico que você quer ser começa no estudante que você é hoje.'],
+['Seu futuro paciente não vai saber quantas noites você estudou. Mas vai sentir.'],
+['Dúvida anotada é metade da resposta encontrada.'],
+['Estudar cansado também conta. Desistir é que não.'],
+['Cada card revisado é uma peça a menos para procurar no dia da prova.'],
+['A prova mede um dia. O que você aprende fica para a carreira.'],
+['Medicina se aprende em camadas. Hoje é só mais uma.'],
+['Errar no estudo é barato. Aproveite enquanto é.'],
+['Trabalhar e estudar ao mesmo tempo é difícil. E você está fazendo mesmo assim.'],
+['Turno longo, cabeça leve: uma coisa de cada vez.'],
+['Seu cansaço tem motivo e tem prazo.'],
+['Quem dá conta de uma rotina pesada aprende a carregar quase tudo.'],
+['Feito é melhor que perfeito.'],
+['Comece pelo menor passo possível. Depois, dê o próximo.'],
+['Disciplina é lembrar o que você quer quando a vontade esquece.'],
+['Não espere ter vontade. Comece, e a vontade aparece no caminho.'],
+['Dois minutos de começo valem mais que uma hora de planejamento.'],
+['Constância vence intensidade.'],
+['O dia não precisa ser perfeito para ser bom.'],
+['Faça hoje algo que o seu eu de amanhã vá agradecer.'],
+['Um hábito não se constrói em um dia, mas se constrói num dia como hoje.'],
+['Pouco e todo dia ganha de muito e de vez em quando.'],
+['Falhar um dia é acidente. Falhar dois seguidos começa a virar costume.'],
+['Descansar também faz parte do plano.'],
+['Beba água, respire fundo e siga.'],
+['Cuidar de si não é pausa no progresso. É o que sustenta o progresso.'],
+['Cansaço se resolve com descanso, não com desistência.'],
+['Cada palavra nova num idioma é uma porta a mais.'],
+['Errar a pronúncia é o preço de aprender a falar. Pague sem medo.'],
+['Cinco minutos de idioma hoje são uma conversa possível amanhã.'],
+['Cada real guardado hoje é liberdade comprada para depois.'],
+['Antes de comprar, pergunte: eu quero ou eu preciso?'],
+['Riqueza também é não precisar de algo.'],
+['Compare-se só com quem você era ontem.'],
+['Devagar também chega.'],
+['Não é sobre ter tempo. É sobre decidir o que fica com ele.'],
+['O difícil de hoje vira o normal de amanhã.'],
+['Quem você vai ser daqui a cinco anos está sendo construído agora.'],
+['Coragem não é falta de medo. É ir com medo mesmo.'],
+['Seu esforço de hoje não aparece hoje. Mas aparece.'],
+['Nem todo dia é produtivo. Todo dia pode ser útil.'],
+['Organizar o dia é dar uma chance a ele.'],
+['Problema grande se resolve em pedaços pequenos.'],
+['Termine o que começou antes de começar outra coisa.'],
+['O tempo vai passar de qualquer jeito. Que passe a seu favor.'],
+['Pare um minuto e repare em quanto você já avançou.'],
+['Uma tarefa a menos é uma preocupação a menos.'],
+['Se não der para fazer tudo, faça o mais importante.'],
+['Sua rotina diz mais sobre o seu futuro do que os seus planos.'],
+['Seja gentil com você: está aprendendo a fazer muita coisa ao mesmo tempo.'],
+['Recomeçar é melhor do que não continuar.'],
+['Hoje é um bom dia para riscar algo da lista.'],
+['Faça o simples, e faça bem feito.'],
+['Persistir é fazer de novo, mesmo sem plateia.'],
+['Leia uma página a mais do que pretendia.'],
+['Respira. Uma coisa de cada vez.'],
+['A pressa erra; o ritmo acerta.'],
+['Você já passou por dias mais difíceis que este.'],
+['Ninguém chega longe sem passar pelos dias comuns.'],
+['Gentileza com os outros também é competência.'],
+['O que você faz quando ninguém está vendo é o que te define.'],
+['Foco não é fazer mais coisas. É fazer a coisa certa por mais tempo.'],
+['Toda grande habilidade já foi, um dia, uma tentativa desajeitada.'],
+['Plantar hoje é a única forma de colher depois.'],
+];
+function fraseHoje(){
+  const [y,m,d]=T().split('-').map(Number),dia=Math.floor(Date.UTC(y,m-1,d)/864e5),n=FRASES.length;
+  // ordem embaralhada fixa: uma frase por dia, e cada uma só volta depois de todas as outras
+  let s=97;const rnd=()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
+  const ord=FRASES.map((_,i)=>i);for(let i=n-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]]}
+  return FRASES[ord[((dia%n)+n)%n]];
+}
+function fraseHTML(){const [f,a]=fraseHoje();return `<figure class="fdia"><blockquote>${h(f)}</blockquote><figcaption>Frase do dia${a?` · <span>${h(a)}</span>`:''}</figcaption></figure>`}
 VR.hoje=()=>{
   const t=T(),c=cfg(),evs=eventsOn(t),pend=pendAll(),H=hab().habits,ed=!!ui.dashEdit,dc=dashCfg();
   const over=pend.filter(p=>p.due&&p.due<t),wk=pend.filter(p=>p.due&&p.due>=t&&dd(t,p.due)<7),hd=H.filter(x=>isDone(x.id,t)).length;
-  let o=chatHTML();
+  let o=fraseHTML()+chatHTML();
   if(c.sample)o+=`<div class="note"><span>Este é um exemplo preenchido para você explorar. Quando quiser, apague e comece com os seus dados.</span><button class="btn sm ghost" data-act="reset">Apagar exemplo</button></div>`;
   o+=`<div class="dtop"><div class="stats">${stat(evs.length?evs.filter(e=>evDone(e,t)).length+' de '+plural(evs.length,'item da agenda feito','itens da agenda feitos'):'agenda livre hoje','var(--ag)')}${stat(plural(wk.length,'pendência nos próximos 7 dias','pendências nos próximos 7 dias'),'var(--fac)')}${over.length?stat(plural(over.length,'atrasada','atrasadas'),'var(--bad)'):''}${H.length?stat(hd+' de '+H.length+' hábitos feitos','var(--hab)'):''}</div><button class="btn sm ${ed?'':'ghost'}" data-act="dedit" aria-pressed="${ed}">${ic(ed?'check':'sliders')}${ed?'Concluir':'Personalizar'}</button></div>`;
   if(ed)o+=`<div class="dedit"><p><b>Personalizando a página.</b> Use as setas (ou arraste, no computador) para mudar a ordem, e P, M e G para o tamanho: pequeno, médio ou largura toda. No celular os blocos ficam um embaixo do outro. Vale para todos os seus aparelhos.</p><div class="opts">${dc.hide.map(k=>`<button class="btn sm ghost" data-act="wshow" data-w="${k}">${ic('plus')}${WIDGETS[k].t}</button>`).join('')}<button class="btn sm ghost" data-act="wreset">Restaurar padrão</button></div></div>`;
