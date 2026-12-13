@@ -30,7 +30,7 @@
 --ag:light-dark(#2f5bea,#7896ff);--fin:light-dark(#0f8a60,#3ec58f);--fac:light-dark(#d89300,#f2b632);
 --trab:light-dark(#d12f5f,#f26592);--hab:light-dark(#6a4de4,#a38fff);--gray:light-dark(#858a91,#7d838b);
 --bad:light-dark(#d33a2c,#ff6b5e);--onc:light-dark(#fff,#0f1113);
---lang:light-dark(#0e7f92,#3fc1d6);--mer:light-dark(#4f8200,#a3d14a);--en:light-dark(#257de0,#338ced);--es:light-dark(#f47230,#e76624);
+--lang:light-dark(#0e7f92,#3fc1d6);--mer:light-dark(#4f8200,#a3d14a);--news:light-dark(#3d4f6e,#a9bddf);--en:light-dark(#257de0,#338ced);--es:light-dark(#f47230,#e76624);
 --c1:light-dark(#257de0,#338ced);--c2:light-dark(#f47230,#e76624);--c3:light-dark(#00b894,#00a888);--c4:light-dark(#f2a600,#d28e05);--c5:light-dark(#ee7fac,#e24d8b);--c6:light-dark(#008a17,#0aac23);--c7:light-dark(#6a4ce2,#9887ef);--c8:light-dark(#ec4647,#eb6263)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -527,6 +527,20 @@ button.blk:not([aria-disabled]):hover{filter:brightness(1.08)}
 .sect{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:26px 0 4px}
 form[data-od="0"] .f-sg,form[data-od="0"] .f-od{display:none}
 .conf{margin:16px 0}
+.main[data-v=hoje]{max-width:1840px}
+.hjr{display:none}
+@container (min-width:1150px){.hj{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,27%,430px);gap:24px;align-items:start}.hjm{min-width:0}.hjr{display:block;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:thin;border-radius:var(--r,22px)}.hjm .dgrid:not(.editing) .w[data-wid=news]{display:none}}
+.newsc>header{display:flex;align-items:center;gap:10px;margin-bottom:8px}.newsc>header h2{flex:1 1 auto;margin:0;font-size:17px;font-weight:750}.newsc .wi{background:color-mix(in srgb,var(--news) 16%,var(--sf));color:var(--news)}
+.ntabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -2px 6px;padding:2px}.ntabs::-webkit-scrollbar{display:none}
+.ntabs button{flex:none;padding:6px 11px;border-radius:99px;border:1px solid var(--ln);font-size:13.5px;font-weight:700;color:var(--mu);background:var(--sf);min-height:34px}
+.ntabs button.on{color:var(--ink);border-color:color-mix(in srgb,var(--c) 60%,var(--ln));background:color-mix(in srgb,var(--c) 13%,var(--sf))}
+.nl{list-style:none;margin:0;padding:0}.nit{padding:11px 0;border-bottom:1px solid var(--ln)}.nit:last-child{border-bottom:0}
+.nit>a{color:var(--ink);text-decoration:none;display:block}.nit>a b{font-weight:700;font-size:15px;line-height:1.35;overflow-wrap:anywhere}.nit>a:hover b,.nit>a:focus-visible b{text-decoration:underline}
+.nit p{margin:4px 0 0;font-size:13.5px;color:var(--mu);line-height:1.4}
+.nit.lead img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:8px;background:var(--sf2)}
+.nmeta{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;margin-top:6px;font-size:12.5px}
+.nsrc{font-weight:750;padding:1px 7px;border-radius:6px;background:var(--sf2);border:1px solid var(--ln);color:var(--ink);text-decoration:none}.nsrc.o{font-weight:600;color:var(--mu)}.nsrc.o:hover{color:var(--ink)}
+.ntip{margin:0 0 2px}.nfoot{margin:10px 0 0}
 .falt{margin-bottom:16px}
 .fmr{padding:10px 0;border-bottom:1px solid var(--ln)}.fmr:last-of-type{border-bottom:0}
 .fmh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px}.fmh span{display:flex;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere;font-weight:650}.fmh b{white-space:nowrap}
@@ -691,7 +705,7 @@ const FT=['Prova','Trabalho','Entrega','Leitura','Estudo','Outro'];
 const PRI={a:['Alta','var(--bad)'],m:['Média','var(--fac)'],b:['Baixa','var(--gray)']};
 const STL={todo:'A fazer',doing:'Fazendo',done:'Feito'};
 const HH=52;
-const IC={cart:'<circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M2.5 3.5h2.6l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/>',home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
+const IC={news:'<path d="M4 5h12v14H6a2 2 0 0 1-2-2V5Z"/><path d="M16 9h3a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2h-2"/><path d="M7.5 9h5M7.5 12.5h5M7.5 16h3"/>',cart:'<circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M2.5 3.5h2.6l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/>',home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
 cal:'<rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',
 wallet:'<path d="M3 8A2.5 2.5 0 0 1 5.5 5.5H18V8"/><rect x="3" y="8" width="18" height="12.5" rx="2.5"/><path d="M16 14.2h2"/>',
 cap:'<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5.5c0 1.4 2.7 3 6 3s6-1.6 6-3V11"/><path d="M22 9v6"/>',
@@ -885,8 +899,8 @@ const linkFor=()=>location.origin+location.pathname+'#conectar='+b64u(JSON.strin
 
 /* ---------- ui state ---------- */
 let ui={agMode:'week',agDate:T(),agSel:T(),finM:T().slice(0,7),finF:'all',facSub:'all',trabCol:'todo',vf:'all',vlang:'en',vq:''};
-try{const o=JSON.parse(localStorage.getItem('painel-ui')||'{}');['agMode','finF','facSub','trabCol','vf','vlang','lastAcc'].forEach(k=>{if(typeof o[k]==='string')ui[k]=o[k]})}catch(e){}
-const saveUi=()=>{try{localStorage.setItem('painel-ui',JSON.stringify({agMode:ui.agMode,finF:ui.finF,facSub:ui.facSub,trabCol:ui.trabCol,vf:ui.vf,vlang:ui.vlang,lastAcc:ui.lastAcc||''}))}catch(e){}};
+try{const o=JSON.parse(localStorage.getItem('painel-ui')||'{}');['agMode','finF','facSub','trabCol','vf','vlang','lastAcc','newsTab'].forEach(k=>{if(typeof o[k]==='string')ui[k]=o[k]})}catch(e){}
+const saveUi=()=>{try{localStorage.setItem('painel-ui',JSON.stringify({agMode:ui.agMode,finF:ui.finF,facSub:ui.facSub,trabCol:ui.trabCol,vf:ui.vf,vlang:ui.vlang,lastAcc:ui.lastAcc||'',newsTab:ui.newsTab||''}))}catch(e){}};
 const VIEWS=[['hoje','Hoje','home','ink','Hoje'],['agenda','Agenda','cal','ag','Agenda'],['financas','Finanças','wallet','fin','Finanças'],['mercado','Mercado','cart','mer','Mercado'],['faculdade','Faculdade','cap','fac','Facul'],['idiomas','Idiomas','globe','lang','Idiomas'],['trabalho','Trabalho','case','trab','Trabalho'],['habitos','Hábitos','target','hab','Hábitos']];
 let view=location.hash.slice(1);if(!VIEWS.some(v=>v[0]===view))view='hoje';
 let needScroll=true,refocus='';
@@ -967,11 +981,12 @@ const WIDGETS={
   pend:{t:'Pendências',tone:'var(--fac)',icon:'cap',def:'s',on:'#241a00'},
   money:{t:'Dinheiro do mês',tone:'var(--fin)',icon:'wallet',def:'s'},
   mer:{t:'Mercado',tone:'var(--mer)',icon:'cart',def:'s'},
+  news:{t:'Notícias',tone:'var(--news)',icon:'news',def:'m'},
   fin:{t:'Gastos x investimentos',tone:'var(--c2)',icon:'chart',def:'m'},
   idi:{t:'Idiomas hoje',tone:'var(--lang)',icon:'globe',def:'s'},
   hab:{t:'Hábitos de hoje',tone:'var(--hab)',icon:'target',def:'s'},
   week:{t:'Sua semana em gráficos',tone:'var(--gray)',icon:'chart',def:'l'}};
-const WORDER=['agenda','pend','money','mer','fin','idi','hab','week'];
+const WORDER=['agenda','pend','money','mer','fin','idi','hab','week','news'];
 const SZN={s:'Pequeno',m:'Médio',l:'Largura toda'};
 function dashCfg(){
   const d=cfg().dash&&typeof cfg().dash==='object'?cfg().dash:{};
@@ -1150,7 +1165,7 @@ VR.hoje=()=>{
     return `<section class="card w w-${sz}" style="--tone:${W.tone}${W.on?';--ton:'+W.on:''}" data-wid="${k}" ${ed?`draggable="true" data-wdrag="${k}"`:''}>${bar}<header><span class="wi">${ic(W.icon)}</span><h2>${W.t}</h2>${ed?'':r.links}</header><div class="wc">${r.body}</div></section>`;
   }).join('')}</div>`;
   if(!vis.length)o+=`<p class="empty">Todos os blocos estão ocultos. Toque em “Personalizar” para mostrar de novo.</p>`;
-  return o;
+  return dc.hide.includes('news')?o:`<div class="hj"><div class="hjm">${o}</div>${newsRail()}</div>`;
 };
 function hrange(days){
   const c=cfg();let a=Math.max(0,Math.min(23,+c.h0||0)),b=Math.max(a+1,Math.min(24,+c.h1||24));
@@ -1863,6 +1878,35 @@ const _SUB_flim=fd=>{const F=fal(),s=String(fd.get('s')||'');if(!subMap()[s])ret
   F.flim[s]={lim,ch,fpa:Math.max(1,Math.min(4,parseInt(fd.get('fpa'))||2))};save('facul');fin(lim?'Limite salvo':'Limite removido')};
 const _SUB_falcfg=fd=>{const F=fal(),st=String(fd.get('fst')||'');F.fst=/^\d{4}-\d{2}-\d{2}$/.test(st)?st:'';F.fat=fd.get('fat')!=='n';save('facul');fin('Faltômetro ajustado')};
 
+/* ---------- central de notícias: manchetes coletadas a cada 30 min (ramo "news" do repositório) ---------- */
+const NEWS_URL='https://raw.githubusercontent.com/danielsouza2382-source/painel/news/news.json';
+var NEWS=null;try{NEWS=JSON.parse(localStorage.getItem('painel-news')||'null')}catch(e){NEWS=null}
+var newsBusy=false;
+function newsLoad(force){
+  if(newsBusy||!navigator.onLine||(!force&&NEWS&&Date.now()-(NEWS._f||0)<12*60e3))return;
+  newsBusy=true;
+  fetch(NEWS_URL+'?v='+Math.floor(Date.now()/3e5),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+    if(j&&Array.isArray(j.items)){j._f=Date.now();NEWS=j;try{localStorage.setItem('painel-news',JSON.stringify(j))}catch(e){}}
+  }).catch(()=>{}).finally(()=>{newsBusy=false;newsPaint()});
+}
+const nAgo=iso=>{const t=Date.parse(iso||'');if(!t)return '';const m=Math.round((Date.now()-t)/6e4);if(m<2)return 'agora';if(m<60)return `há ${m} min`;const hh=Math.round(m/60);if(hh<24)return `há ${hh} h`;const d=new Date(t);return `${['dom','seg','ter','qua','qui','sex','sáb'][d.getDay()]} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+const NSC={top:'var(--news)',brasil:'var(--c1)',mundo:'var(--c7)',rio:'var(--c3)',economia:'var(--c2)',saude:'var(--c6)'};
+function newsInner(compact){
+  if(!NEWS)return `<p class="empty">${navigator.onLine?'Buscando as manchetes…':'Sem internet agora. As manchetes aparecem quando você se conectar.'}</p>`;
+  const secs=[['top','Principais']].concat(Array.isArray(NEWS.secs)?NEWS.secs.filter(s=>Array.isArray(s)&&s.length===2):[]),tab=secs.some(s=>s[0]===ui.newsTab)?ui.newsTab:'top';
+  const L=(tab==='top'?NEWS.top:(NEWS.items||[]).filter(x=>x&&x.sec===tab))||[],lim=compact?5:tab==='top'?8:12;
+  const ok=u=>/^https:\/\//i.test(u||'');
+  const row=(x,i)=>{const lead=!compact&&i===0&&ok(x.img);return `<li class="nit ${lead?'lead':''}">${lead?`<img src="${h(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<a href="${ok(x.u)?h(x.u):'#'}" target="_blank" rel="noopener"><b>${h(x.t)}</b></a>${!compact&&x.x&&(tab==='top'?i<3:i===0)?`<p>${h(x.x)}</p>`:''}<span class="nmeta"><span class="nsrc">${h(x.s||'')}</span>${(Array.isArray(x.also)?x.also:[]).filter(a=>a&&ok(a.u)).map(a=>`<a class="nsrc o" href="${h(a.u)}" target="_blank" rel="noopener">${h(a.s)}</a>`).join('')}<span class="mu">${nAgo(x.d)}</span></span></li>`};
+  const stale=Date.now()-Date.parse(NEWS.updated||0)>6*3600e3;
+  return `<div class="ntabs" role="tablist" aria-label="Seções de notícias">${secs.map(([k,n])=>`<button role="tab" aria-selected="${k===tab}" class="${k===tab?'on':''}" data-act="ntab" data-t="${h(k)}" style="--c:${NSC[k]||'var(--ink)'}">${h(n)}</button>`).join('')}</div>
+  ${tab==='top'&&!compact?'<p class="hint ntip">Os assuntos que mais jornais estão cobrindo agora.</p>':''}
+  ${L.length?`<ol class="nl">${L.slice(0,lim).map(row).join('')}</ol>`:'<p class="empty">Nada nesta seção agora.</p>'}
+  <p class="hint nfoot">${stale?'<b class="neg">Pode estar desatualizado.</b> ':''}Atualizado ${nAgo(NEWS.updated)}${compact?'':' · '+(NEWS.sources||[]).filter(s=>s&&s.ok).map(s=>h(s.name)).join(', ')}</p>`;
+}
+function newsPaint(){for(const el of document.querySelectorAll('.newsbox'))el.innerHTML=newsInner(el.dataset.compact==='1')}
+WR.news=()=>{newsLoad();return{links:'<button class="lnk" data-act="nref">atualizar</button>',body:`<div class="newsbox" data-compact="1">${newsInner(true)}</div>`}};
+function newsRail(){newsLoad();return `<aside class="hjr" aria-label="Notícias"><section class="card newsc"><header><span class="wi">${ic('news')}</span><h2>Notícias de hoje</h2><button class="lnk" data-act="nref">atualizar</button></header><div class="newsbox">${newsInner(false)}</div></section></aside>`}
+
 VR.financas=()=>{
   const m=ui.finM,list=txMonth(m),s=sums(list),c=cfg(),iv=invTot(),mi=pd(m+'-01').getMonth(),bud=+c.budget||0,bp=bud?s.o/bud*100:0;
   const find=!list.length?'Nenhuma transação neste mês ainda. Use “Adicionar” para lançar gastos e receitas.':bud?(bp>100?`Gastos ${Math.round(bp-100)}% acima do orçamento de ${R(bud)}.`:`Você usou ${Math.round(bp)}% do orçamento de ${R(bud)}${s.s>=0?` e sobraram ${R(s.s)}.`:'.'}`):(s.s>=0?`Sobraram ${R(s.s)} neste mês.`:`Você gastou ${R(-s.s)} a mais do que recebeu.`);
@@ -2140,7 +2184,7 @@ function renderNav(){
   $('#tabbar').innerHTML=VIEWS.map(([k,n,i,c,sh])=>`<a class="tb" href="#${k}" data-v="${k}" aria-label="${n}" style="--c:var(--${c})"><i>${ic(i)}</i><span>${sh}</span></a>`).join('');
 }
 function render(){
-  AUTOM=null;MPR=null;
+  AUTOM=null;MPR=null;{const mn=document.getElementById('main');if(mn)mn.dataset.v=view}
   const tw=document.querySelector('.tgwrap'),st=tw?tw.scrollTop:null,stl=tw?tw.scrollLeft:0;
   document.body.dataset.v=view;
   document.querySelectorAll('.nv[data-v],.tb').forEach(a=>{a.classList.toggle('on',a.dataset.v===view);if(a.dataset.v===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});fitTabs();
@@ -2601,6 +2645,8 @@ const ACT={
   fxnew:()=>fxForm(),fxedit:el=>fxForm(el.dataset.id),
   fxall:()=>{const M=mer(),open_=new Set(M.list.filter(x=>x&&!x.ck).map(x=>nkey(x.n)));let n=0;for(const f of M.fixos){if(!f||!f.n||open_.has(nkey(f.n)))continue;M.list.push({id:nid(),n:f.n,q:f.q||'',c:f.c&&MCN[f.c]?f.c:mcatOf(f.n),ts:Date.now()+n});n++}save('mer');render();toast(n?plural(n,'item foi','itens foram')+' para a lista':'Tudo já estava na lista')},
   mermax:()=>maxForm(),
+  ntab:el=>{ui.newsTab=el.dataset.t;saveUi();newsPaint()},
+  nref:()=>{newsLoad(true);toast('Atualizando as notícias…')},
   falnew:()=>falForm(),faledit:el=>falForm(el.dataset.id),flim:el=>flimForm(el.dataset.s),falcfg:()=>falCfgForm(),
   faldel:el=>confirmBox('Excluir esta falta?','',[['Excluir',()=>{const F=fal();F.faltas=F.faltas.filter(x=>x&&x.id!==el.dataset.id);save('facul');fin('Falta excluída')},'danger']]),
   cpnew:el=>cpForm(null,{acc:el&&el.dataset&&el.dataset.acc||'',inc:!!(el&&el.dataset&&el.dataset.inc)}),
