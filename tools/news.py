@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Coleta manchetes de fontes jornalísticas conhecidas (RSS) e grava um news.json
 para a central de notícias do Meu painel. Roda no GitHub Actions a cada 30 min.
-Só guarda título, link, fonte, horário e um resumo curto que o próprio feed oferece."""
-import json, re, sys, html, time, unicodedata
+Só guarda título, link, fonte, horário, um resumo curto que o próprio feed oferece e o endereço
+da foto de capa (a do feed ou, se faltar, a que a própria página divulga em og:image, como numa
+prévia de link). As fotos não são copiadas: o app as carrega direto do site do jornal."""
+import json, os, re, sys, html, time, unicodedata
 import urllib.request
+from urllib.parse import urljoin
+from concurrent.futures import ThreadPoolExecutor
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from datetime import datetime, timezone, timedelta
@@ -30,6 +34,84 @@ FEEDS = [
 SECS = [['brasil', 'Brasil'], ['mundo', 'Mundo'], ['rio', 'Rio'], ['economia', 'Economia'], ['saude', 'Ciência e saúde']]
 SKIP = re.compile(r'receita|horóscopo|horoscopo|/receitas/|gshow|/horoscopo|palpite', re.I)
 UA = 'Mozilla/5.0 (compatible; MeuPainelNoticias/1.0; +https://github.com/danielsouza2382-source/painel)'
+CACHE_URL = 'https://raw.githubusercontent.com/danielsouza2382-source/painel/news/imgcache.json'
+BADIMG = re.compile(r'logo|\.svg(\?|$)|\.gif(\?|$)|placeholder|default[-_]?(image|img|share|og)|/avatar|sprite|blank|1x1|favicon|icon[-_]', re.I)
+OG = [re.compile(r'<meta\b[^>]*?(?:property|name)\s*=\s*["\'](?:og:image(?::secure_url|:url)?|twitter:image(?::src)?)["\'][^>]*?content\s*=\s*["\']([^"\']+)', re.I),
+      re.compile(r'<meta\b[^>]*?content\s*=\s*["\']([^"\']+)["\'][^>]*?(?:property|name)\s*=\s*["\'](?:og:image(?::secure_url|:url)?|twitter:image(?::src)?)["\']', re.I),
+      re.compile(r'<link\b[^>]*?rel\s*=\s*["\']image_src["\'][^>]*?href\s*=\s*["\']([^"\']+)', re.I)]
+
+
+def good_img(u):
+    return bool(u) and u.startswith('https://') and not BADIMG.search(u)
+
+
+def bigger(u):
+    """Pede ao próprio site uma versão maior quando o endereço tem o tamanho embutido."""
+    u = re.sub(r'(ichef\.bbci\.co\.uk/(?:ace/)?(?:ws|standard)/)\d+/', r'\g<1>800/', u)
+    return u
+
+
+def real_url(u):
+    """Folha: redir.folha.com.br/.../*https://www1.folha.uol.com.br/... -> endereço da matéria."""
+    m = re.search(r'\*(https?://.+)$', u)
+    return m.group(1) if m and 'redir.folha' in u else u
+
+
+def page_img(u):
+    req = urllib.request.Request(u, headers={'User-Agent': UA, 'Accept': 'text/html,*/*;q=0.8', 'Accept-Language': 'pt-BR,pt;q=0.9'})
+    with urllib.request.urlopen(req, timeout=10) as r:
+        txt = r.read(500_000).decode('utf-8', 'replace')
+    for rx in OG:
+        for m in rx.finditer(txt):
+            v = urljoin(u, html.unescape(m.group(1).strip()))
+            if v.startswith('http://'):
+                v = 'https://' + v[7:]
+            if good_img(v):
+                return bigger(v)
+    return ''
+
+
+def load_cache():
+    try:
+        with urllib.request.urlopen(urllib.request.Request(CACHE_URL, headers={'User-Agent': UA}), timeout=15) as r:
+            c = json.loads(r.read())
+        return c if isinstance(c, dict) else {}
+    except Exception:
+        return {}
+
+
+def fill_images(objs, cache, now_ts):
+    """Para as notícias sem foto no feed, busca a foto de capa (og:image) da página, com cache entre as coletas."""
+    need, todo = [], {}
+    for x in objs:
+        if x.get('img'):
+            continue
+        c = cache.get(x['u'])
+        if c and (c[0] or now_ts - c[1] < 3 * 3600):  # sem foto: tenta de novo depois de 3 h
+            x['img'] = c[0] or None
+            continue
+        need.append(x)
+        todo.setdefault(x['u'], None)
+    urls = list(todo)[:120]
+    t0 = time.time()
+
+    def one(u):
+        if time.time() - t0 > 90:
+            return u, None
+        try:
+            return u, page_img(u)
+        except Exception as e:
+            print(f'sem foto {u[:90]}: {e}', file=sys.stderr)
+            return u, ''
+    with ThreadPoolExecutor(max_workers=10) as ex:
+        for u, img in ex.map(one, urls):
+            if img is None:
+                continue
+            todo[u] = img
+            cache[u] = [img, now_ts]
+    for x in need:
+        x['img'] = todo.get(x['u']) or None
+    print(f'fotos: {len(urls)} páginas consultadas, {sum(1 for u in urls if todo.get(u))} com foto', file=sys.stderr)
 NS = {'media': 'http://search.yahoo.com/mrss/', 'atom': 'http://www.w3.org/2005/Atom', 'dc': 'http://purl.org/dc/elements/1.1/',
       'rss1': 'http://purl.org/rss/1.0/', 'content': 'http://purl.org/rss/1.0/modules/content/'}
 STOP = set('''para pela pelo pelos pelas com sem sobre entre apos após ante ate até desde como quando onde porque porquê que qual quais quem cujo
@@ -98,7 +180,11 @@ def parse(raw):
         desc_raw = g('description', 'rss1:description', 'atom:summary', 'content:encoded')
         d = when(g('pubDate', 'dc:date', 'atom:published', 'atom:updated'))
         if title and link.startswith('http'):
-            out.append({'t': title, 'u': link.strip(), 'd': d, 'x': clean(desc_raw, 170), 'img': first_img(it, desc_raw)})
+            img = (first_img(it, desc_raw) or '').strip()
+            if img.startswith('http://'):
+                img = 'https://' + img[7:]
+            out.append({'t': title, 'u': real_url(link.strip()), 'd': d, 'x': clean(desc_raw, 170),
+                        'img': bigger(img) if good_img(img) else None})
     return out
 
 
@@ -167,7 +253,7 @@ def main(path):
         lead = sorted(c['items'], key=lambda i: (rank.get(i['s'], 9), -i['d'].timestamp()))[0]
         newest = max(i['d'] for i in c['items'])
         score = len(srcs) * 3 - (now - newest).total_seconds() / 3600 * 0.25
-        top.append({'t': lead['t'], 'u': lead['u'], 's': lead['s'], 'x': lead['x'], 'img': lead['img'], 'd': newest,
+        top.append({'t': lead['t'], 'u': lead['u'], 's': lead['s'], 'x': lead['x'], 'img': lead['img'], 'd': newest, 'mem': c['items'],
                     'also': [{'s': s, 'u': next(i['u'] for i in c['items'] if i['s'] == s)} for s in srcs if s != lead['s']][:4],
                     'n': len(srcs), 'score': score})
     top.sort(key=lambda c: c['score'], reverse=True)
@@ -182,12 +268,23 @@ def main(path):
                 break
     iso = lambda d: d.strftime('%Y-%m-%dT%H:%M:%SZ')
     per, per_src = {}, {}
-    out_items = []
+    chosen = []
     for x in uniq:  # até 20 por seção, no máximo 7 da mesma fonte, para misturar os jornais
         if per.get(x['sec'], 0) >= 20 or per_src.get((x['sec'], x['s']), 0) >= 7:
             continue
         per[x['sec']] = per.get(x['sec'], 0) + 1
         per_src[(x['sec'], x['s'])] = per_src.get((x['sec'], x['s']), 0) + 1
+        chosen.append(x)
+    # fotos: primeiro as das principais (e de quem mais cobriu o assunto), depois o resto
+    cache = load_cache()
+    now_ts = int(now.timestamp())
+    fill_images(top + [m for c in top for m in c.get('mem', [])] + chosen, cache, now_ts)
+    for c in top:
+        if not c.get('img'):
+            c['img'] = next((m['img'] for m in sorted(c.get('mem', []), key=lambda i: rank.get(i['s'], 9)) if m.get('img')), None)
+        c.pop('mem', None)
+    out_items = []
+    for x in chosen:
         o = {'t': x['t'], 'u': x['u'], 's': x['s'], 'sec': x['sec'], 'd': iso(x['d'])}
         if x['img']:
             o['img'] = x['img']
@@ -199,6 +296,11 @@ def main(path):
             'items': out_items, 'sources': list(sources.values())}
     with open(path, 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
+    cache = {u: v for u, v in cache.items() if isinstance(v, list) and len(v) == 2 and now_ts - v[1] < 48 * 3600}
+    with open(os.path.join(os.path.dirname(os.path.abspath(path)), 'imgcache.json'), 'w', encoding='utf-8') as f:
+        json.dump(cache, f, ensure_ascii=False, separators=(',', ':'))
+    print(f'com foto: {sum(1 for o in out_items if o.get("img"))}/{len(out_items)} notícias, '
+          f'{sum(1 for c in data["top"] if c.get("img"))}/{len(data["top"])} principais', file=sys.stderr)
     ok = sum(1 for s in sources.values() if s['ok'])
     print(f'{len(out_items)} notícias, {len(data["top"])} principais, {ok}/{len(sources)} fontes', file=sys.stderr)
     if not out_items:
