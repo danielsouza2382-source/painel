@@ -28,6 +28,7 @@ FEEDS = [
     ('Agência Brasil', 'saude', 'https://agenciabrasil.ebc.com.br/rss/saude/feed.xml'),
 ]
 SECS = [['brasil', 'Brasil'], ['mundo', 'Mundo'], ['rio', 'Rio'], ['economia', 'Economia'], ['saude', 'Ciência e saúde']]
+SKIP = re.compile(r'receita|horóscopo|horoscopo|/receitas/|gshow|/horoscopo|palpite', re.I)
 UA = 'Mozilla/5.0 (compatible; MeuPainelNoticias/1.0; +https://github.com/danielsouza2382-source/painel)'
 NS = {'media': 'http://search.yahoo.com/mrss/', 'atom': 'http://www.w3.org/2005/Atom', 'dc': 'http://purl.org/dc/elements/1.1/',
       'rss1': 'http://purl.org/rss/1.0/', 'content': 'http://purl.org/rss/1.0/modules/content/'}
@@ -52,13 +53,15 @@ def when(txt):
         return None
     try:
         d = parsedate_to_datetime(txt)
+        if d.tzinfo is None:  # "-0000" no RSS quer dizer UTC
+            d = d.replace(tzinfo=timezone.utc)
     except Exception:
         try:
             d = datetime.fromisoformat(txt.replace('Z', '+00:00'))
         except Exception:
             return None
-    if d.tzinfo is None:
-        d = d.replace(tzinfo=timezone(timedelta(hours=-3)))
+        if d.tzinfo is None:  # sem fuso: horário de Brasília
+            d = d.replace(tzinfo=timezone(timedelta(hours=-3)))
     return d.astimezone(timezone.utc)
 
 
@@ -122,6 +125,8 @@ def main(path):
                 x['d'] = now - timedelta(minutes=10 * i)  # feed sem horário: mantém a ordem dele
             if now - x['d'] > timedelta(hours=36) or x['d'] - now > timedelta(hours=2):
                 continue
+            if SKIP.search(x['t']) or SKIP.search(x['u']):
+                continue
             x.update(s=name, sec=sec)
             keep.append(x)
         st['n'] += len(keep)
@@ -176,12 +181,13 @@ def main(path):
             if len(top) >= 6:
                 break
     iso = lambda d: d.strftime('%Y-%m-%dT%H:%M:%SZ')
-    per = {}
+    per, per_src = {}, {}
     out_items = []
-    for x in uniq:
-        if per.get(x['sec'], 0) >= 20:
+    for x in uniq:  # até 20 por seção, no máximo 7 da mesma fonte, para misturar os jornais
+        if per.get(x['sec'], 0) >= 20 or per_src.get((x['sec'], x['s']), 0) >= 7:
             continue
         per[x['sec']] = per.get(x['sec'], 0) + 1
+        per_src[(x['sec'], x['s'])] = per_src.get((x['sec'], x['s']), 0) + 1
         o = {'t': x['t'], 'u': x['u'], 's': x['s'], 'sec': x['sec'], 'd': iso(x['d'])}
         if x['img']:
             o['img'] = x['img']
