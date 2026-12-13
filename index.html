@@ -529,18 +529,46 @@ form[data-od="0"] .f-sg,form[data-od="0"] .f-od{display:none}
 .conf{margin:16px 0}
 .main[data-v=hoje]{max-width:1840px}
 .hjr{display:none}
-@container (min-width:1150px){.hj{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,27%,430px);gap:24px;align-items:start}.hjm{min-width:0}.hjr{display:block;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:thin;border-radius:var(--r,22px)}.hjm .dgrid:not(.editing) .w[data-wid=news]{display:none}}
+@container (min-width:1040px){.hj{display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,30%,480px);gap:24px;align-items:start}.hjm{min-width:0}.hjr{display:block;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:thin;border-radius:var(--r,22px)}.hjm .dgrid:not(.editing) .w[data-wid=news]{display:none}}
 .newsc>header{display:flex;align-items:center;gap:10px;margin-bottom:8px}.newsc>header h2{flex:1 1 auto;margin:0;font-size:17px;font-weight:750}.newsc .wi{background:color-mix(in srgb,var(--news) 16%,var(--sf));color:var(--news)}
 .ntabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -2px 6px;padding:2px}.ntabs::-webkit-scrollbar{display:none}
 .ntabs button{flex:none;padding:6px 11px;border-radius:99px;border:1px solid var(--ln);font-size:13.5px;font-weight:700;color:var(--mu);background:var(--sf);min-height:34px}
 .ntabs button.on{color:var(--ink);border-color:color-mix(in srgb,var(--c) 60%,var(--ln));background:color-mix(in srgb,var(--c) 13%,var(--sf))}
-.nl{list-style:none;margin:0;padding:0}.nit{padding:11px 0;border-bottom:1px solid var(--ln)}.nit:last-child{border-bottom:0}
-.nit>a{color:var(--ink);text-decoration:none;display:block}.nit>a b{font-weight:700;font-size:15px;line-height:1.35;overflow-wrap:anywhere}.nit>a:hover b,.nit>a:focus-visible b{text-decoration:underline}
-.nit p{margin:4px 0 0;font-size:13.5px;color:var(--mu);line-height:1.4}
-.nit.lead img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:8px;background:var(--sf2)}
-.nmeta{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;margin-top:6px;font-size:12.5px}
-.nsrc{font-weight:750;padding:1px 7px;border-radius:6px;background:var(--sf2);border:1px solid var(--ln);color:var(--ink);text-decoration:none}.nsrc.o{font-weight:600;color:var(--mu)}.nsrc.o:hover{color:var(--ink)}
-.ntip{margin:0 0 2px}.nfoot{margin:10px 0 0}
+.newsbox{container-type:inline-size}
+.ncarw{margin:4px 0 6px}.ncin{position:relative}
+@container (min-width:620px){.nbody{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}.nbody .ncarw{margin:0}.nrest .nsub{margin-top:0}.nrest .ngrid{margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ncar{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px;overscroll-behavior-x:contain}.ncar::-webkit-scrollbar{display:none}
+.nhero{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:block;aspect-ratio:4/3;max-height:460px;color:#fff;text-decoration:none;overflow:hidden;border-radius:16px}
+.newsbox[data-compact="1"] .nhero{aspect-ratio:16/11}
+.nhero:focus-visible{outline:3px solid var(--news);outline-offset:-3px}
+.npic{position:relative;display:block;overflow:hidden;background:linear-gradient(140deg,color-mix(in srgb,var(--c) 75%,#000),color-mix(in srgb,var(--c) 30%,#0b0d10))}
+.nhero .npic{position:absolute;inset:0}
+.npic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.nph{position:absolute;inset:0;display:grid;place-items:center;padding:10px;text-align:center;color:rgba(255,255,255,.9);font-weight:800;font-size:16px;letter-spacing:.01em;line-height:1.15}
+.nhero .nph{display:none}
+.nov{position:absolute;left:0;right:0;bottom:0;padding:48px 16px 50px;background:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,.62) 55%,rgba(0,0,0,0));display:flex;flex-direction:column;gap:6px}
+.ncin:not(:has(.ncarbar)) .nov{padding-bottom:16px}
+.nmt,.ncm{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;font-size:12.5px;line-height:1.3}
+.nmt{color:rgba(255,255,255,.9)}.nmt .nsn{font-weight:750;color:#fff}
+.nmt>span+span::before,.ncm>span+span::before{content:"·";margin-right:6px;opacity:.65}
+.nht{font-size:19px;line-height:1.26;font-weight:750;text-shadow:0 1px 3px rgba(0,0,0,.45);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.newsbox[data-compact="1"] .nht{font-size:17px;-webkit-line-clamp:3}
+.nhero:hover .nht,.nhero:focus-visible .nht{text-decoration:underline;text-decoration-thickness:1.5px}
+.ncarbar{position:absolute;left:0;right:0;bottom:10px;display:flex;align-items:center;gap:6px;padding:0 10px 0 16px;pointer-events:none}
+.ndots{flex:1 1 auto;display:flex;gap:4px;align-items:center}.ndots i{width:12px;height:3px;border-radius:2px;background:rgba(255,255,255,.42);transition:width .2s,background .2s}.ndots i.on{width:22px;background:#fff}
+.ncb{pointer-events:auto;width:34px;height:34px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.9);color:#16181b;display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)}.ncb:hover{background:#fff}.ncb .ic{width:18px;height:18px;stroke-width:2.4}
+.nalso{margin:7px 2px 0;font-size:12.5px;color:var(--mu)}.nalso a{color:var(--ink);font-weight:650}
+.nsub{margin:14px 2px 8px;font-size:12.5px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:var(--mu)}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px 10px;margin-top:10px}
+.ncard{display:flex;flex-direction:column;gap:5px;min-width:0;color:var(--ink);text-decoration:none;border-radius:12px}
+.ncard .npic{aspect-ratio:16/10;border-radius:12px}
+.ncard:hover img{transform:scale(1.04)}.ncard:focus-visible{outline:3px solid var(--news);outline-offset:3px}
+.ncm{color:var(--mu);font-size:12px;margin-top:2px}.ncm .nsn{color:var(--ink);font-weight:750}
+.nct{font-size:14px;line-height:1.32;font-weight:700;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.ncard:hover .nct,.ncard:focus-visible .nct{text-decoration:underline}
+.nmore{display:flex;align-items:center;gap:4px;margin:16px auto 2px;padding:8px 18px;min-height:40px;border-radius:99px;border:1px solid color-mix(in srgb,var(--news) 40%,var(--ln));background:color-mix(in srgb,var(--news) 14%,var(--sf));color:var(--ink);font-weight:700;font-size:14px;cursor:pointer}.nmore .ic{width:16px;height:16px;stroke-width:2.4}
+@media (prefers-reduced-motion:reduce){.npic img,.ndots i{transition:none}.ncard:hover img{transform:none}}
+.nfoot{margin:12px 0 0}
 .falt{margin-bottom:16px}
 .fmr{padding:10px 0;border-bottom:1px solid var(--ln)}.fmr:last-of-type{border-bottom:0}
 .fmh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px}.fmh span{display:flex;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere;font-weight:650}.fmh b{white-space:nowrap}
@@ -1891,19 +1919,50 @@ function newsLoad(force){
 }
 const nAgo=iso=>{const t=Date.parse(iso||'');if(!t)return '';const m=Math.round((Date.now()-t)/6e4);if(m<2)return 'agora';if(m<60)return `há ${m} min`;const hh=Math.round(m/60);if(hh<24)return `há ${hh} h`;const d=new Date(t);return `${['dom','seg','ter','qua','qui','sex','sáb'][d.getDay()]} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 const NSC={top:'var(--news)',brasil:'var(--c1)',mundo:'var(--c7)',rio:'var(--c3)',economia:'var(--c2)',saude:'var(--c6)'};
+const nOk=u=>/^https:\/\//i.test(u||'');
+/* foto da matéria, carregada direto do site do jornal; se não vier (sem internet, site fora do ar), fica a capa colorida com o nome do jornal */
+function nPic(x,sec,eager){
+  const s=String(x.s||'');
+  return `<span class="npic" style="--c:${NSC[sec]||'var(--news)'}"><span class="nph" aria-hidden="true">${h(s)}</span>${nOk(x.img)?`<img src="${h(x.img)}" alt="" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span>`;
+}
 function newsInner(compact){
   if(!NEWS)return `<p class="empty">${navigator.onLine?'Buscando as manchetes…':'Sem internet agora. As manchetes aparecem quando você se conectar.'}</p>`;
   const secs=[['top','Principais']].concat(Array.isArray(NEWS.secs)?NEWS.secs.filter(s=>Array.isArray(s)&&s.length===2):[]),tab=secs.some(s=>s[0]===ui.newsTab)?ui.newsTab:'top';
-  const L=(tab==='top'?NEWS.top:(NEWS.items||[]).filter(x=>x&&x.sec===tab))||[],lim=compact?5:tab==='top'?8:12;
-  const ok=u=>/^https:\/\//i.test(u||'');
-  const row=(x,i)=>{const lead=!compact&&i===0&&ok(x.img);return `<li class="nit ${lead?'lead':''}">${lead?`<img src="${h(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<a href="${ok(x.u)?h(x.u):'#'}" target="_blank" rel="noopener"><b>${h(x.t)}</b></a>${!compact&&x.x&&(tab==='top'?i<3:i===0)?`<p>${h(x.x)}</p>`:''}<span class="nmeta"><span class="nsrc">${h(x.s||'')}</span>${(Array.isArray(x.also)?x.also:[]).filter(a=>a&&ok(a.u)).map(a=>`<a class="nsrc o" href="${h(a.u)}" target="_blank" rel="noopener">${h(a.s)}</a>`).join('')}<span class="mu">${nAgo(x.d)}</span></span></li>`};
+  const items=(Array.isArray(NEWS.items)?NEWS.items:[]).filter(x=>x&&x.t&&nOk(x.u));
+  const top=(Array.isArray(NEWS.top)?NEWS.top:[]).filter(x=>x&&x.t&&nOk(x.u));
+  // carrossel: manchetes com foto; embaixo, cartões com as demais
+  let slides,rest;
+  if(tab==='top'){
+    const wi=top.filter(x=>nOk(x.img));slides=(wi.length>=3?wi:top).slice(0,6);
+    const seen=new Set(slides.map(x=>x.u)),tt=new Set(slides.map(x=>x.t.toLowerCase()));
+    rest=top.filter(x=>!seen.has(x.u)).concat(items.slice().sort((a,b)=>Date.parse(b.d||0)-Date.parse(a.d||0))).filter(x=>{const k=x.t.toLowerCase();if(seen.has(x.u)||tt.has(k))return false;seen.add(x.u);tt.add(k);return true});
+  }else{
+    const L=items.filter(x=>x.sec===tab),wi=L.filter(x=>nOk(x.img));
+    slides=(wi.length?wi:L).slice(0,compact?3:4);const sk=new Set(slides.map(x=>x.u));rest=L.filter(x=>!sk.has(x.u));
+  }
+  const secOf=x=>tab==='top'?(x.sec||'top'):tab;
+  const per=compact?4:12,shown=Math.min(rest.length,per*(1+(ui.newsMore||0)));
+  const meta=(x,also)=>`<span class="nsn">${h(x.s||'')}</span>${also?`<span class="nplus">+${also} ${also>1?'jornais':'jornal'}</span>`:''}<span class="nag">${nAgo(x.d)}</span>`;
+  const alsoOf=x=>(Array.isArray(x.also)?x.also:[]).filter(a=>a&&a.s&&nOk(a.u));
+  const car=slides.length?`<div class="ncarw" role="region" aria-roledescription="carrossel" aria-label="${tab==='top'?'Principais manchetes':'Destaques'}">
+    <div class="ncin"><div class="ncar" onscroll="ncarSync(this)">${slides.map((x,i)=>`<a class="nhero" href="${h(x.u)}" target="_blank" rel="noopener" aria-label="${h(x.t)} (${i+1} de ${slides.length})">${nPic(x,secOf(x),i===0)}<span class="nov"><span class="nmt">${meta(x,alsoOf(x).length)}</span><b class="nht">${h(x.t)}</b></span></a>`).join('')}</div>
+    ${slides.length>1?`<div class="ncarbar"><span class="ndots" aria-hidden="true">${slides.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</span><button class="ncb" data-act="ncar" data-d="-1" aria-label="Manchete anterior">${ic('left')}</button><button class="ncb" data-act="ncar" data-d="1" aria-label="Próxima manchete">${ic('right')}</button></div>`:''}</div>
+    ${slides.map((x,i)=>{const a=alsoOf(x);return a.length?`<p class="nalso" data-al="${i}" ${i?'hidden':''}>Também em ${a.map(o=>`<a href="${h(o.u)}" target="_blank" rel="noopener">${h(o.s)}</a>`).join(' · ')}</p>`:''}).join('')}
+  </div>`:'';
+  const card=x=>`<a class="ncard" href="${h(x.u)}" target="_blank" rel="noopener">${nPic(x,secOf(x),false)}<span class="ncm">${meta(x,alsoOf(x).length)}</span><b class="nct">${h(x.t)}</b></a>`;
   const stale=Date.now()-Date.parse(NEWS.updated||0)>6*3600e3;
   return `<div class="ntabs" role="tablist" aria-label="Seções de notícias">${secs.map(([k,n])=>`<button role="tab" aria-selected="${k===tab}" class="${k===tab?'on':''}" data-act="ntab" data-t="${h(k)}" style="--c:${NSC[k]||'var(--ink)'}">${h(n)}</button>`).join('')}</div>
-  ${tab==='top'&&!compact?'<p class="hint ntip">Os assuntos que mais jornais estão cobrindo agora.</p>':''}
-  ${L.length?`<ol class="nl">${L.slice(0,lim).map(row).join('')}</ol>`:'<p class="empty">Nada nesta seção agora.</p>'}
+  ${!slides.length&&!rest.length?'<p class="empty">Nada nesta seção agora.</p>':''}
+  <div class="nbody">${car}
+  ${rest.length?`<div class="nrest">${tab==='top'?'<h3 class="nsub">Últimas notícias</h3>':''}<div class="ngrid">${rest.slice(0,shown).map(card).join('')}</div>${shown<rest.length?`<button class="nmore" data-act="nmore">Ver mais ${ic('right')}</button>`:''}</div>`:''}</div>
   <p class="hint nfoot">${stale?'<b class="neg">Pode estar desatualizado.</b> ':''}Atualizado ${nAgo(NEWS.updated)}${compact?'':' · '+(NEWS.sources||[]).filter(s=>s&&s.ok).map(s=>h(s.name)).join(', ')}</p>`;
 }
-function newsPaint(){for(const el of document.querySelectorAll('.newsbox'))el.innerHTML=newsInner(el.dataset.compact==='1')}
+/* marca a bolinha da manchete visível e mostra os outros jornais que cobriram aquela */
+window.ncarSync=el=>{const w=el.closest('.ncarw');if(!w)return;const i=Math.round(el.scrollLeft/Math.max(1,el.clientWidth));if(w._i===i)return;w._i=i;w.querySelectorAll('.ndots i').forEach((d,k)=>d.classList.toggle('on',k===i));w.querySelectorAll('[data-al]').forEach(p=>{p.hidden=+p.dataset.al!==i})};
+function newsPaint(){
+  const key=(NEWS?NEWS.updated:'-')+'|'+(ui.newsTab||'')+'|'+(ui.newsMore||0)+'|'+navigator.onLine;
+  for(const el of document.querySelectorAll('.newsbox')){if(el.dataset.k===key&&el.firstElementChild)continue;el.dataset.k=key;el.innerHTML=newsInner(el.dataset.compact==='1')}
+}
 WR.news=()=>{newsLoad();return{links:'<button class="lnk" data-act="nref">atualizar</button>',body:`<div class="newsbox" data-compact="1">${newsInner(true)}</div>`}};
 function newsRail(){newsLoad();return `<aside class="hjr" aria-label="Notícias"><section class="card newsc"><header><span class="wi">${ic('news')}</span><h2>Notícias de hoje</h2><button class="lnk" data-act="nref">atualizar</button></header><div class="newsbox">${newsInner(false)}</div></section></aside>`}
 
@@ -2645,7 +2704,9 @@ const ACT={
   fxnew:()=>fxForm(),fxedit:el=>fxForm(el.dataset.id),
   fxall:()=>{const M=mer(),open_=new Set(M.list.filter(x=>x&&!x.ck).map(x=>nkey(x.n)));let n=0;for(const f of M.fixos){if(!f||!f.n||open_.has(nkey(f.n)))continue;M.list.push({id:nid(),n:f.n,q:f.q||'',c:f.c&&MCN[f.c]?f.c:mcatOf(f.n),ts:Date.now()+n});n++}save('mer');render();toast(n?plural(n,'item foi','itens foram')+' para a lista':'Tudo já estava na lista')},
   mermax:()=>maxForm(),
-  ntab:el=>{ui.newsTab=el.dataset.t;saveUi();newsPaint()},
+  ntab:el=>{ui.newsTab=el.dataset.t;ui.newsMore=0;saveUi();newsPaint()},
+  nmore:()=>{ui.newsMore=(ui.newsMore||0)+1;newsPaint()},
+  ncar:el=>{const c=el.closest('.ncin')&&el.closest('.ncin').querySelector('.ncar');if(!c)return;const n=c.children.length,w=Math.max(1,c.clientWidth),i=Math.round(c.scrollLeft/w),j=(i+(+el.dataset.d||1)+n)%n;c.scrollTo({left:j*w,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},
   nref:()=>{newsLoad(true);toast('Atualizando as notícias…')},
   falnew:()=>falForm(),faledit:el=>falForm(el.dataset.id),flim:el=>flimForm(el.dataset.s),falcfg:()=>falCfgForm(),
   faldel:el=>confirmBox('Excluir esta falta?','',[['Excluir',()=>{const F=fal();F.faltas=F.faltas.filter(x=>x&&x.id!==el.dataset.id);save('facul');fin('Falta excluída')},'danger']]),

@@ -6,7 +6,7 @@ da foto de capa (a do feed ou, se faltar, a que a própria página divulga em og
 prévia de link). As fotos não são copiadas: o app as carrega direto do site do jornal."""
 import json, os, re, sys, html, time, unicodedata
 import urllib.request
-from urllib.parse import urljoin
+from urllib.parse import urljoin, quote
 from concurrent.futures import ThreadPoolExecutor
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
@@ -58,7 +58,8 @@ def real_url(u):
 
 
 def page_img(u):
-    req = urllib.request.Request(u, headers={'User-Agent': UA, 'Accept': 'text/html,*/*;q=0.8', 'Accept-Language': 'pt-BR,pt;q=0.9'})
+    # endereços com acento (DW) precisam ir codificados na requisição
+    req = urllib.request.Request(quote(u, safe=":/?&=%#+,;@!$'()*~"), headers={'User-Agent': UA, 'Accept': 'text/html,*/*;q=0.8', 'Accept-Language': 'pt-BR,pt;q=0.9'})
     with urllib.request.urlopen(req, timeout=10) as r:
         txt = r.read(500_000).decode('utf-8', 'replace')
     for rx in OG:
