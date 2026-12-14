@@ -119,10 +119,10 @@ a{color:inherit}
 .dots{display:flex;gap:3px;height:6px}.dots i{width:5px;height:5px;border-radius:50%;background:var(--ag)}
 .tl{list-style:none;margin:0;padding:0}
 .tl>li{border-top:1px solid var(--ln)}.tl>li:first-child{border-top:0}
-.tlr{display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;padding:13px 0;width:100%;text-align:left;align-items:start}
+.tlr{display:grid;grid-template-columns:minmax(78px,max-content) minmax(0,1fr);gap:14px;padding:13px 0;width:100%;text-align:left;align-items:start}
 .tl-t{font-size:23px;font-weight:800;letter-spacing:-.03em;line-height:1.05;white-space:nowrap}
 .tl-t small{display:block;font-size:13px;color:var(--mu);font-weight:600;letter-spacing:0;margin-top:4px}
-.tl-b{display:grid;gap:2px}.tl-b b{font-size:16.5px;font-weight:700;display:flex;align-items:center;gap:9px}
+.tl-b{display:grid;gap:2px;min-width:0}.tl-b b{display:block;font-size:16.5px;font-weight:700;line-height:1.35;overflow-wrap:break-word}.tl-b b .tt{flex:none}.tl-b b .dot{vertical-align:1px;margin-right:8px}.tl-b b .ptag{margin-left:8px;vertical-align:2px}
 .tl-b>span{font-size:14px}
 .tlr.past{opacity:.45}.tlr.nowr .tl-t{color:var(--now)}
 .nowt{font-style:normal;color:var(--now);font-weight:800}
@@ -154,7 +154,7 @@ a{color:inherit}
 details summary{cursor:pointer;font-weight:700;color:var(--mu);font-size:14px;padding:14px 0 4px;min-height:44px}
 /* agenda */
 .tbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
-.tbar h2{font-size:22px;font-weight:800;margin:0;flex:1 1 200px;letter-spacing:-.02em;white-space:nowrap}
+.tbar h2{font-size:22px;font-weight:800;margin:0;flex:1 1 auto;letter-spacing:-.02em;min-width:0}
 .navd{display:flex;gap:4px;align-items:center}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:8px;font-size:13px;font-weight:650;background:color-mix(in srgb,var(--c) 16%,var(--sf));max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-height:28px;text-align:left}
 .chip .ic{width:14px;height:14px;stroke-width:2.6}
@@ -179,7 +179,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--mu);font-size:14px;pa
 .wkd b{font-size:18px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;font-weight:750}
 .wkd.td b{background:var(--now);color:var(--onnow)}.wkd:hover b{background:var(--sf2)}.wkd.td:hover b{background:var(--now)}
 .wkg{font-size:13px;color:var(--mu);text-align:right;padding:6px 8px 6px 0;line-height:1.1}
-.wka{display:flex;flex-direction:column;gap:3px;padding:4px;border-left:1px solid var(--ln);min-height:10px}
+.wka{display:flex;flex-direction:column;gap:3px;padding:4px;border-left:1px solid var(--ln);min-height:10px}.wka .chip{display:block;white-space:normal;overflow-wrap:break-word;line-height:1.25;padding:5px 7px;height:auto;min-height:0}.wka .chip>.ic{display:inline-block;vertical-align:-2px;margin-right:4px}.wka .chip>.pdot{margin-right:5px}
 .wl{display:grid;gap:10px}
 .wld{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:12px}
 .wlh{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:flex-start}
@@ -199,7 +199,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--mu);font-size:14px;pa
 .mn{font-weight:750;font-size:14px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%}
 .mc.td .mn{background:var(--now);color:var(--onnow)}
 .mc.sel{box-shadow:inset 0 0 0 2px var(--ac)}
-.mchip{font-size:13px;padding:1px 6px;border-radius:6px;background:color-mix(in srgb,var(--c) 17%,var(--sf));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.mchip{font-size:13px;padding:2px 6px;border-radius:6px;background:color-mix(in srgb,var(--c) 17%,var(--sf));white-space:normal;overflow:hidden;overflow-wrap:break-word;hyphens:auto;line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--mlc,4);color:var(--ink);flex:none}.mchip .mct{font-size:11.5px;font-weight:650;color:var(--mu)}.mchip:has(.mct){--mlc:5}
 .mmore{font-size:13px;color:var(--mu);padding-left:4px}
 .mdots{display:none;gap:3px;flex-wrap:wrap;justify-content:center}.mdots i{width:6px;height:6px;border-radius:50%;background:var(--c)}
 .selp{margin-top:14px}
@@ -447,7 +447,7 @@ button.blk:not([aria-disabled]):hover{filter:brightness(1.08)}
 @container (min-width:600px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.dgrid>.w-s{grid-column:auto/span 1}.dgrid>.w-m{grid-column:auto/span 2}}
 @container (min-width:1100px){.dgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .w{background:color-mix(in srgb,var(--tone) 8%,var(--sf));border-color:color-mix(in srgb,var(--tone) 28%,var(--ln));container-type:inline-size;display:flex;flex-direction:column;min-width:0}
-.w>header{gap:10px;margin-bottom:12px}.w>header h2{font-size:17px}
+.w>header{gap:10px;margin-bottom:12px}.whl{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;margin-left:auto;gap:0 2px;max-width:100%}.w>header h2{font-size:17px}
 .wi{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--tone);color:var(--ton,var(--onc));flex:none}.wi .ic{width:19px;height:19px}
 .w .bar{background:color-mix(in srgb,var(--tone) 10%,var(--sf2))}
 .w .wsd:hover,.w .tlr:hover{background:color-mix(in srgb,var(--tone) 10%,transparent)}
@@ -495,20 +495,22 @@ button.blk:not([aria-disabled]):hover{filter:brightness(1.08)}
 .tlli.done .cb,.wlrow.done .cb{background:var(--ag);border-color:var(--ag);color:#fff}
 .w .tlli{border-color:color-mix(in srgb,var(--tone) 18%,var(--ln))}
 .tday{align-self:center;flex:none}
-.todoq{display:grid;grid-template-columns:minmax(0,1fr) 118px 46px;gap:8px;margin-top:10px}.todoq .btn{padding:0;min-height:46px}
+.tlr1{grid-template-columns:minmax(0,1fr)}.tlr1 .tl-b{gap:3px}.tlr1 .tl-b>.mu{font-size:13px;font-weight:600}
+@container (max-width:420px){.tlr{grid-template-columns:minmax(60px,max-content) minmax(0,1fr);gap:10px}.tl-t{font-size:19px}.tlr1{grid-template-columns:minmax(0,1fr)}.tlli{gap:10px}}
+.todoq{display:grid;grid-template-columns:minmax(0,1fr) max-content 46px;gap:8px;margin-top:10px}.todoq select{min-width:0}.todoq .btn{padding:0;min-height:46px}
 .wlrow{display:flex;gap:10px;align-items:center}.wlrow .cb{width:24px;height:24px}.wlrow .wli{flex:1;min-width:0}
 .wlrow.done .wli{opacity:.55}.wlrow.done .wli span{text-decoration:line-through}
 .mchip.done{text-decoration:line-through;opacity:.55}
-.ev .evb{position:absolute;inset:0;padding:3px 26px 3px 7px;display:flex;flex-direction:column;text-align:left;overflow:hidden}
-.ev .evb b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ev .evb span{color:var(--mu);white-space:nowrap;overflow:hidden}
-.evc{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:6px;border:1.5px solid color-mix(in srgb,var(--c) 70%,var(--ink));background:var(--sf);display:grid;place-items:center;z-index:2}
+.ev .evb{position:absolute;inset:0;padding:4px 5px 3px 6px;display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;column-gap:40px;text-align:left;overflow:hidden}.ev .evb>*{width:100%}.evsp{display:inline-block;width:17px;height:1px}
+.ev .evb b{font-weight:700;overflow:hidden;white-space:normal;overflow-wrap:break-word;hyphens:auto;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--lc,2);flex:none}.ev .evb span{color:var(--mu);white-space:normal;flex:none}
+.evc{position:absolute;top:4px;left:4px;width:18px;height:18px;border-radius:6px;border:1.5px solid color-mix(in srgb,var(--c) 70%,var(--ink));background:var(--sf);display:grid;place-items:center;z-index:2}
 .evc::after{content:"";position:absolute;inset:-8px}.evc .ic{width:13px;height:13px;stroke-width:3}
 .ev.done{opacity:.6}.ev.done .evb b{text-decoration:line-through}.ev.done .evc{background:var(--c);border-color:var(--c);color:#fff}
 .ptag{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:99px;font-size:13px;font-weight:750;line-height:1;background:color-mix(in srgb,var(--pc) 15%,var(--sf));color:var(--ink);border:1px solid color-mix(in srgb,var(--pc) 50%,transparent);flex:none;white-space:nowrap;vertical-align:1px}
 .ptag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pc)}
 .pdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pc);margin-right:5px;flex:none;vertical-align:1px;box-shadow:0 0 0 1.5px var(--sf)}
-.tl-b b{flex-wrap:wrap;row-gap:4px}.tlli.done .ptag{opacity:.6}
-@media(max-width:420px){.todoq{grid-template-columns:minmax(0,1fr) 46px}.todoq select{grid-column:1/-1;grid-row:2}}
+.tlli.done .ptag{opacity:.6}
+@container (max-width:520px){.todoq{grid-template-columns:minmax(0,1fr) 46px}.todoq input{grid-column:1/-1}.todoq select{grid-column:1;grid-row:2}.todoq .btn{grid-column:2;grid-row:2}}
 /* contas */
 .cthero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;margin-bottom:16px;align-items:start}
 @container (max-width:760px){.cthero{grid-template-columns:minmax(0,1fr)}}
@@ -1039,7 +1041,7 @@ WR.agenda=()=>{
   const ndn=evs.filter(e=>evDone(e,t)).length,ot=oldTodos();
   const prog=evs.length?`<div class="mrow" style="margin-top:2px"><span><b>${ndn}</b> de ${evs.length} feitos hoje</span>${ndn===evs.length?'<span class="pos" style="font-weight:700">tudo feito!</span>':''}</div><div class="bar thin" style="--c:var(--ag);margin-bottom:6px"><i style="width:${(ndn/evs.length*100).toFixed(1)}%"></i></div>`:'';
   ot.sort((a,b)=>byPri(a,b)||b.d.localeCompare(a.d));
-  const late=ot.length?`<div class="nxt"><h4>Ficou pendente</h4><ul class="tl">${ot.slice(0,5).map(e=>`<li class="tlli">${evCb(e,e.d)}<button class="tlr" data-act="evopen" data-id="${h(e.id)}" data-day="${e.d}"><span class="tl-t"><small style="margin:0">${dd(e.d,t)===1?'ontem':fShort(e.d)}</small></span><span class="tl-b"><b><span class="tt">${h(e.t)}</span>${ptag(e.p)}</b></span></button><button class="btn sm ghost tday" data-act="todomv" data-id="${h(e.id)}">Para hoje</button></li>`).join('')}</ul></div>`:'';
+  const late=ot.length?`<div class="nxt"><h4>Ficou pendente</h4><ul class="tl">${ot.slice(0,5).map(e=>`<li class="tlli">${evCb(e,e.d)}<button class="tlr tlr1" data-act="evopen" data-id="${h(e.id)}" data-day="${e.d}"><span class="tl-b"><b><span class="tt">${h(e.t)}</span>${ptag(e.p)}</b><span class="mu">${dd(e.d,t)===1?'ontem':fShort(e.d)}</span></span></button><button class="btn sm ghost tday" data-act="todomv" data-id="${h(e.id)}">Para hoje</button></li>`).join('')}</ul></div>`:'';
   const quick=`<form data-form="todo" class="todoq"><input type="text" name="t" maxlength="120" placeholder="Adicionar tarefa para hoje…" autocomplete="off" aria-label="Nova tarefa para hoje"><select name="p" aria-label="Prioridade da tarefa"><option value="">Prioridade</option>${Object.entries(PRI).map(([k,[n]])=>`<option value="${k}" ${ui.todoP===k?'selected':''}>${n}</option>`).join('')}</select><button class="btn" aria-label="Adicionar tarefa">${ic('plus')}</button></form>`;
   const nx=[1,2,3].map(i=>{const d=addD(t,i),ev=eventsOn(d);return `<button class="nxd" data-act="agday" data-day="${d}"><b>${i===1?'Amanhã':cap(WDF[dow(d)])}</b><span>${ev.length?ev.slice(0,3).map(e=>(e.all?'':h(e.s)+' ')+h(e.t)).join(' · ')+(ev.length>3?' …':''):'livre'}</span></button>`}).join('');
   return{links:'<button class="lnk" data-act="goag">Ver semana</button>',body:`<div class="wstrip">${strip}</div>${prog}<ul class="tl">${rows}</ul>${quick}${late}<div class="nxt"><h4>Próximos dias</h4>${nx}</div>`};
@@ -1301,7 +1303,7 @@ VR.hoje=()=>{
   o+=`<div class="dgrid ${ed?'editing':''}">${vis.map((k,i)=>{
     const W=WIDGETS[k],sz=dc.size[k];let r;try{r=WR[k]()}catch(e){console.error(e);r={links:'',body:'<p class="empty">Não foi possível mostrar este bloco.</p>'}}
     const bar=ed?`<div class="wbar"><button class="iconbtn" data-act="wmv" data-w="${k}" data-d="-1" aria-label="Mover ${W.t} para antes" ${i===0?'disabled':''}>${ic('up')}</button><button class="iconbtn" data-act="wmv" data-w="${k}" data-d="1" aria-label="Mover ${W.t} para depois" ${i===vis.length-1?'disabled':''}>${ic('down')}</button><span class="sp"></span><div class="seg" role="group" aria-label="Tamanho">${['s','m','l'].map(z=>`<button class="${sz===z?'on':''}" data-act="wsz" data-w="${k}" data-z="${z}" aria-label="${SZN[z]}" aria-pressed="${sz===z}">${z==='s'?'P':z==='m'?'M':'G'}</button>`).join('')}</div><button class="iconbtn" data-act="whide" data-w="${k}" aria-label="Ocultar ${W.t}">${ic('eyeoff')}</button></div>`:'';
-    return `<section class="card w w-${sz}" style="--tone:${W.tone}${W.on?';--ton:'+W.on:''}" data-wid="${k}" ${ed?`draggable="true" data-wdrag="${k}"`:''}>${bar}<header><span class="wi">${ic(W.icon)}</span><h2>${W.t}</h2>${ed?'':r.links}</header><div class="wc">${r.body}</div></section>`;
+    return `<section class="card w w-${sz}" style="--tone:${W.tone}${W.on?';--ton:'+W.on:''}" data-wid="${k}" ${ed?`draggable="true" data-wdrag="${k}"`:''}>${bar}<header><span class="wi">${ic(W.icon)}</span><h2>${W.t}</h2>${ed||!r.links?'':`<span class="whl">${r.links}</span>`}</header><div class="wc">${r.body}</div></section>`;
   }).join('')}</div>`;
   if(!vis.length)o+=`<p class="empty">Todos os blocos estão ocultos. Toque em “Personalizar” para mostrar de novo.</p>`;
   return dc.hide.includes('news')?o:`<div class="hj"><div class="hjm">${o}</div>${newsRail()}</div>`;
@@ -1330,7 +1332,7 @@ function dayCol(day,h0,h1){
     const st=Math.max(it.s,h0*60),en=Math.min(Math.max(it.en,it.s+20),h1*60);
     const top=(st-h0*60)/60*HH,ht=Math.max((en-st)/60*HH-2,22),e=it.e;
     const dn=evDone(e,day);
-    s+=`<div class="ev ${dn?'done':''}" style="--c:${cc(e.c)};top:${top}px;height:${ht}px;left:calc(${it.c/it.n*100}% + 2px);width:calc(${100/it.n}% - 4px)"><button class="evb" data-act="evopen" data-id="${h(e.id)}" data-day="${day}"><b>${pdot(e.p)}${h(e.t)}</b>${ht>34?`<span>${h(e.s)}${e.e?'–'+h(e.e):''}</span>`:''}</button><button class="evc" data-act="evdone" data-id="${h(e.id)}" data-day="${day}" aria-label="${dn?'Desmarcar':'Marcar como feito'}: ${h(e.t)}" aria-pressed="${dn}">${dn?ic('check'):''}</button></div>`;
+    s+=`<div class="ev ${dn?'done':''}" style="--c:${cc(e.c)};top:${top}px;height:${ht}px;left:calc(${it.c/it.n*100}% + 2px);width:calc(${100/it.n}% - 4px)"><button class="evb" data-act="evopen" data-id="${h(e.id)}" data-day="${day}" style="--lc:${Math.max(1,Math.floor((ht-6)/16))}"><b><i class="evsp" aria-hidden="true"></i> ${pdot(e.p)}${h(e.t)}</b>${ht>34?`<span>${h(e.s)}${e.e?'–<wbr>'+h(e.e):''}</span>`:''}</button><button class="evc" data-act="evdone" data-id="${h(e.id)}" data-day="${day}" aria-label="${dn?'Desmarcar':'Marcar como feito'}: ${h(e.t)}" aria-pressed="${dn}">${dn?ic('check'):''}</button></div>`;
   }
   if(isT){const m=nowMin();if(m>=h0*60&&m<=h1*60)s+=`<div class="nowl" style="top:${(m-h0*60)/60*HH}px"></div>`}
   return s+'</div>';
@@ -1364,7 +1366,7 @@ VR.agenda=()=>{
     let g=wdOrder().map(i=>`<div class="mh">${WD[i]}</div>`).join('');
     for(let i=0;i<weeks*7;i++){
       const x=addD(start,i),ev=eventsOn(x),tk=tasksDue(x).filter(k=>!k.done),all=ev.length+tk.length;
-      const chips=ev.slice(0,3).map(e=>`<span class="mchip ${evDone(e,x)?'done':''}" style="--c:${cc(e.c)}">${pdot(e.p)}${e.all?'':h(e.s)+' '}${h(e.t)}</span>`).join('')+(ev.length<3?tk.slice(0,3-ev.length).map(k=>`<span class="mchip" style="--c:${k.c}">✓ ${h(k.t)}</span>`).join(''):'');
+      const chips=ev.slice(0,3).map(e=>`<span class="mchip ${evDone(e,x)?'done':''}" style="--c:${cc(e.c)}">${e.all?'':`<small class="mct">${h(e.s)}</small> `}${pdot(e.p)}${h(e.t)}</span>`).join('')+(ev.length<3?tk.slice(0,3-ev.length).map(k=>`<span class="mchip" style="--c:${k.c}">✓ ${h(k.t)}</span>`).join(''):'');
       g+=`<div class="mc ${pd(x).getMonth()!==mo?'out':''} ${x===t?'td':''} ${x===ui.agSel?'sel':''}" data-act="agsel" data-day="${x}" role="button" tabindex="0" aria-label="${fLong(x)}"><span class="mn">${pd(x).getDate()}</span>${mob?`<span class="mdots">${ev.slice(0,3).map(e=>`<i style="--c:${cc(e.c)}"></i>`).join('')}${tk.length&&ev.length<3?'<i style="--c:var(--fac)"></i>':''}</span>`:chips+(all>3?`<span class="mmore">+${all-3}</span>`:'')}</div>`;
     }
     body=`<div class="mg">${g}</div>`+dayPanel(ui.agSel);
