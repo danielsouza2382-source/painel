@@ -37,3 +37,5 @@ Em <https://danielsouza2382-source.github.io/painel/livros/> fica o app de livro
 ## Minha trilha
 
 Em <https://danielsouza2382-source.github.io/painel/trilha/> fica o app da trilha do curso (pasta `trilha/`). Aqui só está o currículo: as notas, as anotações e as aulas ficam no repositório privado de dados, em `trilha/trilha.json` e `trilha/aulas.json`, com o mesmo token do painel. No mesmo navegador do painel ele já entra conectado; também pode ser instalado na tela inicial.
+
+O botão “Atualizar com o PDF do histórico” lê o Histórico Escolar do idUFF no próprio aparelho, com a biblioteca pdf.js (Mozilla, licença Apache 2.0, arquivos `pdf.js` e `pdf.worker.js`). O PDF não é enviado nem guardado.
