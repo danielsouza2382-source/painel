@@ -33,3 +33,7 @@ Em <https://danielsouza2382-source.github.io/painel/cinemateca/> fica o app de f
 ## Minha biblioteca
 
 Em <https://danielsouza2382-source.github.io/painel/livros/> fica o app de livros (pasta `livros/`). Ele usa o mesmo repositório privado de dados e o mesmo token do painel, num arquivo só dele: `livros/livros.json`. A busca de capas e dados usa o Google Livros e o Open Library, que não pedem chave. No mesmo navegador do painel ou da cinemateca ele já entra conectado; também pode ser instalado na tela inicial.
+
+## Minha trilha
+
+Em <https://danielsouza2382-source.github.io/painel/trilha/> fica o app da trilha do curso (pasta `trilha/`). Aqui só está o currículo: as notas, as anotações e as aulas ficam no repositório privado de dados, em `trilha/trilha.json` e `trilha/aulas.json`, com o mesmo token do painel. No mesmo navegador do painel ele já entra conectado; também pode ser instalado na tela inicial.

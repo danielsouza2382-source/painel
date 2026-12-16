@@ -1,0 +1,309 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Minha trilha</title>
+<meta name="description" content="As 12 etapas do curso de Medicina, com pré-requisitos, notas, ementas e temas.">
+<meta name="theme-color" content="#2b1b45"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Trilha">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17101c);--ink:light-dark(#2a1733,#f6ecf6);--mut:light-dark(#655370,#bdaec4);--line:light-dark(#d9cede,#463a4d);--card:light-dark(#fff,#221829);--sky:light-dark(#ffd3a3,#2b1b45);--sun:light-dark(#fff3da,#f4dfb4);--far:light-dark(#f2ab86,#47305f);--mid:light-dark(#d67f75,#5c3a68);--b1:light-dark(#2b7650,#2f7d57);--b2:light-dark(#1a659b,#2a6f9f);--b3:light-dark(#74367f,#814590);--t1:light-dark(#e2f1e6,#13291e);--t2:light-dark(#dcecf8,#10263a);--t3:light-dark(#f0e2f3,#2c1833);--now:light-dark(#d02535,#ff7a80);--nowb:light-dark(#d02535,#c93644)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:calc(68px + env(safe-area-inset-top))}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}h2{font-size:clamp(27px,3.4vw,36px);line-height:1.1;font-weight:800;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--now);outline-offset:2px}
+.w{padding:clamp(32px,5vw,64px) max(16px,calc((100vw - 1240px)/2))}.w>p{max-width:66ch;margin-top:10px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1.5px solid var(--line);background:var(--card);border-radius:22px;min-height:44px;padding:8px 16px;font-weight:600;font-size:16px;text-align:left;line-height:1.2}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.top{position:sticky;top:0;z-index:8;background:#2b1b45;color:#fff;display:flex;align-items:center;gap:12px;padding:calc(6px + env(safe-area-inset-top)) max(16px,calc((100vw - 1240px)/2)) 6px}.top b{font-size:20px;font-weight:800;margin-right:auto;white-space:nowrap}
+#sy{border:1.5px solid #fff5;background:none;color:#fff;border-radius:22px;min-height:44px;padding:6px 14px;font-weight:600;font-size:15px;line-height:1.15}#sy::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:#c9bdd6}#sy[data-s=ok]::before{background:#5fd08d}#sy[data-s=sync]::before,#sy[data-s=off]::before{background:#ffd27a}#sy[data-s=err]::before,#sy[data-s=auth]::before{background:#ff7a80}
+nav{display:flex;gap:4px}nav a{color:#fff;text-decoration:none;font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:4px 12px;border-radius:12px;font-size:16px;line-height:1.1}nav svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav a[aria-current]{background:#fff;color:#2b1b45}
+@media(max-width:999px){nav{position:fixed;inset:auto 0 0;z-index:10;background:#2b1b45;padding:6px max(8px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}nav a{flex:1;flex-direction:column;gap:3px;font-size:13px;padding:5px 2px;min-height:52px}body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}}
+dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);width:min(520px,calc(100vw - 24px));max-height:88vh;overflow:auto;padding:22px}dialog::backdrop{background:#150b22b3}dialog h2{font-size:26px}dialog p{margin-top:10px}dialog label{display:block;font-weight:600;margin-top:14px}dialog input{display:block;width:100%;height:48px;margin-top:6px;border:1.5px solid var(--mut);border-radius:10px;background:var(--card);padding:0 12px;font-size:16px}dialog .chips{margin-top:20px}dialog .e{color:var(--now);font-weight:600}dialog ol{padding-left:22px}#qr svg{display:block;width:240px;height:240px;margin:16px auto 0;background:#fff}
+#to{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;max-width:calc(100vw - 32px);width:max-content}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--sky);position:relative;overflow:hidden}
+.hero div{padding:clamp(24px,4vw,48px) max(16px,calc((100vw - 1240px)/2)) 0}.hero p{font-size:19px;line-height:1.4;margin-top:14px;max-width:34ch}
+#mt{display:block;width:100%;height:310px;margin-top:4px}#mt text{font-family:Barlow,"Segoe UI",sans-serif;font-weight:700}#mt g[role]{cursor:pointer}
+@media(min-width:900px){.hero div{position:absolute;inset:0 auto auto 0;z-index:1;width:56%;padding-right:0;pointer-events:none}#mt{height:min(590px,76vh);min-height:500px;margin:0}}
+.fig{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px 28px}.fig b{display:block;font-size:clamp(34px,4vw,44px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums}.fig span{display:block;margin-top:6px;color:var(--mut)}.fig .r b{color:var(--now)}
+</style>
+<div class="top"><b>Minha trilha</b><nav aria-label="Telas"><a href="#trilha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-11 4 6 3-5 5 10zM9 9V4l4 1.5L9 7"/></svg>Trilha</a><a href="#temas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l5 5"/></svg>Temas</a><a href="#numeros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg>Números</a><a href="#conferir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l2 2 3-4M4 14l2 2 3-4M13 6h8M13 14h8M4 21h17"/></svg>Conferir</a></nav><button id="sy" data-s="local">Conectar</button></div>
+<main><div data-v="trilha"><header class="hero"><div><h1>Minha trilha na Medicina</h1><p id="hp"></p></div><svg id="mt" role="group" aria-label="Montanha com as 12 etapas do curso"></svg></header>
+<section class="w" style="padding-bottom:clamp(24px,3vw,36px)"><div class="fig" id="fg">
+</div></section>
+
+<style>
+.key{background:var(--nowb);color:#fff}.key .w{display:grid;gap:20px 48px;padding-block:clamp(28px,4vw,44px)}.key p{font-size:18px;color:#fff;margin:0;max-width:60ch}.key button{margin-top:16px;border:0;background:#fff;color:#8d1421;font-weight:700;border-radius:22px;min-height:44px;padding:8px 20px}.key :focus-visible{outline-color:#fff}
+@media(min-width:800px){.key .w{grid-template-columns:5fr 7fr;align-items:center}}
+</style>
+<section class="key" id="ky"><div class="w"><h2 id="kh"></h2><div><p id="kp"></p><button id="seekey">Ver na trilha</button></div></div></section>
+
+<style>
+.tr{display:grid}.trh{padding-bottom:20px}.trh .chips{margin-top:20px}
+#map{position:relative}#ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.st{padding:28px 16px 34px max(16px,calc((100vw - 1240px)/2))}.c1{background:var(--t1);--c:var(--b1)}.c2{background:var(--t2);--c:var(--b2)}.c3{background:var(--t3);--c:var(--b3)}
+.cy{background:var(--c);color:#fff;padding:14px 16px 14px max(16px,calc((100vw - 1240px)/2));position:relative;z-index:2;font-size:17px}.cy b{font-size:24px;font-weight:800;margin-right:10px}
+.st h3{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;font-size:26px;line-height:1.1;font-weight:800;margin-bottom:16px}.st h3 span{font-size:16px;font-weight:500;color:var(--mut)}.st h3 em{font-style:normal;font-size:15px;background:var(--nowb);color:#fff;border-radius:12px;padding:3px 10px}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:22px 14px}
+.d{position:relative;z-index:2;display:grid;grid-template:1fr auto/minmax(0,1fr);gap:10px;text-align:left;background:var(--card);border:2px solid var(--c);border-radius:12px;padding:12px;min-height:116px;transition:opacity .15s}
+.d strong{font-weight:700;font-size:17px;line-height:1.18;hyphens:auto}.d i{font-style:normal;font-size:14px;line-height:1.25;color:var(--mut);display:flex;justify-content:space-between;align-items:end;gap:6px}.d i b{flex:none;font-size:26px;line-height:.9;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.d.todo{border-style:dashed}.d.now{border-color:var(--now)}.d.now i b{font-size:15px;color:var(--now)}.d.off{opacity:.28}
+.d.sel{background:var(--c);color:#fff;border-style:solid}.d.sel i,.d.sel i b{color:#fff}.d.up::after,.d.dn::after{content:"vem antes";position:absolute;top:-11px;right:8px;font-size:13px;font-weight:700;line-height:1;padding:4px 8px;border-radius:10px;background:var(--ink);color:var(--bg)}.d.dn::after{content:"vem depois";background:var(--nowb);color:#fff}
+#pn{background:var(--bg)}#pn .in{padding:20px 16px 28px}#pn h3{font-size:25px;line-height:1.12;font-weight:800;padding-right:48px}#pn h4{margin:20px 0 8px;font-size:17px;font-weight:700}#pn p{margin-top:6px}#pn .m{color:var(--mut);font-size:16px}#pn .g{font-size:44px;font-weight:800;line-height:1;margin-top:14px}#pn .g small{font-size:16px;font-weight:500;color:var(--mut);margin-left:8px}
+.ed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px}.ed button{border:1.5px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;font-weight:600;font-size:15px;line-height:1.1;padding:4px}.ed button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#pn label{display:block;font-weight:600;margin-top:14px}#pn input,#pn textarea{display:block;width:100%;margin-top:6px;border:1.5px solid var(--mut);border-radius:10px;background:var(--card);padding:10px 12px;font-size:17px}#pn input{max-width:150px;height:48px}#pn textarea{min-height:84px;resize:vertical}#pn .chip{font-size:15px;padding:7px 13px}#x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:24px;line-height:1}
+#pn details{border-top:1px solid var(--line)}#pn details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}#pn li{margin:0 0 12px;font-size:16px;line-height:1.4}#pn ol{margin:4px 0 8px;padding-left:24px}#pn li span{display:block;color:var(--mut);font-size:15px}
+@media(max-width:999px){#pn{position:fixed;inset:auto 0 calc(64px + env(safe-area-inset-bottom));z-index:9;max-height:56vh;overflow:auto;border-radius:18px 18px 0 0;border-top:3px solid var(--ink);box-shadow:0 -8px 30px #0005}#pn[hidden]{display:none}.d{scroll-margin-top:calc(86px + env(safe-area-inset-top))}}
+@media(min-width:1000px){.tr{grid-template-columns:minmax(0,1fr) 400px}#pn{position:sticky;top:57px;height:calc(100vh - 57px);overflow:auto;border-left:1px solid var(--line)}#pn .in{padding:28px 24px}#x{display:none}}
+@media(max-width:430px){.gr{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}.d{padding:10px}.d strong{font-size:16px}}
+</style>
+<section id="trilha"><div class="w trh"><h2>Toque numa disciplina para ver o que ela exige e lançar sua nota</h2><p>Borda cheia é etapa vencida, vermelha é a que está em curso e tracejada é a que falta. As linhas ligam os pré-requisitos diretos; as etiquetas marcam a cadeia inteira.</p><div class="chips" id="ax" role="group" aria-label="Filtrar por eixo"></div></div>
+<div class="tr"><div id="map"><svg id="ln" aria-hidden="true"></svg></div><aside id="pn" aria-live="polite" aria-label="Detalhes da disciplina"></aside></div></section></div>
+<div data-v="temas" hidden>
+
+<style>
+.th label{display:block;font-weight:700;margin:22px 0 8px}.th input{width:100%;max-width:560px;height:52px;border:2px solid var(--ink);border-radius:12px;background:var(--card);padding:0 16px;font-size:19px;margin-bottom:12px}
+#tb{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;align-items:end;height:200px;margin-top:28px;border-bottom:2px solid var(--ink)}#tb div{display:flex;flex-direction:column;justify-content:end;height:100%;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}#tb i{display:block;background:var(--c);border-radius:6px 6px 0 0}#tb .f i{opacity:.45}
+#tl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;text-align:center;font-size:15px;padding-top:6px;color:var(--mut)}
+#tc{display:grid;gap:32px 48px;margin-top:28px}#tc h3{font-size:22px;font-weight:800;margin-bottom:4px}#tc details{border-bottom:1px solid var(--line)}#tc summary{display:list-item}#tc summary span{color:var(--mut);font-weight:500}#tc ul{padding:0 0 12px 20px}#tc li{margin-bottom:8px;font-size:16px;line-height:1.35}#tc li small{display:block;color:var(--mut);font-size:14px}mark{background:light-dark(#ffd3a3,#74367f);color:inherit;border-radius:3px}
+@media(min-width:860px){#tc{grid-template-columns:1fr 1fr}}
+</style>
+<section class="w th"><h2>Siga um tema do básico ao clínico</h2><p>Os assuntos voltam a cada ciclo com outra pergunta. Escolha um e veja onde você já passou por ele e onde vai reencontrá-lo.</p>
+<label for="q">Tema</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: insuficiência cardíaca"><div class="chips" id="pr"></div>
+<div id="tb" role="img"></div><div id="tl"></div><p id="tn" style="margin-top:14px" aria-live="polite"></p><div id="tc"></div></section></div>
+<div data-v="numeros" hidden>
+
+<style>
+.rv{background:var(--t1)}.rv ol{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}.rv li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}.rv li button{border:0;background:none;padding:0;text-align:left;font-weight:700;font-size:19px;min-height:32px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.rv li b{font-size:24px;line-height:1.2;font-weight:800}.rv li i{grid-column:1/-1;height:16px;border-radius:0 8px 8px 0;background:var(--b1)}.rv li span{grid-column:1/-1;color:var(--mut);font-size:16px}
+.two{display:grid;gap:44px 64px}.two p{color:var(--mut);margin-top:8px}@media(min-width:900px){.two{grid-template-columns:1fr 1fr}.rv ol{grid-template-columns:1fr 1fr;gap:22px 64px}}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;gap:4px 12px;align-items:center;margin-top:14px;font-size:16px;line-height:1.2}.bar u{display:block;height:20px;background:var(--b2);border-radius:0 6px 6px 0}.bar b{font-variant-numeric:tabular-nums;text-align:right}
+.hb{grid-template-columns:2.4em minmax(0,1fr) 3.6em}.hb div{display:flex;gap:2px}.hb s{height:20px;background:var(--b1)}.hb s+s{background:var(--b2)}.hb s+s+s{background:var(--b3)}.lg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:16px}.lg span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--k);margin-right:7px;vertical-align:-2px}
+</style>
+<section class="rv"><div class="w"><h2 id="rh"></h2><p style="color:var(--mut);margin-top:10px;max-width:66ch">A barra cruza a distância da nota até 10 com o número de etapas que dependem da disciplina na cadeia de pré-requisitos.</p><ol id="rv"></ol><p id="rz" style="max-width:70ch;margin-top:28px"></p></div></section>
+<section class="w two"><div><h2 id="ah"></h2><p>Média por eixo, ponderada pela carga horária do currículo.</p><div id="av"></div></div>
+<div><h2>O curso sai da sala e vai para o hospital</h2><p>Horas obrigatórias por período, com o internato eletivo no 12º.</p><div id="hb"></div><div class="lg"><span style="--k:var(--b1)">Teoria</span><span style="--k:var(--b2)">Prática</span><span style="--k:var(--b3)">Estágio</span></div></div></section>
+
+</div>
+<div data-v="conferir" hidden><style>.ck ul{list-style:none;padding:0;margin-top:22px;display:grid;gap:14px 40px}.ck label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;height:100%}.ck input{width:26px;height:26px;margin:0;accent-color:var(--b1)}.ck b{display:block;font-size:18px;line-height:1.25}.ck .ok b{text-decoration:line-through}.ck .ok{opacity:.65}@media(min-width:800px){.ck ul{grid-template-columns:1fr 1fr}}footer{color:var(--mut);font-size:15px}footer p{max-width:80ch}</style>
+<section class="ck"><div class="w"><h2>O que resolver com a coordenação</h2><p id="cp" style="color:var(--mut);margin-top:10px"></p><ul id="cl"></ul></div></section>
+<footer class="w" style="padding-top:0"><p>Fontes: histórico escolar, currículo 16.01.004 da UFF e Índex de Aulas MEDUFF v1.0. O índex cobre do 1º ao 8º período, e suas descrições são aproximações feitas com ajuda de IA: confira com o material de cada professor. A divisão em básico (1º ao 4º), clínico (5º ao 8º) e internato (9º ao 12º) e os eixos são uma organização deste app. As datas futuras supõem um período por semestre.</p></footer></div></main>
+<dialog id="dl"></dialog><div id="to" role="status" hidden></div>
+
+<script>{
+// cod, nome, período, T,P,E, eixo, pré, co, nota, sem cursado, obs
+const X="MEB00028 MGM00407 MGM00410 MGM00421";
+const C=`GCM00051|Biologia Celular|1|34,17,0|base|||||
+GCM00052|Bioquímica|1|68,34,0|base|||||
+MGM00387|Extensão I|1|0,30,0|ciencia|||||
+MSS00028|História da Medicina|1|30,0,0|coletiva|||||
+MGM00328|Iniciação Científica I|1|30,0,0|ciencia|||||
+GNE00067|Neurobiologia|1|136,0,0|base|||||
+MGM00411|Primeiros Socorros|1|15,15,0|adulto|||||
+MSM00013|Psicologia Médica I|1|30,0,0|mente||GNE00067 MGM00414 MSS00051|||
+MSS00051|Saúde e Cultura|1|43,0,0|coletiva||MGM00414|||
+MGM00414|Trabalho de Campo I-A|1|0,102,0|coletiva||MSS00051|||
+MMO00107|Anatomia III|2|68,68,0|base|GNE00067|GIM00053|||
+MSS00029|Educação e Comunicação em Saúde|2|30,0,0|coletiva|||||
+MMO00108|Embriologia Básica I|2|51,0,0|base|GNE00067|GIM00053|||
+MEB00025|Epidemiologia I|2|43,0,0|coletiva|MGM00328||||
+MGM00388|Extensão II|2|0,30,0|ciencia|||||
+MMO00109|Histologia VI|2|43,34,0|base|GNE00067|GIM00053|||
+GIM00053|Imunobiologia|2|43,34,0|defesa|GCM00051 GCM00052||||
+MGM00415|Trabalho de Campo I-B|2|0,68,0|coletiva|MGM00414 MSS00028 MSS00051|MEB00025|||
+MGM00389|Extensão III|3|0,30,0|ciencia|||||
+MFL00084|Fisiologia VI|3|85,0,0|base|GIM00053|MMO00110|||
+GBG00111|Genética Médica|3|34,0,0|base|GCM00051 GCM00052||||
+MIP00107|Mecanismos de Agressão e Defesa I|3|92,10,0|defesa||MFL00084 MMO00110|||
+MMO00110|Morfologia II|3|102,68,0|base|GIM00053|MFL00084|||
+MPS00026|Planejamento e Gerência em Saúde I|3|0,60,0|coletiva|MSS00029|MGM00417|||
+MGM00417|Trabalho de Campo II-E|3|0,68,0|coletiva|MSS00028 MGM00415||||
+MEB00026|Epidemiologia II|4|51,0,0|coletiva|MEB00025||||
+MGM00390|Extensão IV|4|0,30,0|ciencia|||||
+MFL00085|Fisiologia VII|4|77,0,0|base|MFL00084 MMO00110|MMO00069|||
+MFL00086|Fundamentos de Farmacologia|4|30,0,0|base|||||
+MIP00108|Mecanismos de Agressão e Defesa IV|4|92,10,0|defesa|MIP00107|MPT00092|||
+MMO00069|Morfologia III|4|50,40,0|base|MFL00084 MMO00110|MFL00085|||
+MPT00092|Patologia Geral V|4|34,0,0|defesa|MFL00084 MMO00110|MFL00085 MMO00069|||
+MGM00412|Semiologia|4|34,51,0|adulto|||||
+MGM00416|Trabalho de Campo II-D|4|0,68,0|coletiva|MSS00029 MGM00417 MPS00026|MEB00026|||
+MGM00413|Técnicas Operatórias|4|15,15,0|adulto|||||
+MGM00391|Extensão V|5|0,30,0|ciencia|||||
+MGM00408|Criança e Adolescente V|5|179,25,0|crianca|MFL00085 MMO00069|MGM00403 MGM00418 MSM00014|||
+MGM00403|Adulto e Idoso I|5|36,151,0|adulto|MFL00085 MGM00412 MMO00069|MGM00408 MGM00418 MSM00014|||
+MSS00049|Medicina: Conhecimento e Cuidado|5|34,0,0|coletiva|MSS00029 MGM00416|MGM00418 MPS00027|||
+MPS00027|Planejamento e Gerência em Saúde II|5|34,0,0|coletiva|MPS00026 MGM00416|MGM00418 MSS00049|||
+MSM00014|Psicologia Médica II|5|30,0,0|mente|MSM00013 MFL00085 MMO00069||||
+MGM00418|Trabalho de Campo III-A|5|0,136,0|coletiva|MSS00029 MPS00026 MEB00026 MGM00416|MGM00403 MGM00408 MPS00027 MSM00014 MSS00049|||
+MEB00027|Epidemiologia III|6|73,0,0|coletiva|MEB00026 MGM00403|MGM00404|||
+MGM00392|Extensão VI|6|0,30,0|ciencia|||||
+MGM00405|Criança e Adolescente II|6|89,24,0|crianca|MGM00403 MGM00408 MGM00418|MGM00404 MGM00419|||
+MGM00404|Adulto e Idoso II|6|144,96,0|adulto|MGM00403 MGM00408 MGM00418|MGM00405 MGM00419|||
+MGM00419|Trabalho de Campo III-B|6|0,204,0|coletiva|MGM00418 MPS00027 MSS00049|MEB00027 MGM00404 MGM00405|||
+MGM00393|Extensão VII|7|0,30,0|ciencia|||||
+MGM00406|Criança e Adolescente III|7|40,10,0|crianca|MGM00404 MGM00405 MGM00419|MGM00409 MGM00420|||
+MGM00409|Adulto e Idoso III|7|154,26,0|adulto|MGM00404 MGM00405|MGM00406 MGM00420|||
+MPS00028|Planejamento e Gerência em Saúde III|7|0,34,0|coletiva|MPS00027|MGM00420 MSS00050|||
+MSS00050|Racionalidades Médicas e Medicina Integrativa|7|34,0,0|coletiva|MSS00049|MGM00420 MPS00028|||
+MGM00420|Trabalho de Campo IV-A|7|136,153,0|adulto|MEB00027 MGM00419|MGM00406 MGM00409 MPS00028 MSS00050|||No mapa de aulas, é onde ficam as cirurgias, a oftalmologia e a otorrino
+MEB00028|Epidemiologia IV|8|51,0,0|coletiva||MGM00410|||
+MGM00407|Criança e Adolescente IV|8|15,32,0|crianca|MGM00406 MGM00420|MGM00410 MGM00421|||
+MGM00410|Adulto e Idoso IV|8|200,96,0|adulto|MGM00406 MGM00409 MGM00420|MGM00407 MGM00421|||
+MGM00421|Trabalho de Campo IV-B|8|0,136,0|adulto|MEB00027 MGM00420 MPS00028 MSS00050|MGM00407 MGM00410|||No mapa de aulas, é onde ficam a anatomia patológica e a patologia clínica
+MGM00422|Trabalho de Conclusão de Curso|8|30,0,0|ciencia|||||
+MGM00395|Internato em Atenção Básica|9|78,0,312|coletiva|${X}||||
+MGM00399|Internato em Saúde Mental|9|62,0,250|mente|${X}||||
+MGM00396|Internato em Cirurgia Geral|10|58,0,234|adulto|${X}||||
+MGM00394|Internato em Tocoginecologia|10|62,0,250|crianca|${X}||||
+MGM00397|Internato em Clínica Médica|11|82,0,326|adulto|${X}||||
+MGM00398|Internato em Pediatria|11|62,0,251|crianca|${X}||||
+MGM00400|Internato em Urgência e Emergência|12|48,0,192|adulto|${X}||||
+ELETIVO|Internato eletivo|12|0,0,360|escolha|${X}||||`.split('\n').map(l=>{const[c,n,p,h,x,pre,co,g,s,o]=l.split('|');return{c,n,p:+p,h:h.split(',').map(Number),x,pre:pre?pre.split(' '):[],co:co?co.split(' '):[],g:g==='curs'||!g?null:+g,st:g==='curs'?'now':g?'ok':'todo',s,o}});
+
+const B=Object.fromEntries(C.map(c=>[c.c,c])),$=i=>document.getElementById(i),sum=a=>a.reduce((x,y)=>x+y,0),H=c=>sum(c.h),f1=n=>n.toFixed(1).replace('.',','),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const AX={base:'Corpo e bases',defesa:'Agressão e defesa',adulto:'Adulto e cirurgia',crianca:'Criança e mulher',coletiva:'Saúde coletiva',mente:'Mente e relação',ciencia:'Pesquisa e extensão',escolha:'Sua escolha'};
+const sem=p=>{const n=2024*2+1+p-1;return(n%2?'2º':'1º')+'/'+(n>>1)},cyc=p=>p<5?1:p<9?2:3;
+const EL='Anatomia patológica,Anestesiologia,Cardiologia,Cirurgia geral,Cirurgia oncológica,Cirurgia pediátrica,Cirurgia plástica e reparadora,Cirurgia torácica,Cirurgia vascular periférica,Clínica médica,Dermatologia,Doenças infecciosas e parasitárias,Endocrinologia,Gastroenterologia,Ginecologia,Hematologia,Medicina de família e comunidade,Medicina intensiva,Nefrologia,Neonatologia,Neurocirurgia,Neurologia,Obstetrícia,Oftalmologia,Ortopedia e traumatologia,Otorrinolaringologia,Patologia clínica,Pediatria,Planejamento e gerência em saúde,Pneumologia,Psiquiatria clínica,Psiquiatria infantil,Radiologia,Reumatologia,Saúde do trabalhador,Urologia,Complementar,Complementar internacional'.split(',');
+const walk=(k,nx)=>{const s=new Set,go=k=>nx(k).forEach(j=>{if(!s.has(j)){s.add(j);go(j)}});go(k);return s},kids=k=>C.filter(c=>c.pre.includes(k)).map(c=>c.c),up=k=>walk(k,j=>B[j].pre),dn=k=>walk(k,kids);
+const keep=()=>{};
+const semN=s=>1+2*(+s.slice(0,4)-2024)+(+s.slice(5)-2);
+const LS='trilha-v1',GHK='trilha-github-v1',GHKS=[GHK,'painel-github-v1','cinemateca-github-v1','biblioteca-github-v1'],FILE='trilha/trilha.json',num=x=>+x||0;
+let A=[],S={sel:'',ax:'',q:'Diabetes'},open=false,KEY='',D={v:1,d:{},k:{},meta:{}},dirty=false,GH={repo:'',token:''};
+const CK=new Set(C.filter(c=>c.o).map(c=>c.c)),O0=Object.fromEntries(C.map(c=>[c.c,c.o]));
+const norm=x=>{x=x&&typeof x=='object'?x:{};const o=v=>v&&typeof v=='object'?v:{};return{v:1,d:o(x.d),k:o(x.k),meta:o(x.meta)}};
+const apply=()=>{for(const c of C){const e=D.d[c.c]||{};c.st=['ok','now'].includes(e.st)?e.st:'todo';c.g=c.st=='ok'&&typeof e.g=='number'?e.g:null;c.s=typeof e.s=='string'?e.s:'';c.o=e.o||O0[c.c]||'';c.n2=e.n||'';c.hist=!!e.h}};
+const CUR=()=>{const n=C.filter(c=>c.st=='now').map(c=>c.p),k=C.filter(c=>c.st=='ok').map(c=>c.p);return n.length?Math.max(...n):k.length?Math.min(12,Math.max(...k)+1):0};
+const semNow=()=>{const d=new Date;return d.getFullYear()+'.'+(d.getMonth()<7?1:2)};
+const persist=()=>{try{localStorage.setItem(LS,JSON.stringify({...D,dirty}))}catch(e){}};
+let sT,tT;function toast(m){$('to').textContent=m;$('to').hidden=false;clearTimeout(tT);tT=setTimeout(()=>$('to').hidden=true,4000)}
+function edit(k,v){D.d[k]={...(D.d[k]||{}),...v,up:Date.now()};touch()}
+function touch(){dirty=true;persist();refresh();clearTimeout(sT);sT=setTimeout(sync,700)}
+
+/* resumo da trilha */
+function head(){const cur=CUR(),ob=C.filter(c=>c.c!='ELETIVO'),ok=ob.filter(c=>c.st=='ok'),now=C.filter(c=>c.st=='now'),td=C.filter(c=>c.st!='ok'),tot=sum(ob.map(H)),h=sum(ok.map(H)),nf=n=>n.toLocaleString('pt-BR');
+$('hp').textContent=!cur?'As 12 etapas do curso, do ciclo básico ao internato. Conecte seus dados para ver suas notas.':cur==12?'Você está na última etapa antes do cume.':`Você está no ${cur}º período, no ${['ciclo básico','ciclo clínico','internato'][cyc(cur)-1]}. Depois dele faltam ${12-cur} ${cur==11?'etapa':'etapas'} até o cume.`;
+const nw=ok.filter(c=>c.g!=null&&!c.hist),m=D.meta,cr=m.hs?(m.pt+sum(nw.map(c=>c.g*H(c))))/(m.hs+sum(nw.map(H))):null;
+$('fg').innerHTML=cur?`<p><b>${nf(h)} h</b><span>concluídas das ${nf(tot)} h obrigatórias (${Math.round(h/tot*100)}%)</span></p><p><b>${cr?f1(Math.floor(cr*10+1e-6)/10):'–'}</b><span>${nw.length?'de CR estimado com as notas que você lançou':'de CR, segundo o histórico de '+esc(m.hist||'')}</span></p><p><b>${ok.length} de ${ob.length}</b><span>disciplinas obrigatórias concluídas</span></p><p class="r"><b>${nf(sum(now.map(H)))} h</b><span>${now.length?'em curso: '+now.slice(0,3).map(c=>c.n).join(', ')+(now.length>3?` e mais ${now.length-3}`:''):'em curso agora'}</span></p>`:`<p><b>${nf(tot)} h</b><span>obrigatórias em 12 períodos</span></p><p><b>${ob.length}</b><span>disciplinas obrigatórias</span></p>`;
+const open1=now.some(c=>dn(c.c).size)?now:td.filter(c=>c.st=='todo'&&c.pre.every(k=>B[k].st=='ok')),top=cur?open1.map(c=>({c,n:[...dn(c.c)].filter(k=>B[k].st!='ok').length})).sort((a,b)=>b.n-a.n)[0]:null;
+KEY=top?.c.c||'';$('ky').hidden=!top||!top.n;if(top&&top.n){const c=top.c,ks=kids(c.c).map(k=>B[k].n),fr=td.filter(x=>x.st=='todo'&&x.p<9&&x.pre.length&&x.pre.every(k=>B[k].st=='ok')).map(x=>x.n),li=a=>a.length>1?a.slice(0,-1).join(', ')+' e '+a.at(-1):a[0];
+$('kh').textContent=`${c.n} é a chave do próximo trecho`;$('kp').textContent=`${c.st=='now'?'Está em curso':'Já pode ser cursada'} e é pré-requisito de ${li(ks)}. Em cadeia, sustenta ${top.n} das ${td.filter(x=>x.st=='todo').length} etapas a cursar.`+(fr.length?` Com os pré-requisitos já cumpridos: ${li(fr)}.`:'')}}
+function checks(){const L=Object.entries(D.k).sort((a,b)=>num(a[1].i)-num(b[1].i)),f=L.filter(x=>!x[1].done).length;$('cp').textContent=!GH.token?'Conecte seus dados para ver a sua lista.':L.length?(f?`${f} de ${L.length} em aberto. Marque o que já resolveu.`:'Tudo resolvido.'):'Sua lista aparece aqui depois da sincronização.';
+$('cl').innerHTML=L.map(([k,v])=>`<li><label class="${v.done?'ok':''}"><input type="checkbox" data-c="${esc(k)}" ${v.done?'checked':''}><span><b>${esc(v.t)}</b>${esc(v.x)}</span></label></li>`).join('')}
+function refresh(){apply();head();drawMap();paint();panel();theme();stats();checks();mt()}
+
+
+/* montanha */
+const jump=p=>$('p'+p).scrollIntoView({behavior:'smooth',block:'start'});
+function mt(){const s=$('mt'),w=s.clientWidth,h=s.clientHeight;if(!w)return;const sm=w<700,r=sm?11:17,cur=CUR(),P=[...Array(12)].map((_,i)=>{const t=i/11;return[w*(.06+.79*t),h*(.83-.6*t**1.12)+(i%2?1:-1)*h*(i<11?.018:0)]});
+const V=[[0,h*.9],...P,[w*.93,h*.4],[w,h*.52]],y=x=>{for(let i=1;i<V.length;i++)if(x<=V[i][0]){const[a,b]=V[i-1],[c,d]=V[i];return b+(d-b)*(x-a)/(c-a)}return V.at(-1)[1]};
+const zone=(a,b,c)=>`<polygon fill="var(--b${c})" points="${[[a,h],[a,y(a)],...V.filter(v=>v[0]>a&&v[0]<b),[b,y(b)],[b,h]].map(v=>v.map(n=>n.toFixed(1))).join(' ')}"/>`;
+const x1=(P[3][0]+P[4][0])/2,x2=(P[7][0]+P[8][0])/2,pl=a=>a.map(v=>v.join()).join(' '),pk=(f,a)=>`<polygon fill="var(--${f})" points="${a.map(([x,z])=>x*w+','+z*h).join(' ')}"/>`;
+const pine=(x,k)=>{const b=y(x)+k*1.15;return`<path fill="#0003" d="M${x} ${b-k*1.0}l${k*.34} ${k*.55}h${-k*.2}l${k*.3} ${k*.5}h${-k*.88}l${k*.3} ${-k*.5}h${-k*.2}z"/>`};
+s.innerHTML=`<circle cx="${w*(sm?.3:.66)}" cy="${h*(sm?.2:.2)}" r="${h*.11}" fill="var(--sun)"/>`+pk('far',[[0,.72],[.16,.5],[.3,.66],[.47,.36],[.62,.6],[.8,.3],[1,.5],[1,1],[0,1]])+pk('mid',[[0,.84],[.12,.7],[.28,.78],[.44,.55],[.56,.66],[.72,.4],[.9,.34],[1,.46],[1,1],[0,1]])
++zone(0,x1,1)+zone(x1,x2,2)+zone(x2,w,3)+`<polygon fill="#0002" points="${P[11].join()} ${w*.93},${h*.4} ${w},${h*.52} ${w},${h} ${w*.9},${h} ${w*.885},${h*.55}"/>`
++[.1,.17,.25,.31].map((q,i)=>pine(w*q,sm?17:30+i%2*8)).join('')
++`<polyline points="${pl(P.slice(Math.max(0,cur-1)))}" fill="none" stroke="#fff" stroke-width="${sm?3:4}" stroke-dasharray="2 9" stroke-linecap="round"/><polyline points="${pl(P.slice(0,cur))}" fill="none" stroke="#fff" stroke-width="${sm?4:6}" stroke-linejoin="round"/>`
++`<path d="M${P[11][0]} ${P[11][1]}v${-h*.15}" stroke="var(--ink)" stroke-width="3"/><path d="M${P[11][0]} ${P[11][1]-h*.15}l${sm?24:40} ${sm?8:13}l${sm?-24:-40} ${sm?8:13}z" fill="var(--nowb)"/><text x="${P[11][0]-8}" y="${P[11][1]-h*.1}" text-anchor="end" font-size="${sm?15:20}" fill="var(--ink)">Médico</text>`
++P.map(([x,z],i)=>`<g role="button" tabindex="0" data-p="${i+1}" aria-label="Ir para o ${i+1}º período"><circle cx="${x}" cy="${z}" r="${r+9}" fill="transparent"/><circle cx="${x}" cy="${z}" r="${i==cur-1?r+3:r}" fill="${i<cur-1?'#fff':i==cur-1?'var(--nowb)':`var(--b${cyc(i+1)})`}" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${z}" dy=".35em" text-anchor="middle" font-size="${sm?13:17}" fill="${i<cur-1?'#1f5a3c':'#fff'}">${i+1}</text></g>`).join('')
++(!cur?'':`<text x="${P[cur-1][0]+(cur==1?-r:sm?14:0)}" y="${P[cur-1][1]-r-(sm?12:16)}" text-anchor="${cur==1?'start':sm||cur==12?'end':'middle'}" font-size="${sm?15:18}" fill="var(--ink)">você está aqui</text>`)
++[['Básico',x1/2],['Clínico',(x1+x2)/2],['Internato',(x2+w)/2]].map(([t,x])=>`<text x="${x}" y="${h-(sm?9:18)}" text-anchor="middle" font-size="${sm?17:24}" fill="#fff">${t}</text>`).join('')}
+$('mt').addEventListener('click',e=>{const g=e.target.closest('[data-p]');g&&jump(g.dataset.p)});$('mt').addEventListener('keydown',e=>{const g=e.target.closest('[data-p]');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();jump(g.dataset.p)}});
+
+/* trilha */
+$('ax').innerHTML=[['','Todos os eixos'],...Object.entries(AX).filter(a=>a[0]!='escolha')].map(([k,n])=>`<button class="chip" data-a="${k}">${n}</button>`).join('');
+function drawMap(){document.querySelectorAll('#map>div').forEach(e=>e.remove());$('map').insertAdjacentHTML('beforeend',[...Array(12)].map((_,i)=>{const p=i+1,c=cyc(p),L=C.filter(c=>c.p==p);return(i%4?'':`<div class="cy c${c}"><b>${['Ciclo básico','Ciclo clínico','Internato'][c-1]}</b>${['as bases, do 1º ao 4º período','o paciente, do 5º ao 8º período','a prática em serviço, do 9º ao 12º período'][c-1]}</div>`)+`<div class="st c${c}" id="p${p}"><h3>${p}º período <span>${sem(p)}${p>CUR()&&CUR()?' (previsto)':''}, ${sum(L.map(H))} h</span>${p==CUR()?'<em>você está aqui</em>':''}</h3><div class="gr">${L.map(c=>`<button class="d ${c.st}" id="${c.c}"><strong>${c.n}</strong><i><span>${AX[c.x]}<br>${H(c)} h</span>${c.g!=null?`<b>${f1(c.g)}</b>`:c.st=='now'?'<b>em curso</b>':''}</i></button>`).join('')}</div></div>`}).join(''))}
+function lines(){const s=$('ln'),m=$('map').getBoundingClientRect(),c=B[S.sel];if(!c){s.innerHTML='';return}const at=(k,b)=>{const r=$(k).getBoundingClientRect();return[r.left+r.width/2-m.left,(b?r.bottom:r.top)-m.top]},ed=(a,b,col)=>{const[x,y]=at(a,1),[X,Y]=at(b,0),g=Math.max(24,(Y-y)/2);return`<path d="M${x} ${y}C${x} ${y+g} ${X} ${Y-g} ${X} ${Y}" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="5" fill="${col}"/><circle cx="${X}" cy="${Y}" r="5" fill="${col}"/>`};
+s.innerHTML=c.pre.map(k=>ed(k,c.c,'var(--ink)')).join('')+kids(c.c).map(k=>ed(c.c,k,'var(--now)')).join('')}
+const ch=a=>a.length?`<div class="chips">${a.map(k=>`<button class="chip" data-k="${k}">${B[k].n}</button>`).join('')}</div>`:'';
+function panel(){const c=B[S.sel],p=$('pn');if(p.contains(document.activeElement)&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&p.dataset.c==S.sel)return;p.dataset.c=S.sel;const kt=p.scrollTop,same=p.dataset.k==S.sel;p.dataset.k=S.sel;p.hidden=!c||(innerWidth<1000&&!open);if(!c){p.innerHTML='<div class="in"><h3>Escolha uma disciplina</h3></div>';return}
+const L=A.filter(a=>a.c==c.c),M=[...new Set(L.map(a=>a.m))],D=dn(c.c).size,li=a=>`<li>${esc(a.t)}${a.d?`<span>${esc(a.d)}</span>`:''}</li>`;
+p.innerHTML=`<button id="x" aria-label="Fechar">×</button><div class="in"><h3>${c.n}</h3><p class="m">${c.c=='ELETIVO'?'Vários códigos':c.c}, ${c.p}º período. ${['Teoria','Prática','Estágio'].map((t,i)=>c.h[i]?t+' '+c.h[i]+' h':'').filter(Boolean).join(', ')}.</p>
+${GH.token?`<div class="ed" role="group" aria-label="Situação">${[['todo','A cursar'],['now','Em curso'],['ok','Concluída']].map(([k,t])=>`<button data-st="${k}" aria-pressed="${c.st==k}">${t}</button>`).join('')}</div>${c.st=='ok'?`<label>Nota<input id="eg" inputmode="decimal" autocomplete="off" placeholder="0,0 a 10" value="${c.g!=null?f1(c.g):''}"></label>`:''}<p class="m">${c.s?(c.st=='now'?'Neste semestre, ':'Cursada em ')+sem(semN(c.s))+'.':''}</p>${c.o?`<p>${esc(c.o)}.</p>`:''}<label>Minhas anotações<textarea id="en" placeholder="Professor, o que revisar, onde está o material">${esc(c.n2||'')}</textarea></label>`:''}
+<h4>Exige antes</h4>${ch(c.pre)||'<p class="m">Nenhum pré-requisito formal.</p>'}${c.co.length?'<h4>Cursa junto</h4>'+ch(c.co):''}
+<h4>Abre caminho para</h4>${ch(kids(c.c))||'<p class="m">Nenhuma disciplina a exige formalmente.</p>'}${D?`<p class="m">Na cadeia inteira, ${D} ${D>1?'etapas dependem':'etapa depende'} dela.</p>`:''}
+${c.c=='ELETIVO'?`<h4>Onde você pode escolher</h4><p>${EL.join(', ')}.</p><p class="m">Cada opção existe em 240 h (I) e em 120 h (IV).</p>`:`<h4>Ementa${L.length>1?`: ${L.length} registros de aula`:''}</h4>${L.length?(M.length>1?M.map(m=>`<details><summary>${esc(m)} (${L.filter(a=>a.m==m).length})</summary><ol>${L.filter(a=>a.m==m).map(li).join('')}</ol></details>`).join(''):`<ol>${L.map(li).join('')}</ol>`):`<p class="m">${!GH.token?'Conecte seus dados para ver as aulas.':A.length?(c.p>8?'O índex de aulas vai só até o 8º período.':'O índex de aulas não traz registros desta disciplina.'):'Carregando as aulas…'}</p>`}`}</div>`;p.scrollTop=same?kt:0}
+function paint(){const u=B[S.sel]?up(S.sel):new Set,d=B[S.sel]?dn(S.sel):new Set;for(const c of C){const l=$(c.c).classList;l.toggle('sel',c.c==S.sel);l.toggle('up',u.has(c.c));l.toggle('dn',d.has(c.c));l.toggle('off',!!S.ax&&c.x!=S.ax)}document.querySelectorAll('[data-a]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a==S.ax));lines()}
+function pick(k,go){S.sel=k;open=!!k;paint();panel();keep();if(k&&go)$(k).scrollIntoView({behavior:'smooth',block:innerWidth<1000?'start':'center'})}
+$('ax').onclick=e=>{const b=e.target.closest('[data-a]');if(b){S.ax=b.dataset.a;paint();keep()}};$('map').onclick=e=>{const b=e.target.closest('.d');b&&pick(b.id)};
+$('pn').onclick=e=>{if(e.target.closest('#x')){open=false;panel();return}const b=e.target.closest('[data-k]');b&&pick(b.dataset.k,1)};$('seekey').onclick=()=>pick(KEY,1);addEventListener('keydown',e=>{if(e.key=='Escape'&&open){open=false;panel()}});
+
+/* temas */
+const PR={'Diabetes':'(?:anti)?diabet','Hipertensão':'hipertens','Infarto':'infarto|coronari|angina','Tuberculose':'tubercul','Antibióticos':'antibiotic|antimicrob|antibacter','HIV':'hiv|aids','Sífilis':'sifili','Asma':'asma','Câncer':'cancer|neoplas|carcinom|tumor','Dor':'dor'},nm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+$('pr').innerHTML=Object.keys(PR).map(k=>`<button class="chip" data-q="${k}">${k}</button>`).join('');
+function theme(){const raw=S.q.trim(),key=Object.keys(PR).find(k=>nm(k)==nm(raw)),re=(key?[PR[key]]:nm(raw).split(/\s+/).filter(Boolean).map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'))).map(t=>new RegExp('(^|[^a-z0-9])('+t+')'+(key=='Dor'||key=='Asma'?'(?![a-z])':'')));
+document.querySelectorAll('[data-q]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q==key));
+const hit=re.length?A.filter(a=>re.every(r=>r.test(a.n))):[],n=[...Array(8)].map((_,i)=>hit.filter(a=>B[a.c].p==i+1).length),mx=Math.max(1,...n);
+$('tb').innerHTML=n.map((v,i)=>`<div class="c${cyc(i+1)}${CUR()&&i>=CUR()?' f':''}" style="background:none">${v||''}<i style="height:${v/mx*82}%"></i></div>`).join('');$('tb').setAttribute('aria-label','Registros por período: '+n.map((v,i)=>i+1+'º, '+v).join('; '));$('tl').innerHTML=n.map((_,i)=>`<span>${i+1}º</span>`).join('');
+const seen=sum(n.slice(0,CUR()||0)),tot=sum(n);$('tn').textContent=!GH.token?'Conecte seus dados para buscar nas aulas.':!A.length?'Carregando as aulas…':!raw?'Digite um tema ou escolha um dos botões.':tot?`${tot} registros de aula falam do tema: ${seen} nos períodos que você já alcançou e ${tot-seen} nos próximos.`:'Nenhum registro de aula com esse termo. Tente uma palavra mais curta.';
+const mk=s=>{if(!key&&re.length!=1)return esc(s);const z=nm(s),m=z.length==s.length&&re[0].exec(z);if(!m)return esc(s);const a=m.index+m[1].length;return esc(s.slice(0,a))+'<mark>'+esc(s.slice(a,a+m[2].length))+'</mark>'+esc(s.slice(a+m[2].length))},why=a=>a.d.split('; ').filter(x=>re.some(r=>r.test(nm(x)))).slice(0,2).map(mk).join('; ');
+const col=(t,g,e)=>`<div><h3>${t}</h3>${g.length?C.filter(c=>g.some(a=>a.c==c.c)).map((c,i)=>{const l=g.filter(a=>a.c==c.c);return`<details${i?'':' open'}><summary>${c.n} <span>${c.p}º, ${l.length}</span></summary><ul>${l.map(a=>`<li>${mk(a.t)}<small>${why(a)}</small></li>`).join('')}</ul></details>`}).join(''):`<p>${e}</p>`}</div>`;
+$('tc').innerHTML=tot?col('Você já passou por aqui',hit.filter(a=>B[a.c].p<=CUR()),'Ainda não apareceu.')+col('Ainda vem pela frente',hit.filter(a=>B[a.c].p>CUR()),'Não volta nos próximos registros.'):''}
+$('q').oninput=e=>{S.q=e.target.value;theme();keep()};$('pr').onclick=e=>{const b=e.target.closest('[data-q]');if(b){S.q=$('q').value=b.dataset.q;theme();keep()}};
+
+/* números */
+function stats(){const R=C.filter(c=>c.g!=null).map(c=>({c,d:dn(c.c).size})).map(r=>({...r,v:(10-r.c.g)*r.d})).sort((a,b)=>b.v-a.v).filter(r=>r.v>0).slice(0,6);
+$('rh').textContent=R.length?`Revisar ${R[0].c.n} é o que mais rende agora`:'Onde revisar rende mais';
+$('rv').innerHTML=R.map(r=>`<li><button data-k="${r.c.c}">${r.c.n}</button><b>${f1(r.c.g)}</b><i style="width:${r.v/R[0].v*100}%"></i><span>${r.d} ${r.d>1?'etapas dependem':'etapa depende'} dela</span></li>`).join('');
+const z=C.filter(c=>c.g!=null&&c.g<8&&!dn(c.c).size);$('rz').textContent=!R.length?(GH.token?'Lance uma nota na trilha para começar.':'Conecte seus dados para ver esta análise.'):z.length?`${z.map(c=>`${c.n} (${f1(c.g)})`).join(' e ')} ${z.length>1?'têm notas abaixo de 8 e ficam':'tem nota abaixo de 8 e fica'} fora da conta porque nenhuma disciplina ${z.length>1?'as':'a'} exige formalmente. O conteúdo volta mesmo assim: procure na aba Temas.`:'';
+const M=Object.keys(AX).map(x=>{const l=C.filter(c=>c.x==x&&c.g!=null);return[AX[x],sum(l.map(c=>c.g*H(c)))/sum(l.map(H)),l.length]}).filter(m=>m[2]).sort((a,b)=>b[1]-a[1]);
+$('ah').textContent=M.length>1?`Sua média mais baixa é em ${M.at(-1)[0]}`:'Média por eixo';$('av').innerHTML=M.map(([n,v,k])=>`<div class="bar"><span>${n} (${k})</span><u style="width:${v*10}%"></u><b>${f1(v)}</b></div>`).join('')}
+$('rv').onclick=e=>{const b=e.target.closest('[data-k]');if(b){location.hash='trilha';view();pick(b.dataset.k,1)}};
+$('hb').innerHTML=[...Array(12)].map((_,i)=>{const h=[0,1,2].map(j=>sum(C.filter(c=>c.p==i+1).map(c=>c.h[j])));return`<div class="bar hb"><span>${i+1}º</span><div>${h.map(v=>`<s style="width:${v/7.4}%"></s>`).join('')}</div><b>${sum(h)} h</b></div>`}).join('');
+
+/* edição */
+$('pn').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;const k=S.sel,st=b.dataset.st,c=B[k];if(st==c.st)return;edit(k,{st,s:st=='todo'?'':c.s||semNow(),...(st=='ok'?{}:{g:null})});if(st=='ok')$('eg')?.focus()});
+$('pn').addEventListener('change',e=>{if(e.target.id=='en'){const k=$('pn').dataset.c;edit(k,{n:e.target.value.trim()});toast('Anotação salva.')}
+if(e.target.id=='eg'){const t=e.target.value.trim().replace(',','.'),v=+t;if(t&&!(v>=0&&v<=10)){toast('A nota vai de 0 a 10.');return}if(t&&v<6)toast('Abaixo de 6,0: o histórico da UFF só aprova a partir de 6,0.');else toast('Nota salva.');edit($('pn').dataset.c,{g:t?Math.round(v*10)/10:null,h:0})}});
+$('pn').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='eg')e.target.blur()});
+$('cl').addEventListener('change',e=>{const k=e.target.dataset.c;if(k&&D.k[k]){D.k[k]={...D.k[k],done:e.target.checked,up:Date.now()};touch()}});
+
+/* dados no GitHub (mesmo modelo do Meu painel) */
+let rp='',off=false;try{off=!!localStorage.getItem('trilha-off');for(const k of off?[GHK]:GHKS){const g=JSON.parse(localStorage.getItem(k)||'null');if(g&&g.token&&g.repo){GH={repo:g.repo,token:g.token};break}}}catch(e){}
+const b64e=s=>{const b=new TextEncoder().encode(s);let x='';for(let i=0;i<b.length;i+=0x8000)x+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(x)},b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\s/g,'')),c=>c.charCodeAt(0))),b64u=s=>b64e(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),ub64=s=>b64d(String(s).replace(/-/g,'+').replace(/_/g,'/'));
+async function api(path,o={}){const headers={Accept:'application/vnd.github+json',Authorization:'Bearer '+GH.token,...(o.body?{'Content-Type':'application/json'}:{}),...(o.headers||{})};try{return await fetch('https://api.github.com/repos/'+GH.repo+path,{method:o.method||'GET',body:o.body,headers,cache:'no-store'})}catch(e){throw Object.assign(new Error('net'),{net:true})}}
+const fail=r=>Object.assign(new Error('http '+r.status),{status:r.status}),stable=o=>Array.isArray(o)?'['+o.map(stable)+']':o&&typeof o=='object'?'{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+stable(o[k]))+'}':JSON.stringify(o);
+const lww=(a,b)=>{const o={...a};for(const k in b)if(!o[k]||num(b[k]?.up)>num(o[k]?.up))o[k]=b[k];return o},merge=(l,r)=>({v:1,d:lww(r.d,l.d),k:lww(r.k,l.k),meta:num(l.meta.up)>num(r.meta.up)?l.meta:r.meta.up?r.meta:l.meta});
+const setS=s=>{$('sy').dataset.s=s;$('sy').textContent={ok:'Sincronizado',sync:'Sincronizando',off:'Sem internet',err:'Erro ao sincronizar',auth:'Reconectar',local:'Conectar'}[s]};
+let busy=false,again=false;
+async function sync(){if(!GH.token){setS('local');return}if(busy){again=true;return}busy=true;if($('sy').dataset.s!='ok')setS('sync');
+try{for(let i=0;i<4;i++){const r=await api('/contents/'+FILE);let re=norm({}),sha;if(r.status!=404){if(!r.ok)throw fail(r);const j=await r.json();sha=j.sha;re=norm(JSON.parse(b64d(j.content)))}
+const was=stable(D),m=merge(norm(D),re);D=m;
+if(stable(m)!=stable(re)&&(sha||Object.keys(m.d).length)){const p=await api('/contents/'+FILE,{method:'PUT',body:JSON.stringify({message:'Trilha: atualização',content:b64e(JSON.stringify(m)),...(sha?{sha}:{})})});if(p.status==409||p.status==422){await new Promise(z=>setTimeout(z,400+Math.random()*600));continue}if(!p.ok)throw fail(p)}
+if(stable(D)==stable(m))dirty=false;persist();if(was!=stable(m))refresh();break}setS('ok');lessons()}
+catch(e){setS(e.net?'off':e.status==401?'auth':'err')}busy=false;if(again){again=false;setTimeout(sync,400)}}
+/* aulas: vêm do repositório privado e ficam guardadas para uso sem internet */
+const setA=a=>{A=a.map(x=>({...x,n:nm([x.m,x.t,x.d].join(' '))}));panel();theme()},AC='dados-trilha';let lz=0;
+async function local(){try{const r=await(await caches.open(AC)).match('aulas');if(r)setA(await r.json())}catch(e){}}
+async function lessons(){if(lz&&A.length&&Date.now()-lz<36e5)return;const r=await api('/contents/trilha');if(!r.ok)return;const f=(await r.json()).find(x=>x.name=='aulas.json');lz=Date.now();if(!f)return;let old='';try{old=localStorage.getItem('trilha-aulas-sha')}catch(e){}if(old==f.sha&&A.length)return;
+const q=await api('/contents/trilha/aulas.json',{headers:{Accept:'application/vnd.github.raw+json'}});if(!q.ok)return;const t=await q.text();setA(JSON.parse(t));try{await(await caches.open(AC)).put('aulas',new Response(t,{headers:{'Content-Type':'application/json'}}));localStorage.setItem('trilha-aulas-sha',f.sha)}catch(e){}}
+async function connect(repo,token){repo=String(repo||'').trim().replace(/^https?:\/\/github\.com\//i,'').replace(/\.git$|\/+$/g,'');token=String(token||'').trim();if(!/^[\w.-]+\/[\w.-]+$/.test(repo))throw new Error('Escreva o repositório no formato usuario/painel-dados.');if(!token)throw new Error('Cole o token do GitHub.');
+const prev=GH,bail=m=>{GH=prev;return new Error(m)};GH={repo,token};let r;try{r=await api('')}catch(e){throw bail('Sem internet agora. Tente de novo quando estiver conectado.')}if(r.status==401)throw bail('O GitHub recusou esse token. Confira se copiou ele inteiro.');if(!r.ok)throw bail('Não encontrei '+repo+' com esse token. Confira o nome e o acesso do token.');
+const j=await r.json();if(!j.private)throw bail('Esse repositório é público: suas notas ficariam visíveis para qualquer pessoa. Use um repositório privado.');if(j.permissions&&j.permissions.push===false)throw bail('O token só pode ler. Dê a ele a permissão “Contents: Read and write”.');try{localStorage.setItem(GHK,JSON.stringify(GH));localStorage.removeItem('trilha-off')}catch(e){}}
+const dl=$('dl'),show=h=>{dl.innerHTML=h;if(!dl.open)dl.showModal()};dl.addEventListener('click',e=>{if(e.target==dl||e.target.closest('[data-x]'))dl.close()});
+const link=()=>location.origin+location.pathname+'#conectar='+b64u(JSON.stringify({r:GH.repo,t:GH.token}));
+function form(msg){const own=/\.github\.io$/.test(location.hostname)?location.hostname.split('.')[0]+'/painel-dados':'';show(`<h2>Conectar seus dados</h2><p>Suas notas ficam no repositório privado do Meu painel e aparecem iguais em todos os aparelhos.</p><form id="gf"><label>Repositório de dados<input id="g-r" required value="${esc(rp||GH.repo||own)}" autocapitalize="off" spellcheck="false"></label><label>Token do GitHub<input id="g-t" type="password" required placeholder="github_pat_…" autocomplete="off"></label>${msg?`<p class="e">${esc(msg)}</p>`:''}<div class="chips"><button class="chip" aria-pressed="true" id="g-go">Conectar</button><button type="button" class="chip" data-x>Agora não</button></div></form>
+<details style="margin-top:16px"><summary>Já uso o Meu painel neste aparelho</summary><p>No mesmo navegador do painel, a trilha entra conectada sozinha. Num app instalado no iPhone, abra o painel, vá em Ajustes › Conectar outro aparelho, copie o link e cole aqui:</p><label>Link de conexão<input id="g-l" type="password" autocomplete="off"></label></details>
+<details><summary>Criar um token novo</summary><ol><li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">a página de tokens do GitHub</a>.</li><li>Em Repository access, escolha Only select repositories e marque painel-dados.</li><li>Em Permissions, adicione Contents com Read and write.</li><li>Gere o token e cole aqui.</li></ol></details>`);
+const done=(r,t)=>(rp=r,connect(r,t).then(()=>{dl.close();toast('Conectado. Buscando seus dados…');refresh();sync()}).catch(e=>form(e.message)));
+$('gf').onsubmit=e=>{e.preventDefault();$('g-go').disabled=true;$('g-go').textContent='Conectando…';done($('g-r').value,$('g-t').value)};
+$('g-l').onchange=e=>{try{const o=JSON.parse(ub64(e.target.value.split('#conectar=')[1]));done(o.r,o.t)}catch(x){toast('Esse link de conexão não é válido.')}}}
+const script=s=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=no;document.head.append(e)});
+$('sy').onclick=()=>{if(!GH.token||$('sy').dataset.s=='auth')return form($('sy').dataset.s=='auth'?'O token venceu ou foi trocado. Cole um novo: nada se perde.':'');
+show(`<h2>Sincronização</h2><p>Seus dados ficam em <b>${esc(GH.repo)}</b>, que é privado.</p><div class="chips"><button class="chip" id="s1">Sincronizar agora</button><button class="chip" id="s2">Conectar outro aparelho</button><button class="chip" id="s3">Desconectar este aparelho</button><button class="chip" data-x>Fechar</button></div><div id="qr"></div>`);
+$('s1').onclick=()=>{dl.close();setS('sync');sync()};$('s2').onclick=()=>{$('qr').innerHTML='<p>Aponte a câmera do outro aparelho para o código. Ele dá acesso aos seus dados: não mande para ninguém.</p><div id="qc"></div><div class="chips"><button class="chip" id="s4">Copiar link</button></div>';$('s4').onclick=()=>navigator.clipboard.writeText(link()).then(()=>toast('Link copiado.'),()=>toast('Não consegui copiar.'));script('../qrcode.js').then(()=>{const q=qrcode(0,'L');q.addData(link());q.make();$('qc').innerHTML=q.createSvgTag({cellSize:4,margin:4,scalable:true})}).catch(()=>{$('qc').textContent='Não consegui gerar o código. Use Copiar link.'})};
+$('s3').onclick=async()=>{if(dirty){toast('Há mudanças ainda não enviadas. Sincronize antes de desconectar.');return}GH={repo:'',token:''};D=norm({});A=[];S.sel='';try{[GHK,LS,'trilha-aulas-sha'].forEach(k=>localStorage.removeItem(k));localStorage.setItem('trilha-off','1');await caches.delete(AC)}catch(e){}dl.close();setS('local');refresh();toast('Notas apagadas deste aparelho. Elas continuam no GitHub.')}};
+
+/* telas */
+function view(){let v=location.hash.slice(1);if(!['trilha','temas','numeros','conferir'].includes(v))v='trilha';document.querySelectorAll('[data-v]').forEach(e=>e.hidden=e.dataset.v!=v);document.querySelectorAll('nav a').forEach(a=>a.hash.slice(1)==v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(v=='trilha'){mt();lines()}}
+addEventListener('hashchange',()=>{view();open=false;panel();scrollTo(0,0)});
+document.querySelector('nav').onclick=e=>{const a=e.target.closest('a');if(a&&a.hash==(location.hash||'#trilha')){e.preventDefault();scrollTo({top:0,behavior:'smooth'})}};
+let raw='';if(location.hash.startsWith('#conectar=')){raw=location.hash.slice(10);history.replaceState(null,'',location.pathname+'#trilha')}
+try{const o=JSON.parse(localStorage.getItem(LS)||'null');if(o){D=norm(o);dirty=!!o.dirty}}catch(e){}
+$('q').value=S.q;refresh();S.sel=KEY;paint();panel();view();local();
+const ro=new ResizeObserver(()=>{mt();lines()});ro.observe($('mt'));ro.observe($('map'));document.fonts?.ready.then(()=>{mt();lines()});
+let wide=innerWidth>999;addEventListener('resize',()=>{if(wide!=innerWidth>999){wide=!wide;panel()}});
+const first=()=>sync().then(()=>{if(!S.sel&&KEY){S.sel=KEY;paint();panel()}});
+if(raw){let o=null;try{o=JSON.parse(ub64(raw))}catch(e){}if(o?.r&&o?.t)connect(o.r,o.t).then(()=>{toast('Conectado. Buscando seus dados…');refresh();first()}).catch(e=>form(e.message));else toast('Esse link de conexão não é válido.')}else if(GH.token)first();
+setInterval(()=>{if(!document.hidden&&GH.token)sync()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&GH.token)sync()});addEventListener('online',()=>{if(GH.token)sync()});
+if('serviceWorker' in navigator&&(location.protocol=='https:'||location.hostname=='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}</script></body></html>

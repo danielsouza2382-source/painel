@@ -1,7 +1,7 @@
 // Deixa o painel abrir e funcionar sem internet.
 // Páginas e arquivos do site: tenta a versão nova por até 3 s; sem resposta, abre a cópia guardada.
 // Fontes: usa a cópia guardada. A API do GitHub (seus dados) nunca passa por aqui.
-const CACHE = 'painel-v21';
+const CACHE = 'painel-v22';
 const FONTS = 'painel-fontes-v1';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png', './qrcode.js'];
 
@@ -34,7 +34,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (u.origin !== location.origin) return;
-  if (u.pathname.includes('/cinemateca/') || u.pathname.includes('/livros/')) return; // cinemateca e biblioteca têm o próprio service worker
+  if (u.pathname.includes('/cinemateca/') || u.pathname.includes('/livros/') || u.pathname.includes('/trilha/')) return; // cinemateca, biblioteca e trilha têm o próprio service worker
   const key = req.mode === 'navigate' ? './index.html' : req;
   e.respondWith(new Promise(resolve => {
     let done = false;
