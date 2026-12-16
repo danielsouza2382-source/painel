@@ -1,7 +1,7 @@
 // Deixa a trilha abrir sem internet. Os dados (API do GitHub) nunca passam por aqui.
-const CACHE = 'trilha-v1';
+const CACHE = 'trilha-v2';
 const FONTS = 'trilha-fontes-v1';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png'];
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png', './editais.json'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' })))));
   self.skipWaiting();
