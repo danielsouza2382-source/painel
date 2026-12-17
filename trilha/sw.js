@@ -1,5 +1,5 @@
 // Deixa a trilha abrir sem internet. Os dados (API do GitHub) nunca passam por aqui.
-const CACHE = 'trilha-v4';
+const CACHE = 'trilha-v5';
 const FONTS = 'trilha-fontes-v1';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png', './editais.json'];
 self.addEventListener('install', e => {
