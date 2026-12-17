@@ -1,7 +1,7 @@
 // Deixa a cinemateca abrir sem internet. Os dados (API do GitHub) nunca passam por aqui.
-const CACHE = 'cinemateca-v1';
+const CACHE = 'cinemateca-v2';
 const FONTS = 'cinemateca-fontes-v1';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png'];
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png', './story-styles.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' })))));
   self.skipWaiting();
