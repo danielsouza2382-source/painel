@@ -588,16 +588,13 @@ const ov=x.createLinearGradient(0,0,0,Hh);ov.addColorStop(0,'rgba(0,0,0,.35)');o
 x.globalAlpha=.45;x.fillStyle=P.dark;x.fillRect(0,0,W,Hh);x.globalAlpha=1;
 const pick=motif(x,f,P,R);
 const HD='"Big Shoulders Display", Impact, sans-serif',BD='Figtree, system-ui, sans-serif';x.textAlign='center';x.textBaseline='alphabetic';
-// selo
-const lbl=(isS(f)?'TERMINEI A SÉRIE':f.d===today()?'ACABEI DE VER':'EU VI');x.font='800 40px '+HD;const lw=x.measureText(lbl).width+56;x.fillStyle=P.acc;x.beginPath();x.roundRect(W/2-lw/2,232,lw,62,31);x.fill();x.fillStyle=P.dark;x.fillText(lbl,W/2,277);
-const dd=f.d?(()=>{const [y,m,d2]=f.d.split('-');return +d2+' '+MES[+m-1]+' '+y})():'';x.font='600 30px '+BD;x.fillStyle='#f1e4dc';x.fillText([dd,f.onde==='cinema'?'no cinema':'em casa',f.com?'com '+f.com:''].filter(Boolean).join(' · '),W/2,342);
 // cartaz
-const pw=490,ph=735,px=(W-pw)/2,py=385;x.save();x.shadowColor=P.acc;x.shadowBlur=70;x.fillStyle=P.dark;x.beginPath();x.roundRect(px,py,pw,ph,26);x.fill();x.restore();
+const pw=500,ph=750,px=(W-pw)/2,py=290;x.save();x.shadowColor=P.acc;x.shadowBlur=70;x.fillStyle=P.dark;x.beginPath();x.roundRect(px,py,pw,ph,26);x.fill();x.restore();
 if(im){x.save();x.beginPath();x.roundRect(px,py,pw,ph,26);x.clip();const s2=Math.max(pw/im.width,ph/im.height);x.drawImage(im,px+(pw-im.width*s2)/2,py+(ph-im.height*s2)/2,im.width*s2,im.height*s2);x.restore()}else{x.save();drawPoster(x,{...f,t:''},px,py,pw,ph,null);x.restore()}
 x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=2;x.beginPath();x.roundRect(px,py,pw,ph,26);x.stroke();
 // título
 let fs=112,L;do{x.font='800 '+fs+'px '+HD;L=wrapT(x,String(f.t||'').toUpperCase(),W-140);fs-=4}while(L.length>2&&fs>58);if(L.length>2){L=L.slice(0,2);L[1]=L[1].replace(/\s*\S*$/,'')+'…'}
-x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=18;let y=1222;L.forEach((l,i)=>x.fillText(l,W/2,y+i*(fs*.95)));y+=(L.length-1)*fs*.95;x.shadowBlur=0;
+x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=18;let y=1145;L.forEach((l,i)=>x.fillText(l,W/2,y+i*(fs*.95)));y+=(L.length-1)*fs*.95;x.shadowBlur=0;
 x.font='600 32px '+BD;x.fillStyle='#eadbd3';y+=58;x.fillText([isS(f)?'Série':null,f.y,f.dir,f.dur?f.dur+(isS(f)?' min/ep':' min'):null].filter(Boolean).join('  ·  '),W/2,y);
 // estrelas
 const n=num(f.n);if(n){y+=34;const R1=36,gap=86,sx0=W/2-gap*2-70;for(let k=0;k<5;k++){const cx=sx0+k*gap;starPath(x,cx,y+36,R1,R1*.45);x.fillStyle='rgba(255,255,255,.22)';x.fill();const fill=Math.max(0,Math.min(1,n-k));if(fill>0){x.save();x.beginPath();x.rect(cx-R1,y,R1*2*fill,R1*2+10);x.clip();starPath(x,cx,y+36,R1,R1*.45);x.fillStyle='#ffc94d';x.shadowColor='#ffc94d';x.shadowBlur=18;x.fill();x.restore()}}
