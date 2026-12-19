@@ -255,6 +255,25 @@ tbody tr[data-act]{cursor:pointer}tbody tr[data-act]:hover td{background:var(--s
 .chipf .ic{width:16px;height:16px}
 .wkp{display:flex;align-items:center;gap:12px;font-size:14px;margin-bottom:14px}.wkp .bar{flex:1;max-width:320px;--c:var(--fin)}
 /* trabalho */
+.esc{margin-bottom:16px}.esc>header{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}.esc>header h3{flex:1 1 auto;min-width:0;margin:0}.esc .wi{background:color-mix(in srgb,var(--trab) 16%,var(--sf));color:var(--trab)}
+.escbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-bottom:12px}.escbar .iconbtn{width:36px;height:36px}.escbar .sp{flex:1 1 0}.escrg{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:15px}.escwho{font-size:14px}
+.esct{flex:none;display:inline-flex;align-items:center;padding:2px 9px;border-radius:99px;font-size:12.5px;font-weight:700;background:color-mix(in srgb,var(--trab) 15%,var(--sf));color:var(--trab);white-space:nowrap}.esct.late{background:var(--sf2);color:var(--mu)}
+.escme{border:1px solid color-mix(in srgb,var(--trab) 35%,var(--ln));background:color-mix(in srgb,var(--trab) 6%,var(--sf));border-radius:16px;padding:12px 14px}
+.esch{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}.esch h4{margin:0;font-size:16px;font-weight:750;flex:1 1 auto}.esch .mu{font-size:13.5px}
+.escpb{height:6px;border-radius:99px;background:var(--sf2);overflow:hidden;margin:8px 0 4px}.escpb i{display:block;height:100%;background:var(--trab);border-radius:99px}
+.escs{margin:12px 0 4px;font-size:12.5px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;color:var(--mu)}
+.escl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.escr{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 10px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.escr:hover{border-color:color-mix(in srgb,var(--trab) 45%,var(--ln))}.escr.now{border-color:var(--trab);box-shadow:inset 3px 0 0 var(--trab)}
+.escr.ok .cb{background:var(--trab);border-color:var(--trab);color:#fff}.escr.ok b{text-decoration:line-through;opacity:.6}
+.escx{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}.escx b{font-size:15.5px;font-weight:700;overflow-wrap:break-word;min-width:0}.escx .mu{font-size:13px;flex-basis:100%}
+.escd{flex:none;font-size:13px;font-weight:700;color:var(--mu);min-width:4.6em;white-space:nowrap}
+.escall{margin-top:12px}.escall>summary{cursor:pointer;font-weight:700;padding:8px 2px;overflow-wrap:break-word}.escall>summary::marker{color:var(--mu)}
+.escg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-top:6px}
+.esca{border:1px solid var(--ln);border-radius:14px;padding:10px 12px;background:var(--sf2);min-width:0}.esca>b{display:block;font-size:14.5px;margin-bottom:6px;overflow-wrap:break-word}
+.esca ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}.esca li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.esca li.td .escd{color:var(--trab)}
+.escps{display:flex;flex-wrap:wrap;gap:5px}.escp{display:inline-flex;align-items:center;padding:2px 10px;border-radius:99px;background:var(--sf);border:1px solid var(--ln);font-size:13.5px;font-weight:650}.escp.me{background:var(--trab);border-color:var(--trab);color:#fff}
+.escft{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:4px 18px}.escraw{white-space:pre-wrap;overflow-wrap:break-word;font:inherit;font-size:14.5px;background:var(--sf2);border-radius:12px;padding:12px;max-height:55vh;overflow:auto}
 .kb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
 .kcol{background:var(--sf2);border:1px solid var(--ln);border-radius:18px;padding:10px;min-height:220px}
 .kcol.over{outline:2px dashed var(--ac);outline-offset:-2px}
@@ -1149,6 +1168,7 @@ function nudges(){
   if(hoje.length&&hr>=5)add('hoje',64,`Pra hoje: ${hoje.slice(0,2).map(p=>'<b>'+h(p.t)+'</b>').join(' e ')}${hoje.length>2?' e mais '+(hoje.length-2):''}.`,{l:'Concluir',a:'ptoggle',d:{src:hoje[0].src,id:hoje[0].id}});
   const hi=trab().tasks.filter(x=>x.st!=='done'&&x.pri==='a'&&x.due&&dd(t,x.due)>=0&&dd(t,x.due)<=2).sort(byDue)[0];
   if(hi)add('trab',66,`No trabalho, prioridade alta: <b>${h(hi.t)}</b> (${rel(hi.due)}).`,{l:'Abrir',a:'popen',d:{src:'trab',id:hi.id}});
+  escNudges(add,t,hr);
   const turno=evs.find(e=>e.c==='trab'&&mins(e.s)>nm);
   if(turno&&hr>=5&&mins(turno.s)-nm>120)add('turno',57,`Hoje tem <b>${h(turno.t)}</b> às ${h(turno.s)}. Se der, descansa antes.`);
   // idiomas
@@ -2126,13 +2146,132 @@ VR.faculdade=()=>{
   ${falHTML()}
   <section class="card"><header><h3>Pendências</h3><button class="btn sm" data-act="facnew">${ic('plus')}Pendência</button></header>${open.length?G.filter(g=>g[1].length).map(g=>`<div class="grp"><h3 class="${g[2]||''}">${g[0]} <span>${g[1].length}</span></h3><ul class="tks">${g[1].map(x=>tkRow(mapT(x))).join('')}</ul></div>`).join(''):`<p class="empty">${F.subs.length?'Tudo em dia por aqui.':'Comece cadastrando suas disciplinas e depois as provas, trabalhos e leituras.'}</p>`}${done.length?`<details><summary>Concluídas (${done.length})</summary><ul class="tks">${done.slice(0,40).map(x=>tkRow(mapT(x))).join('')}</ul></details>`:''}</section>`;
 };
+/* ---------- escala de limpeza do trabalho: cola a mensagem do grupo, o painel separa as suas funções ---------- */
+const ESC_DIA={segunda:1,terca:2,quarta:3,quinta:4,sexta:5,sabado:6,domingo:0};
+const escN=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+const escMon=s=>addD(s,-((dow(s)+6)%7));
+const escDl=d=>`${cap(WD[dow(d)])} ${pd(d).getDate()}/${pd(d).getMonth()+1}`;
+function escDate(d,m,y,ref){
+  d=+d;m=+m;if(!(d>=1&&d<=31&&m>=1&&m<=12))return '';
+  if(y){y=+y;if(y<100)y+=2000;return `${y}-${pad(m)}-${pad(d)}`}
+  const ry=+ref.slice(0,4);let best='';for(const yy of [ry-1,ry,ry+1]){const s=`${yy}-${pad(m)}-${pad(d)}`;if(!best||Math.abs(dd(ref,s))<Math.abs(dd(ref,best)))best=s}
+  return best;
+}
+const escNames=v=>String(v||'').replace(/[.;]+$/,'').split(/\s*(?:,|\/|&|\+|\be\b)\s*/i).map(x=>x.trim()).filter(x=>x&&x.length<=40&&!/^[-–—?]+$/.test(x)).map(x=>x.charAt(0).toUpperCase()+x.slice(1));
+/* lê a mensagem do WhatsApp: título com setor e datas, "• Função: Pessoa" e, embaixo de uma função, "× Dia (dd/mm): Pessoa" */
+function escParse(raw,ref){
+  ref=ref||T();
+  const out={titulo:'',setor:'',ini:'',fim:'',itens:[]};let area='';
+  const DAYRX=/^(segunda|terca|quarta|quinta|sexta|sabado|domingo)(?:[\s-]*feira)?\.?\s*(?:\(?\s*(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\s*\)?)?\s*[:\-–—=]\s*(.*)$/;
+  const lines=String(raw||'').replace(/\r/g,'').split('\n');
+  for(const line0 of lines){
+    const line=line0.replace(/[*_~`\u200e\u200f]/g,'').replace(/\s+/g,' ').trim();if(!line)continue;
+    const bm=line.match(/^(?:[•·●▪■◆➤►○◦▫×✕✗→>+-]|x(?=\s)|\d+[.)])\s*/i),rest=bm?line.slice(bm[0].length).trim():line;
+    if(!out.titulo&&/escala/i.test(rest)&&!/:\s*\S/.test(rest.replace(/\(.*?\)/g,''))){
+      out.titulo=rest;
+      const m=rest.match(/(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\s*(?:a|à|ao|até|-|–|—)\s*(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?/i);
+      if(m){out.ini=escDate(m[1],m[2],m[3],ref);out.fim=escDate(m[4],m[5],m[6]||m[3],out.ini||ref);if(out.fim&&out.ini&&out.fim<out.ini)out.fim=escDate(m[4],m[5],String(+out.ini.slice(0,4)+1),ref)}
+      const st=rest.replace(/\(.*?\)/g,'').split(/\s[-–—|]\s|[-–—|:]/).slice(1).join(' ').replace(/\bescala\b.*$/i,'').trim();
+      const st2=rest.replace(/\(.*?\)/g,' ').replace(/\d{1,2}\/\d{1,2}(?:\/\d{2,4})?\s*(?:a|à|ao|até|-|–|—)?\s*/gi,' ').replace(/^\s*escala\s*(?:de\s+limpeza)?\s*(?:d[aoe]s?\s+semana)?\s*(?:d[aoe]s?\s+)?[-–—:|]?\s*/i,'').replace(/\s+/g,' ').trim();
+      out.setor=(st||st2).replace(/^d[aoe]s?\s+/i,'').slice(0,40);continue}
+    const n=escN(rest),dm=n.match(DAYRX);
+    if(dm&&area){
+      const val=rest.slice(rest.length-dm[5].length).trim();
+      out.itens.push({a:area,wd:ESC_DIA[dm[1]],dt:dm[2]?[dm[2],dm[3],dm[4]]:null,ps:escNames(val)});continue}
+    const ci=rest.indexOf(':');
+    if(ci>0){
+      let a=rest.slice(0,ci).trim(),v=rest.slice(ci+1).trim();if(!a||a.length>60)continue;
+      // "Lavar o salão (sábado 19/12): Daniel"
+      let wd=null,dt=null;const am=escN(a).match(/\(?\s*(segunda|terca|quarta|quinta|sexta|sabado|domingo)?(?:[\s-]*feira)?\s*,?\s*(?:(\d{1,2})\/(\d{1,2}))?\s*\)?\s*$/);
+      if(am&&(am[1]||am[2])&&am[0].trim()){wd=am[1]?ESC_DIA[am[1]]:null;dt=am[2]?[am[2],am[3]]:null;a=a.slice(0,a.length-am[0].length).replace(/[\s,(–-]+$/,'').trim()||a}
+      area=a;if(v)out.itens.push({a,wd,dt,ps:escNames(v)});continue}
+    if(bm&&rest.length<=60)area=rest;
+  }
+  if(!out.ini){const ds=out.itens.filter(x=>x.dt).map(x=>escDate(x.dt[0],x.dt[1],x.dt[2],ref)).filter(Boolean).sort();out.ini=escMon(ds[0]||ref)}
+  const mon=escMon(out.ini);if(!out.fim)out.fim=addD(mon,6);
+  const seen={};out.itens=out.itens.filter(x=>x.ps.length).map(x=>{
+    const d=x.dt?escDate(x.dt[0],x.dt[1],x.dt[2],out.ini):x.wd!=null?addD(mon,(x.wd+6)%7):'';
+    let id=escN(x.a).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)+'|'+(d||'sem');if(seen[id])id+='|'+(++seen[id]);else seen[id]=1;
+    return{id,a:x.a,d,ps:x.ps}});
+  return out;
+}
+const escWeeks=()=>{const T_=trab();return(Array.isArray(T_.esc)?T_.esc:[]).filter(w=>w&&w.id&&w.ini&&Array.isArray(w.itens)).sort((a,b)=>a.ini.localeCompare(b.ini)||String(a.setor||'').localeCompare(String(b.setor||'')))};
+const escEnd=w=>{let e=w.fim||addD(escMon(w.ini),6);for(const x of w.itens)if(x&&x.d&&x.d>e)e=x.d;return e};
+function escPick(){const W=escWeeks(),t=T();if(!W.length)return null;
+  return W.find(w=>w.id===ui.escW)||W.find(w=>w.ini<=t&&t<=escEnd(w))||[...W].reverse().find(w=>w.ini<=t)||W[0]}
+/* quem é você na escala: o nome escolhido, ou o seu primeiro nome do painel se aparecer na escala */
+function escMe(w){const all=escPeople(w),pick=trab().escNome;
+  const try_=n=>n&&all.find(p=>escN(p)===escN(n));return try_(pick)||try_(firstName())||(String(cfg().name||'').split(/\s+/).map(try_).find(Boolean))||''}
+function escPeople(w){const m=new Map();for(const x of (w?w.itens:[]))for(const p of x.ps||[]){const k=escN(p),o=m.get(k);if(!o||p.replace(/[ -~]/g,'').length>o.replace(/[ -~]/g,'').length)m.set(k,p)}return[...m.values()].sort((a,b)=>a.localeCompare(b,'pt'))}
+const escCanon=w=>{const m=new Map();for(const p of escPeople(w))m.set(escN(p),p);return p=>m.get(escN(p))||p};
+const escMine=(w,me)=>me?w.itens.filter(x=>(x.ps||[]).some(p=>escN(p)===escN(me))):[];
+const escOk=(w,x)=>!!(w.ok&&w.ok[x.id]);
+function escHTML(){
+  const W=escWeeks(),t=T();
+  if(!W.length)return `<section class="card esc"><header><span class="wi">${ic('check')}</span><h3>Escala de limpeza</h3></header><p class="empty" style="margin:0 0 12px">Cole aqui a mensagem da escala da semana que mandam no grupo. O painel separa as suas funções, mostra o que é para hoje e você vai marcando o que já fez.</p><button class="btn" data-act="escpaste">${ic('plus')}Colar a escala</button></section>`;
+  const w=escPick(),me=escMe(w),mine=escMine(w,me),wk=mine.filter(x=>!x.d),dy=mine.filter(x=>x.d).sort((a,b)=>a.d.localeCompare(b.d)||a.a.localeCompare(b.a)),i=W.indexOf(w),end=escEnd(w);
+  const done=mine.filter(x=>escOk(w,x)).length,cur=w.ini<=t&&t<=end,cn=escCanon(w);
+  const row=x=>{const ok=escOk(w,x),st=!x.d?'':x.d===t?'hoje':x.d===addD(t,1)?'amanhã':'',past=x.d&&x.d<t&&!ok,others=(x.ps||[]).filter(p=>escN(p)!==escN(me));
+    return `<li><button class="escr ${ok?'ok':''} ${x.d===t&&!ok?'now':''}" data-act="esctog" data-w="${h(w.id)}" data-i="${h(x.id)}" aria-pressed="${ok}"><span class="cb">${ok?ic('check'):''}</span><span class="escx">${x.d?`<span class="escd">${escDl(x.d)}</span>`:''}<b>${h(x.a)}</b>${others.length?`<span class="mu">com ${others.map(p=>h(cn(p))).join(' e ')}</span>`:''}</span>${st&&!ok?`<span class="esct">${st}</span>`:past?'<span class="esct late">não marcado</span>':''}</button></li>`};
+  // escala de todos, função por função, como na mensagem
+  const areas=[];for(const x of w.itens){let g=areas.find(a=>escN(a.a)===escN(x.a));if(!g)areas.push(g={a:x.a,L:[]});g.L.push(x)}
+  const chip=p=>`<span class="escp ${escN(p)===escN(me)?'me':''}">${h(cn(p))}</span>`;
+  const people=escPeople(w);
+  return `<section class="card esc"><header><span class="wi">${ic('check')}</span><h3>Escala de limpeza${w.setor?` · ${h(w.setor)}`:''}</h3><span class="whl"><button class="lnk" data-act="escpaste">Colar nova escala</button></span></header>
+  <div class="escbar">${W.length>1?`<button class="iconbtn" data-act="escw" data-d="-1" ${i<=0?'disabled':''} aria-label="Semana anterior">${ic('left')}</button>`:''}<span class="escrg"><b>${pd(w.ini).getDate()}/${pd(w.ini).getMonth()+1} a ${pd(w.fim||end).getDate()}/${pd(w.fim||end).getMonth()+1}</b>${cur?'<span class="esct">esta semana</span>':t>end?'<span class="mu">já passou</span>':'<span class="mu">próxima</span>'}</span>${W.length>1?`<button class="iconbtn" data-act="escw" data-d="1" ${i>=W.length-1?'disabled':''} aria-label="Próxima semana">${ic('right')}</button>`:''}
+  <span class="sp"></span><span class="mu escwho">Você na escala: <button class="lnk" data-act="escme">${me?h(me):'escolher'}</button></span></div>
+  ${me?`<div class="escme"><div class="esch"><h4>Suas funções</h4><span class="mu">${mine.length?`${done} de ${mine.length} feitas`:'nenhuma nesta semana'}</span></div>
+    ${mine.length?`<div class="escpb" role="progressbar" aria-valuemin="0" aria-valuemax="${mine.length}" aria-valuenow="${done}" aria-label="Funções feitas"><i style="width:${Math.round(done/mine.length*100)}%"></i></div>`:''}
+    ${wk.length?`<p class="escs">A semana toda</p><ul class="escl">${wk.map(row).join('')}</ul>`:''}
+    ${dy.length?`<p class="escs">Por dia</p><ul class="escl">${dy.map(row).join('')}</ul>`:''}</div>`
+  :`<p class="hint">Não achei o seu nome nesta escala. Toque em “escolher” e diga qual nome é o seu.</p>`}
+  <details class="escall"${me?'':' open'}><summary>Escala de todos${people.length?` · ${people.map(h).join(', ')}`:''}</summary>
+    <div class="escg">${areas.map(g=>`<div class="esca"><b>${h(g.a)}</b>${g.L.every(x=>!x.d)?`<div class="escps">${[...new Set(g.L.flatMap(x=>x.ps).map(cn))].map(chip).join('')}</div>`:`<ul>${g.L.slice().sort((a,b)=>(a.d||'').localeCompare(b.d||'')).map(x=>`<li class="${x.d===t?'td':''}"><span class="escd">${x.d?escDl(x.d):'semana'}</span><span class="escps">${x.ps.map(chip).join('')}</span></li>`).join('')}</ul>`}</div>`).join('')}</div>
+    <p class="hint escft"><button class="lnk" data-act="escraw" data-w="${h(w.id)}">Ver mensagem original</button><button class="lnk" data-act="escdel" data-w="${h(w.id)}">Apagar esta semana</button></p>
+  </details></section>`;
+}
+function escForm(txt){
+  open(`<form data-form="esc"><h2>Escala de limpeza</h2><p class="mu" style="margin-top:-6px">Cole a mensagem da escala da semana, do jeito que veio no WhatsApp. Eu separo cada função, os dias e quem ficou com cada uma.</p>
+  <label class="fld"><span>Mensagem da escala</span><textarea name="t" rows="11" autocomplete="off" placeholder="Escala de Limpeza - Salão (14/12 a 19/12)&#10;• Geladeira Lata: Silas&#10;• Lavar o Banheiro:&#10;× Terça: Silas&#10;× Sexta: Daniel">${h(txt||'')}</textarea></label>
+  <div class="opts"><button type="button" class="btn sm ghost" data-act="escclip">Colar</button></div>
+  <div class="acts"><button type="button" class="btn ghost" data-act="mclose">Cancelar</button><button class="btn">Salvar escala</button></div></form>`);
+}
+const _SUB_esc=fd=>{
+  const txt=String(fd.get('t')||'').trim();if(!txt)return toast('Cole a mensagem da escala.');
+  const P=escParse(txt);if(!P.itens.length)return toast('Não reconheci as funções. Confira se colou a mensagem inteira.');
+  const T_=trab();if(!Array.isArray(T_.esc))T_.esc=[];
+  const id='w'+P.ini+(P.setor?'-'+escN(P.setor).replace(/[^a-z0-9]+/g,'-').slice(0,20):'');
+  let w=T_.esc.find(x=>x&&x.id===id);
+  if(w){const ok={};for(const x of P.itens)if(w.ok&&w.ok[x.id])ok[x.id]=1;Object.assign(w,{titulo:P.titulo,setor:P.setor,ini:P.ini,fim:P.fim,itens:P.itens,raw:txt.slice(0,4000),ok})}
+  else T_.esc.push(w={id,titulo:P.titulo,setor:P.setor,ini:P.ini,fim:P.fim,itens:P.itens,raw:txt.slice(0,4000),ok:{},ts:Date.now()});
+  // guarda só as últimas 12 semanas
+  if(T_.esc.length>12){T_.esc.sort((a,b)=>String(a.ini).localeCompare(String(b.ini)));T_.esc.splice(0,T_.esc.length-12)}
+  ui.escW=id;const me=escMe(w),n=escMine(w,me).length;
+  save('trab');if(location.hash!=='#trabalho')go('trabalho');
+  fin(`Escala salva: ${plural(w.itens.length,'função','funções')}${me?`, ${n} com você`:''}`);
+};
+const _SUB_escme=fd=>{const T_=trab();T_.escNome=str(fd,'n').slice(0,40);save('trab');fin('Pronto')};
+function escMeForm(){const w=escPick();if(!w)return;const P=escPeople(w),me=escMe(w);
+  open(`<form data-form="escme"><h2>Você na escala</h2><p class="mu" style="margin-top:-6px">Qual destes nomes é o seu? As suas funções aparecem em destaque.</p><div class="opts escopts">${P.map(p=>`<label class="opt"><input type="radio" name="n" value="${h(p)}" ${escN(p)===escN(me)?'checked':''}><span>${h(p)}</span></label>`).join('')}</div>
+  <div class="acts"><button type="button" class="btn ghost" data-act="mclose">Cancelar</button><button class="btn">Salvar</button></div></form>`)}
+/* avisos da página Hoje */
+function escNudges(add,t,hr){
+  const W=escWeeks();if(!W.length)return;
+  const w=W.find(x=>x.ini<=t&&t<=escEnd(x));
+  if(!w){if([1,2].includes(dow(t))&&W.some(x=>escEnd(x)<t))add('escnova',34,`A escala de limpeza desta semana ainda não está no painel. Cola a mensagem do grupo?`,{l:'Colar escala',a:'escpaste'});return}
+  const me=escMe(w);if(!me)return;const M=escMine(w,me),hj=M.filter(x=>x.d===t&&!escOk(w,x)),am=M.filter(x=>x.d===addD(t,1)),wk=M.filter(x=>!x.d&&!escOk(w,x));
+  const lst=L=>L.slice(0,2).map(x=>'<b>'+h(x.a)+'</b>').join(' e ')+(L.length>2?' e mais '+(L.length-2):'');
+  if(hj.length&&hr>=5)add('esc-'+t,hr>=16?78:62,`Hoje na escala de limpeza: ${lst(hj)}.`,{l:'Feito',a:'esctog',d:{w:w.id,i:hj[0].id}});
+  if(am.length&&hr>=18)add('escam-'+t,46,`Amanhã na escala: ${lst(am)}.`,{l:'Ver escala',a:'gotrab'});
+  if(wk.length&&escEnd(w)===t&&hr>=12)add('escwk-'+t,59,`Último dia da escala: falta marcar ${lst(wk)}.`,{l:'Feito',a:'esctog',d:{w:w.id,i:wk[0].id}});
+}
 VR.trabalho=()=>{
   const L=trab().tasks,t=T(),po={a:0,m:1,b:2};
   const open=L.filter(x=>x.st!=='done'),late=open.filter(x=>x.due&&x.due<t).length,hi=open.filter(x=>x.pri==='a').length;
   const w8=[7,6,5,4,3,2,1,0].map(i=>addD(weekStart(t),-7*i)),dn8=w8.map(ws=>L.filter(x=>x.st==='done'&&x.doneAt&&x.doneAt>=ws&&x.doneAt<=addD(ws,6)).length);
   const cols=['todo','doing','done'].map(k=>[k,L.filter(x=>(x.st||'todo')===k).sort(k==='done'?(a,b)=>(b.doneAt||'').localeCompare(a.doneAt||''):(a,b)=>(po[a.pri]??1)-(po[b.pri]??1)||byDue(a,b))]);
   const card=x=>{const lt=x.st!=='done'&&x.due&&x.due<t,p=PRI[x.pri]||PRI.m;return `<li class="kc ${x.st==='done'?'done':''}" draggable="true" data-drag="${h(x.id)}"><button class="kcb" data-act="popen" data-src="trab" data-id="${h(x.id)}"><b>${h(x.t)}</b>${x.n?`<span class="mu" style="font-size:13.5px">${h(x.n.length>90?x.n.slice(0,90)+'…':x.n)}</span>`:''}</button><div class="kcf"><span class="pri"><i class="dot" style="--c:${p[1]}"></i>${p[0]}</span>${x.due?`<span class="${lt?'late':''}">· ${lt?'atrasada · ':''}${rel(x.due)}</span>`:''}<span class="sp"></span>${x.st!=='todo'?`<button class="iconbtn" data-act="tmove" data-id="${h(x.id)}" data-dir="-1" aria-label="Voltar etapa">${ic('left')}</button>`:''}${x.st!=='done'?`<button class="iconbtn" data-act="tmove" data-id="${h(x.id)}" data-dir="1" aria-label="Avançar etapa">${ic('right')}</button>`:''}</div></li>`};
-  return `<p class="sub">${plural(open.length,'pendência aberta','pendências abertas')}${late?` · <span class="late">${plural(late,'atrasada','atrasadas')}</span>`:''}${hi?` · ${hi} de prioridade alta`:''}</p>
+  return `${escHTML()}<p class="sub">${plural(open.length,'pendência aberta','pendências abertas')}${late?` · <span class="late">${plural(late,'atrasada','atrasadas')}</span>`:''}${hi?` · ${hi} de prioridade alta`:''}</p>
   <div class="seg mseg">${cols.map(([k,l])=>`<button class="${ui.trabCol===k?'on':''}" data-act="trabcol" data-c="${k}">${STL[k]} (${l.length})</button>`).join('')}</div>
   <div class="kb" data-m="${h(ui.trabCol)}">${cols.map(([k,l])=>`<section class="kcol" data-col="${k}" data-drop="${k}"><header><h3>${STL[k]}</h3><span class="cnt">${l.length}</span>${k==='done'&&l.length?`<button class="lnk" data-act="trabclear">Limpar</button>`:`<button class="iconbtn" data-act="trabnew" data-st="${k}" aria-label="Nova em ${STL[k]}" style="width:36px;height:36px">${ic('plus')}</button>`}</header><ul class="kcs">${l.slice(0,k==='done'?30:999).map(card).join('')||`<li class="empty" style="text-align:center">${k==='done'?'Nada concluído ainda':'Vazio'}</li>`}</ul></section>`).join('')}</div>
   <div class="g2" style="margin-top:16px"><section class="card"><header><h3>${plural(dn8[7],'entrega','entregas')} nesta semana</h3><span class="mu" style="font-size:13px">média ${(dn8.reduce((a,v)=>a+v,0)/8).toFixed(1).replace('.',',')} por semana</span></header>${fig({type:'cols',int:true,cats:w8.map(d=>pd(d).getDate()+'/'+(pd(d).getMonth()+1)),hi:7,series:[{name:'Concluídas',color:'var(--trab)',vals:dn8}],fmt:v=>String(Math.round(v)),label:'Pendências do trabalho concluídas por semana',tip:i=>`<b>${plural(dn8[i],'concluída','concluídas')}</b><span>semana de ${fShort(w8[i])}</span>`},190)}</section>
@@ -2628,7 +2767,7 @@ SUB.ml=fd=>{const x=mer().list.find(i=>i&&i.id===fd.get('id'));if(!x)return clos
 SUB.fx=fd=>{const M=mer(),id=fd.get('id'),n=str(fd,'n').slice(0,60);if(!n)return toast('Digite o item.');const p=parseMoney(fd.get('p')),o={n,q:str(fd,'q').slice(0,20),p:p>0?r2(p):0,c:MCN[fd.get('c')]?fd.get('c'):mcatOf(n)};
   if(id){const x=M.fixos.find(i=>i&&i.id===id);if(x)Object.assign(x,o)}else M.fixos.push(Object.assign({id:nid()},o));save('mer');fin(id?'Item atualizado':'Item adicionado à compra do mês')};
 SUB.mmax=fd=>{const v=parseMoney(fd.get('v'));if(!(v>0))return toast('Digite o valor máximo.');const M=mer();if(!M.maxh||typeof M.maxh!=='object')M.maxh={};M.maxh[T().slice(0,7)]=r2(v);save('mer');fin('Teto salvo')};
-SUB.cp=_SUB_cp;SUB.cplim=_SUB_cplim;SUB.wish=_SUB_wish;SUB.whora=_SUB_whora;SUB.falta=_SUB_falta;SUB.flim=_SUB_flim;SUB.falcfg=_SUB_falcfg;
+SUB.esc=_SUB_esc;SUB.escme=_SUB_escme;SUB.cp=_SUB_cp;SUB.cplim=_SUB_cplim;SUB.wish=_SUB_wish;SUB.whora=_SUB_whora;SUB.falta=_SUB_falta;SUB.flim=_SUB_flim;SUB.falcfg=_SUB_falcfg;
 SUB.ap=fd=>{
   const v=parseMoney(fd.get('v'));if(!(v>0))return toast('Informe um valor maior que zero.');
   const I=inv(),x=I.items.find(i=>i.id===fd.get('it'));if(!x)return;const sg=fd.get('k')==='rs'?-1:1,d=/^\d{4}-\d{2}-\d{2}$/.test(fd.get('d')||'')&&fd.get('d')<=T()?fd.get('d'):T();
@@ -2806,7 +2945,13 @@ const ACT={
   nudx:el=>{const st=nkLoad();if(!st.hid.includes(el.dataset.id))st.hid.push(el.dataset.id);nkSave(st);render()},
   nudn:()=>{const st=nkLoad();st.off=(st.off||0)+3;nkSave(st);chatSig='';render()},
   gofin:()=>go('financas'),
-  gomer:()=>go('mercado'),
+  gomer:()=>go('mercado'),gotrab:()=>go('trabalho'),
+  escpaste:()=>escForm(),escme:()=>escMeForm(),
+  escclip:async()=>{const ta=$('.sheet textarea[name=t]');if(!ta)return;try{const x=await navigator.clipboard.readText();if(x){ta.value=x;ta.focus()}else toast('Não há nada copiado.')}catch(e){ta.focus();toast('Toque e segure na caixa e escolha Colar.')}},
+  esctog:el=>{const w=escWeeks().find(x=>x.id===el.dataset.w);if(!w)return;const x=w.itens.find(i=>i.id===el.dataset.i);if(!x)return;if(!w.ok||typeof w.ok!=='object')w.ok={};const on=!w.ok[x.id];w.ok[x.id]=on?1:0;save('trab');render();toast(on?`Feito: ${x.a}`:'Desmarcado')},
+  escw:el=>{const W=escWeeks(),i=W.indexOf(escPick()),j=Math.max(0,Math.min(W.length-1,i+(+el.dataset.d||0)));if(W[j]){ui.escW=W[j].id;render()}},
+  escraw:el=>{const w=escWeeks().find(x=>x.id===el.dataset.w);if(!w)return;open(`<h2>Mensagem original</h2><pre class="escraw">${h(w.raw||'')}</pre><div class="acts"><button type="button" class="btn ghost" data-act="mclose">Fechar</button><button type="button" class="btn" data-act="escpaste">Colar nova escala</button></div>`)},
+  escdel:el=>confirmBox('Apagar esta semana da escala?','A escala e o que você marcou como feito nessa semana saem do painel.',[['Apagar',()=>{if(!ok())return;const T_=trab();T_.esc=(T_.esc||[]).filter(x=>x&&x.id!==el.dataset.w);if(ui.escW===el.dataset.w)ui.escW='';save('trab');fin('Semana apagada')},'danger']]),
   gofac:()=>go('faculdade'),
   mlnew:()=>{closeModal();refocus='.mlist form[data-form=mli] input';go('mercado')},
   mltog:el=>{const x=mer().list.find(i=>i&&i.id===el.dataset.id);if(x){x.ck=!x.ck;save('mer');render()}},
@@ -2983,7 +3128,7 @@ addEventListener('online',()=>{if(GH.token&&(dirty.size||delq.size))toast('Inter
 let offWarned=false;addEventListener('offline',()=>{if(GH.token)setStatus('off');if(!offWarned){offWarned=true;toast('Sem internet. Pode continuar usando: tudo fica salvo aqui e sincroniza depois.')}});
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>{if(!p)navigator.storage.persist()})}catch(e){}
 addEventListener('pagehide',persistNow);
-{const q=new URLSearchParams(location.search);if(q.has('share')){const tx=[q.get('title'),q.get('text'),q.get('url')].filter(Boolean).join('\n');history.replaceState(null,'',location.pathname+'#hoje');location.hash='mercado';if(DOCS.cfg&&DOCS.cfg.started)setTimeout(()=>nfForm(tx),400)}}
+{const q=new URLSearchParams(location.search);if(q.has('share')){const tx=[q.get('title'),q.get('text'),q.get('url')].filter(Boolean).join('\n');history.replaceState(null,'',location.pathname+'#hoje');const isEsc=/escala/i.test(tx)&&escParse(tx).itens.length>0;location.hash=isEsc?'trabalho':'mercado';if(DOCS.cfg&&DOCS.cfg.started)setTimeout(()=>isEsc?escForm(tx):nfForm(tx),400)}}
 if(location.hash.startsWith('#conectar=')){
   const raw=location.hash.slice(10);history.replaceState(null,'',location.pathname+location.search+'#hoje');
   let o=null;try{o=JSON.parse(ub64(raw))}catch(e){}
