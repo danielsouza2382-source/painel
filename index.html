@@ -76,14 +76,14 @@
 [data-th=contraste] :focus-visible{outline-width:3px}[data-th=contraste] .card,[data-th=contraste] .w{border-width:2px}
 :root[data-font=man]{--ff:Manrope,system-ui,-apple-system,'Segoe UI',sans-serif;--hf:inherit}
 :root[data-font=nun]{--ff:Nunito,ui-rounded,system-ui,-apple-system,'Segoe UI',sans-serif;--hf:inherit}
-:root[data-font=lora]{--ff:Lora,'Iowan Old Style','Palatino Linotype',Georgia,serif;--hf:inherit}
+:root[data-font=lora]{--fvn:normal;--ff:Lora,'Iowan Old Style','Palatino Linotype',Georgia,serif;--hf:inherit}
 :root[data-font=mono]{--ff:'JetBrains Mono',ui-monospace,'Cascadia Mono',Consolas,monospace;--hf:inherit}
 :root[data-font=sys]{--ff:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--hf:inherit}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 var(--ff,Manrope,system-ui,-apple-system,"Segoe UI",sans-serif);overflow-x:clip;font-variant-numeric:tabular-nums;--ac:var(--acc,var(--ink));--onac:var(--onacc,var(--bg))}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 var(--ff,Manrope,system-ui,-apple-system,"Segoe UI",sans-serif);overflow-x:clip;font-variant-numeric:var(--fvn,tabular-nums);--ac:var(--acc,var(--ink));--onac:var(--onacc,var(--bg))}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--bgimg,none);background-size:var(--bgsz,auto)}
-.top h1,.card h2,.card h3,.sheet h2,.brand b{font-family:var(--hf,inherit)}
+.top h1,.card h2,.card h3,.sheet h2,.brand b,.lkbar b{font-family:var(--hf,inherit);font-variant-numeric:normal}
 body[data-v=agenda]{--ac:var(--ag);--onac:var(--onc)}body[data-v=financas]{--ac:var(--fin);--onac:var(--onc)}
 body[data-v=faculdade]{--ac:var(--fac);--onac:#241a00}body[data-v=trabalho]{--ac:var(--trab);--onac:var(--onc)}body[data-v=habitos]{--ac:var(--hab);--onac:var(--onc)}body[data-v=idiomas]{--ac:var(--lang);--onac:var(--onc)}
 button,input,select,textarea{font:inherit;color:inherit}

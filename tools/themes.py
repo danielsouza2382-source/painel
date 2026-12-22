@@ -133,7 +133,8 @@ def css():
         if t.get('extra'): out.append(t['extra'])
     # escolha de letra pelo usuário vale sobre a do tema (só na página; as prévias mostram a do próprio tema)
     for k in ('man', 'nun', 'lora', 'mono', 'sys'):
-        out.append(f":root[data-font={k}]{{--ff:{FF[k]};--hf:inherit}}")
+        # a Lora alarga o espaço entre palavras quando os números tabulares estão ligados
+        out.append(f":root[data-font={k}]{{{'--fvn:normal;' if k=='lora' else ''}--ff:{FF[k]};--hf:inherit}}")
     return '\n'.join(out)
 
 meta = [{'k': t['k'], 'n': t['n'], 'd': t['d']} for t in T]
