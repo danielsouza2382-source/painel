@@ -154,7 +154,7 @@ a{color:inherit}
 .sub{color:var(--mu);font-size:14.5px;margin:-4px 0 14px}
 /* hoje */
 .stats{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 16px}
-.stat{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--sf);border:1px solid var(--ln);font-size:14px;font-weight:650;white-space:nowrap}
+.stat{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--sf);border:1px solid var(--ln);font-size:14px;font-weight:650;max-width:100%;line-height:1.3;overflow-wrap:break-word}.stat>.dot{flex:none}
 .dash{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
 .colst{display:grid;gap:16px}
 @media(max-width:1050px){.dash{display:flex;flex-direction:column}.dash>.colst{display:contents}.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}}
@@ -183,7 +183,7 @@ a{color:inherit}
 .mrow{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:14.5px}.mrow b{white-space:nowrap}
 .msplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:10px}.msplit .big{font-size:clamp(22px,2.3vw,30px)}
 /* tasks */
-.tks{list-style:none;margin:0;padding:0}
+.tks{list-style:none;margin:0;padding:0}.tksh{margin:14px 0 2px;font-size:12.5px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;color:var(--mu)}.tkno{margin:0 0 4px}.tkmore{margin:10px 0 0}
 .tk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--ln)}
 .tks>.tk:first-child{border-top:0}
 .cb{width:26px;height:26px;border-radius:8px;border:2px solid color-mix(in srgb,var(--ink) 25%,transparent);display:grid;place-items:center;flex:none;margin-top:1px;position:relative}
@@ -1052,7 +1052,7 @@ const byDue=(a,b)=>(a.due||'9999').localeCompare(b.due||'9999');
 function pendAll(){
   const sm=subMap();
   const a=facul().tasks.filter(t=>!t.done).map(t=>({src:'fac',id:t.id,t:t.t,due:t.due,meta:sm[t.sub]?sm[t.sub].name:'Faculdade',c:sm[t.sub]?col(sm[t.sub].color):'var(--fac)'}));
-  const b=trab().tasks.filter(t=>t.st!=='done').map(t=>({src:'trab',id:t.id,t:t.t,due:t.due,meta:'Trabalho',c:'var(--trab)'}));
+  const b=trab().tasks.filter(t=>t.st!=='done').map(t=>({src:'trab',id:t.id,t:t.t,due:t.due,meta:'Trabalho',c:'var(--trab)',type:t.st==='doing'?'fazendo':'',doing:t.st==='doing'}));
   return a.concat(b).sort(byDue);
 }
 function tasksDue(day){
@@ -1135,8 +1135,12 @@ WR.agenda=()=>{
   return{links:'<button class="lnk" data-act="goag">Ver semana</button>',body:`<div class="wstrip">${strip}</div>${prog}<ul class="tl">${rows}</ul>${quick}${late}<div class="nxt"><h4>Próximos dias</h4>${nx}</div>`};
 };
 WR.pend=()=>{
-  const t=T(),pend=pendAll(),over=pend.filter(p=>p.due&&p.due<t),wk=pend.filter(p=>p.due&&p.due>=t&&dd(t,p.due)<7),pl=over.concat(wk).slice(0,8);
-  return{links:'<a class="lnk" href="#faculdade">Faculdade</a><a class="lnk" href="#trabalho">Trabalho</a>',body:pl.length?`<ul class="tks">${pl.map(tkRow).join('')}</ul>`:'<p class="empty">Nada pendente para os próximos 7 dias.</p>'};
+  const t=T(),pend=pendAll(),over=pend.filter(p=>p.due&&p.due<t),wk=pend.filter(p=>p.due&&p.due>=t&&dd(t,p.due)<7),
+    rest=pend.filter(p=>!p.due||dd(t,p.due)>=7).sort((a,b)=>(b.doing?1:0)-(a.doing?1:0)||byDue(a,b)),MAX=8,
+    pl=over.concat(wk).slice(0,MAX),pr=rest.slice(0,Math.max(3,MAX-pl.length)),left=pend.length-pl.length-pr.length,lk=p=>p.src==='trab'?'#trabalho':'#faculdade';
+  const body=!pend.length?'<p class="empty">Nada pendente na faculdade nem no trabalho.</p>'
+    :`${pl.length?`<ul class="tks">${pl.map(tkRow).join('')}</ul>`:'<p class="empty tkno">Nada com prazo nos próximos 7 dias.</p>'}${pr.length?`<p class="tksh">Sem prazo e mais adiante</p><ul class="tks">${pr.map(tkRow).join('')}</ul>`:''}${left>0?`<p class="hint tkmore">E mais ${left}: veja em <a class="lnk" href="#trabalho">Trabalho</a> e <a class="lnk" href="#faculdade">Faculdade</a>.</p>`:''}`;
+  return{links:'<a class="lnk" href="#faculdade">Faculdade</a><a class="lnk" href="#trabalho">Trabalho</a>',body};
 };
 WR.money=()=>{
   const t=T(),m=t.slice(0,7),s=sums(txMonth(m)),ap=apOf(m),iv=invTot(),bud=+cfg().budget||0,bp=bud?s.o/bud*100:0,free=s.i-s.o-ap,rate=s.i>0?ap/s.i*100:0;
@@ -1386,7 +1390,7 @@ VR.hoje=()=>{
   const over=pend.filter(p=>p.due&&p.due<t),wk=pend.filter(p=>p.due&&p.due>=t&&dd(t,p.due)<7),hd=H.filter(x=>isDone(x.id,t)).length;
   let o=fraseHTML()+chatHTML();
   if(c.sample)o+=`<div class="note"><span>Este é um exemplo preenchido para você explorar. Quando quiser, apague e comece com os seus dados.</span><button class="btn sm ghost" data-act="reset">Apagar exemplo</button></div>`;
-  o+=`<div class="dtop"><div class="stats">${stat(evs.length?evs.filter(e=>evDone(e,t)).length+' de '+plural(evs.length,'item da agenda feito','itens da agenda feitos'):'agenda livre hoje','var(--ag)')}${stat(plural(wk.length,'pendência nos próximos 7 dias','pendências nos próximos 7 dias'),'var(--fac)')}${over.length?stat(plural(over.length,'atrasada','atrasadas'),'var(--bad)'):''}${H.length?stat(hd+' de '+H.length+' hábitos feitos','var(--hab)'):''}</div><button class="btn sm ${ed?'':'ghost'}" data-act="dedit" aria-pressed="${ed}">${ic(ed?'check':'sliders')}${ed?'Concluir':'Personalizar'}</button></div>`;
+  o+=`<div class="dtop"><div class="stats">${stat(evs.length?evs.filter(e=>evDone(e,t)).length+' de '+plural(evs.length,'item da agenda feito','itens da agenda feitos'):'agenda livre hoje','var(--ag)')}${stat(pend.length?plural(pend.length,'pendência aberta','pendências abertas')+(wk.length?` · ${wk.length} nesta semana`:''):'nenhuma pendência','var(--fac)')}${over.length?stat(plural(over.length,'atrasada','atrasadas'),'var(--bad)'):''}${H.length?stat(hd+' de '+H.length+' hábitos feitos','var(--hab)'):''}</div><button class="btn sm ${ed?'':'ghost'}" data-act="dedit" aria-pressed="${ed}">${ic(ed?'check':'sliders')}${ed?'Concluir':'Personalizar'}</button></div>`;
   if(ed)o+=`<div class="dedit"><p><b>Personalizando a página.</b> Use as setas (ou arraste, no computador) para mudar a ordem, e P, M e G para o tamanho: pequeno, médio ou largura toda. No celular os blocos ficam um embaixo do outro. Vale para todos os seus aparelhos.</p><div class="opts">${dc.hide.map(k=>`<button class="btn sm ghost" data-act="wshow" data-w="${k}">${ic('plus')}${WIDGETS[k].t}</button>`).join('')}<button class="btn sm ghost" data-act="wreset">Restaurar padrão</button></div></div>`;
   const vis=dc.order.filter(k=>!dc.hide.includes(k));
   o+=`<div class="dgrid ${ed?'editing':''}">${vis.map((k,i)=>{
