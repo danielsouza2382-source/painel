@@ -839,6 +839,7 @@ form[data-m=bank] .cf-total,form[data-m=total] .cf-bank{display:none}
 .mcf .mct{flex:1 1 180px;min-width:0}.mcf .mct b{display:block;font-size:15px;overflow-wrap:anywhere}.mcf .mct span{display:block;font-size:13.5px;color:var(--mu,var(--gray))}.mcf .mcv{font-weight:800;white-space:nowrap}.mcf .btn{margin-left:auto}
 .mok{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--good,var(--fin));margin:6px 0}.mok svg{width:18px;height:18px}
 @media (max-width:420px){.mconf .mcs{grid-template-columns:1fr}}
+.mpr.reg{opacity:.85}.mpr i{display:block;font-style:normal;font-size:10.5px;font-weight:700;color:var(--mu);text-align:right;line-height:1}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -2202,7 +2203,7 @@ function merPaySel(t){const B=BKd(),A=B?B.raw.acc.filter(a=>a&&a.id):[];
 var MPR=null;
 function mPrices(){
   if(MPR)return MPR;const P={};
-  for(const k of Object.keys(DOCS))if(/^fin-\d{4}$/.test(k))for(const x of (DOCS[k].tx||[]))if(x&&x.mk&&Array.isArray(x.it))for(const it of x.it){if(!it||!it.n||!(+it.p>0))continue;const key=nkey(it.n);if(!P[key]||P[key].d<=x.d)P[key]={p:+it.p,d:x.d,n:it.n}}
+  for(const k of Object.keys(DOCS))if(/^fin-\d{4}$/.test(k))for(const x of (DOCS[k].tx||[]))if(x&&x.mk&&Array.isArray(x.it))for(const it of x.it){if(!it||!it.n||!(+it.p>0))continue;const key=nkey(it.n);if(!P[key]||P[key].d<=x.d)P[key]={p:+it.p,d:x.d,n:it.n,q:it.q||''}}
   for(const f of mer().fixos)if(f&&+f.p>0){const key=nkey(f.n);if(!P[key])P[key]={p:+f.p,d:'',n:f.n}}
   return MPR=P;
 }
@@ -2219,8 +2220,28 @@ function mlAdd(raws){
     L.push({id:nid(),n:p.n,q:p.q,c:mcatOf(p.n),ts:Date.now()});n++}
   return{n,dup};
 }
-const mlRow=x=>{const p=mPrice(x.n);return `<div class="mrw ${x.ck?'ck':''}" style="--mc:${MCC[mcOf(x)]}"><button class="mck" data-act="mltog" data-id="${h(x.id)}" role="checkbox" aria-checked="${x.ck?'true':'false'}" aria-label="${x.ck?'Tirar do carrinho':'Pôr no carrinho'}: ${h(x.n)}">${x.ck?ic('check'):''}</button><button class="mnm" data-act="mledit" data-id="${h(x.id)}">${h(x.n)}${x.q?` <small>${h(x.q)}</small>`:''}</button>${p?`<span class="mpr">~${R(p)}</span>`:''}<button class="mdel" data-act="mldel" data-id="${h(x.id)}" aria-label="Remover ${h(x.n)} da lista">${ic('x')}</button></div>`};
-function merEst(arr){let s=0,n=0;for(const x of arr){const p=mPrice(x.n);if(p){s+=p;n++}}return{s:r2(s),n}}
+const mlRow=x=>{const e=mEst(x),p=e&&e.v;return `<div class="mrw ${x.ck?'ck':''}" style="--mc:${MCC[mcOf(x)]}"><button class="mck" data-act="mltog" data-id="${h(x.id)}" role="checkbox" aria-checked="${x.ck?'true':'false'}" aria-label="${x.ck?'Tirar do carrinho':'Pôr no carrinho'}: ${h(x.n)}">${x.ck?ic('check'):''}</button><button class="mnm" data-act="mledit" data-id="${h(x.id)}">${h(x.n)}${x.q?` <small>${h(x.q)}</small>`:''}</button>${p?`<span class="mpr${e.src==='reg'?' reg':''}" title="${e.src==='reg'?'Preço aproximado da região':'Pelo que você pagou da última vez'}">~${R(p)}${e.src==='reg'?'<i>região</i>':''}</span>`:''}<button class="mdel" data-act="mldel" data-id="${h(x.id)}" aria-label="Remover ${h(x.n)} da lista">${ic('x')}</button></div>`};
+/* preço de referência aproximado em mercados de Niterói e Maricá (dez/2026), usado só para o que você ainda não comprou */
+const MREF=`arroz=27.9/5kg;feijao preto=8.5/1kg;feijao=8/1kg;macarrao=4.99/500g;oleo=8.5/900ml;azeite=34.9/500ml;acucar=4.99/1kg;sal=2.99/1kg;cafe=27.9/500g;cafe soluvel=14.9;farinha de trigo=5.49/1kg;farinha=5.49/1kg;fuba=4.49/1kg;molho de tomate=2.99;molho=2.99;extrato de tomate=3.99;atum=8.99;sardinha=5.49;milho=4.49;ervilha=4.29;biscoito=3.99;bolacha=3.99;cereal=14.9;aveia=6.99;granola=14.9;achocolatado=9.99;leite condensado=6.49;creme de leite=3.99;leite em po=19.9;gelatina=2.49;maionese=9.99;ketchup=8.99;mostarda=6.99;tempero=4.99;sazon=4.49;caldo=3.49;vinagre=3.29;miojo=1.99;cha=4.99;tapioca=6.99;goma=6.99;farofa=5.99;pipoca=4.99;amendoim=7.99;chocolate=6.99;doce de leite=9.99;geleia=12.9;mel=19.9;lentilha=9.99;grao de bico=11.9;azeitona=8.99;batata palha=6.99;salgadinho=7.99;
+leite=5.29/1l;queijo mussarela=49.9/kg;mussarela=49.9/kg;queijo minas=22.9/500g;queijo=12.9;presunto=7.99/200g;mortadela=4.99/200g;peito de peru=9.99;iogurte=3.49;manteiga=14.9/200g;margarina=8.99/500g;requeijao=8.99/200g;cream cheese=9.99;
+pao frances=16.9/kg;pao de forma=9.99;pao=9.99;bisnaguinha=8.99;bolo=12.9;torrada=6.99;panetone=24.9;
+carne moida=39.9/kg;patinho=49.9/kg;acem=36.9/kg;alcatra=54.9/kg;picanha=79.9/kg;costela=29.9/kg;carne=42.9/kg;frango inteiro=13.99/kg;peito de frango=19.9/kg;file de frango=24.9/kg;coxa=14.9/kg;sobrecoxa=14.9/kg;frango=17.9/kg;tilapia=49.9/kg;peixe=39.9/kg;linguica=24.9/kg;calabresa=16.9/500g;salsicha=15.9/kg;bacon=39.9/kg;hamburguer=12.9;ovo=24.9/30un;ovos=24.9/30un;
+banana=6.99/kg;maca=9.99/kg;tomate=11.9/kg;batata doce=5.99/kg;batata=6.99/kg;cebola=5.99/kg;alho=29.9/kg;cenoura=5.99/kg;alface=3.99;limao=5.99/kg;laranja=4.99/kg;mamao=6.99/kg;abacate=9.99/kg;uva=9.99/500g;morango=9.99;pepino=5.99/kg;pimentao=9.99/kg;brocolis=6.99;couve=3.49;abobora=4.99/kg;aipim=6.99/kg;mandioca=6.99/kg;cheiro verde=2.99;melancia=3.49/kg;abacaxi=7.99;manga=6.99/kg;chuchu=4.99/kg;beterraba=5.99/kg;
+agua=2.99/1.5l;agua de coco=9.99/1l;refrigerante=8.99/2l;refri=8.99/2l;coca=10.99/2l;guarana=7.49/2l;suco=7.99/1l;cerveja=3.99;energetico=9.99;
+sorvete=22.9;lasanha=17.9;pizza=19.9;nuggets=14.9;pao de queijo=12.9;polpa=4.99;acai=24.9;batata congelada=19.9/kg;
+detergente=2.49;sabao em po=12.9;sabao liquido=39.9;lava roupa=39.9;amaciante=14.9;desinfetante=9.99;agua sanitaria=6.99;esponja=5.99;saco de lixo=6.99;papel toalha=6.99;multiuso=5.99;papel higienico=19.9/12un;sabonete=2.49;shampoo=14.9;condicionador=14.9;pasta de dente=4.99;creme dental=4.99;escova de dente=7.99;desodorante=14.9;fio dental=9.99;absorvente=7.99;aparelho de barbear=9.99;racao=19.9`;
+let MRL=null;
+const qParse=q=>{const m=String(q||'').toLowerCase().replace(',','.').match(/(\d+(?:\.\d+)?)\s*(kg|g|gr|l|lt|ml|un|und|x|dz|duzias?)?/);if(!m)return null;const n=+m[1],u=m[2]||'';
+  if(u==='kg')return{w:n};if(u==='g'||u==='gr')return{w:n/1000};if(u==='l'||u==='lt')return{w:n};if(u==='ml')return{w:n/1000};if(/^dz|duzia/.test(u))return{n:n*12};return{n}};
+function mRef(name){if(!MRL){MRL=MREF.replace(/\n/g,'').split(';').filter(Boolean).map(e=>{const [k,v]=e.split('=');const [p,b]=v.split('/');return{k,p:+p,b:qParse(b||'')||null,kg:/^kg$/.test(b||'')}}).sort((a,b)=>b.k.length-a.k.length)}
+  const s=' '+nrm(name)+' ';for(const r of MRL)if(s.includes(' '+r.k+' ')||s.includes(' '+r.k+'s '))return r;return null}
+/* estimativa de um item da lista: primeiro o que você pagou da última vez; sem isso, o preço da região */
+function mEst(x){const q=qParse(x.q);const P=mPrices(),k=nkey(x.n);let r=P[k];if(!r&&k){for(const v of Object.values(P))if(v.n&&listMatch(x.n,v.n)&&(!r||v.d>r.d))r=v}
+  if(r&&r.p>0){let v=r.p;const rq=qParse(r.q);if(q){if(q.w&&rq&&rq.w)v=r.p/rq.w*q.w;else if(q.n&&rq&&rq.n)v=r.p/rq.n*q.n;else if(q.n&&!rq)v=r.p*q.n}return{v:r2(v),src:'meu'}}
+  const R0=mRef(x.n);if(!R0)return null;let v=R0.p;
+  if(R0.kg){v=R0.p*(q&&q.w?q.w:(q&&q.n?q.n:1))}else if(q){if(q.w&&R0.b&&R0.b.w)v=R0.p/R0.b.w*q.w;else if(q.n&&R0.b&&R0.b.n)v=R0.p/R0.b.n*q.n;else if(q.n)v=R0.p*q.n}
+  return{v:r2(v),src:'reg'}}
+function merEst(arr){let s=0,n=0,me=0,rg=0;for(const x of arr){const e=mEst(x);if(e&&e.v>0){s+=e.v;n++;if(e.src==='meu')me++;else rg++}}return{s:r2(s),n,me,rg}}
 function merRest(m){const td=m===T().slice(0,7)?+T().slice(8):1,dim=new Date(+m.slice(0,4),+m.slice(5,7),0).getDate();return dim-td+1}
 const buyBar=x=>{const it=Array.isArray(x.it)?x.it.filter(i=>i&&+i.p>0):[];if(!it.length)return '';const C={};for(const i of it){const k=mcOf(i);C[k]=(C[k]||0)+(+i.p)}const t=Object.values(C).reduce((a,v)=>a+v,0);return `<span class="bybar" aria-hidden="true">${MPAL.filter(k=>C[k]).map(k=>`<i style="--f:${(C[k]/t).toFixed(4)};--mc:${MCC[k]}"></i>`).join('')}</span>`};
 function merCats(m){
@@ -2246,7 +2267,7 @@ VR.mercado=()=>{
   ${mx?`<div class="mval"><b>${R(sp)}</b><span class="mu">de ${R(mx)}</span>${tag}</div><div class="bar mbar" style="--c:${sp>mx?'var(--bad)':'var(--mer)'}"><i style="width:${Math.min(100,pc).toFixed(1)}%"></i></div>
     <p class="mrep">${sp<=mx?`Sobram <b>${R(left)}</b> para ${plural(rest,'dia','dias')}${rest>=7?` (cerca de ${R(left/(rest/7))} por semana)`:''}.`:`Passou <b class="neg">${R(sp-mx)}</b> do teto.`} <button class="lnk" data-act="mermax">mudar teto</button></p>`
    :`<div class="mval"><b>${R(sp)}</b><span class="mu">em mercado neste mês</span></div><div class="mempty" style="margin-top:6px"><p class="mu" style="margin:0;flex:1 1 220px">Defina quanto pode gastar em mercado por mês e eu mostro quanto ainda dá para gastar.</p><button class="btn sm ghost" data-act="mermax">Definir teto</button></div>`}
-  ${est.n?`<p class="hint" style="margin:8px 0 0">A lista está estimada em <b>${R(est.s)}</b>${est.n<L.length?` (${est.n} de ${plural(L.length,'item','itens')} com preço conhecido)`:''}${mx&&sp<=mx?(est.s<=left?', cabe no que sobra.':`, passa do que sobra em ${R(est.s-left)}.`):'.'}</p>`:''}
+  ${est.n?`<p class="hint" style="margin:8px 0 0">A lista está estimada em <b>${R(est.s)}</b>${est.me&&est.rg?` (${est.me} pelo que você já pagou, ${est.rg} pelo preço médio da região)`:est.rg?' (pelo preço médio da região)':''}${est.n<L.length?`; ${plural(L.length-est.n,'item','itens')} sem estimativa`:''}${mx&&sp<=mx?(est.s<=left?', cabe no que sobra.':`, passa do que sobra em ${R(est.s-left)}.`):'.'}</p>`:''}
   ${merCatHTML(m)}${chart}</section>`;
   const groups=MCATS.map(([k,nm])=>{const it=op.filter(x=>mcOf(x)===k);return it.length?`<h4 class="mgh" style="--mc:${MCC[k]}"><i></i>${nm}<span>${it.length}</span></h4>${it.map(mlRow).join('')}`:''}).join('');
   const list=`<section class="card mlist"><header><h3>Lista de compras</h3><span class="mu">${op.length?plural(op.length,'item','itens'):''}</span></header>
@@ -2310,7 +2331,7 @@ function nfBanner(P){
 let BUYPRE=null;
 function buyForm(id,fromList,pre){
   const f=id?findTx(id):null,t=f?f.tx:null;if(id&&!t)return;const P=!t&&pre?pre:null,Q=!t&&!P?BUYPRE:null;BUYPRE=null;
-  const its=t&&Array.isArray(t.it)?t.it:P?P.it:fromList?mer().list.filter(x=>x&&x.ck).map(x=>({n:x.n,q:x.q||'',p:mPrice(x.n)||''})):[];
+  const its=t&&Array.isArray(t.it)?t.it:P?P.it:fromList?mer().list.filter(x=>x&&x.ck).map(x=>{const e=mEst(x);return{n:x.n,q:x.q||'',p:e&&e.src==='meu'?e.v:''}}):[];
   const rows=its.length?its:[null,null,null],places=[...new Set(Object.keys(DOCS).filter(k=>/^fin-\d{4}$/.test(k)).flatMap(k=>(DOCS[k].tx||[]).filter(x=>x&&x.mk&&x.pl).map(x=>x.pl)))].slice(0,20);
   const est=fromList?its.reduce((a,x)=>a+(+x.p||0),0):0;
   open(`<form data-form="tx" data-k="out" class="buyf"><h2>${t?'Compra de mercado':P?'Nota fiscal lida':'Registrar compra de mercado'}</h2>${P?nfBanner(P):''}${P||t&&t.nf?'<input type="hidden" name="nf" value="1">':''}
