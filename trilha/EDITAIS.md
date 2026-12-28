@@ -10,7 +10,7 @@ A aba Currículo estima quantos pontos o currículo faz em cada seleção de res
 
 ## Bancas no cálculo
 
-`U` USP-SP, `N` Unicamp, `E` ENARE (barema 2024/25, só referência), `M` PSU-MG, `H` HCPA, `I` Rede D'Or (IDOR). Cada item de `BC` é `[nome, total, mínimo para não ser eliminado]`.
+`U` USP-SP, `N` Unicamp, `E` ENARE (barema 2024/25, só referência), `M` PSU-MG, `H` HCPA, `I` Rede D'Or (IDOR), `R` RESIMED (sem o item de internato de 2 anos, que o app não registra). Cada item de `BC` é `[nome, total, mínimo para não ser eliminado]`.
 
 Nas missões, cada linha é `[id, texto, quantas vezes ainda rende, tipo, leitura da versão antiga]`. **Nunca renomeie nem apague um id de missão ou de linha**: as marcações do usuário estão salvas com eles, no repositório privado. Para critério novo, crie um id novo.
 
