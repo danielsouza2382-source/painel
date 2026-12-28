@@ -1,5 +1,5 @@
 // Deixa o Laboratório do ECG abrir sem internet. Ao mudar arquivos, suba o número do CACHE.
-const CACHE = 'ecg-v1';
+const CACHE = 'ecg-v2';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png', './bricolage-600.woff2', './bricolage-700.woff2', './plexmono-400.woff2', './plexmono-500.woff2', './publicsans-400.woff2', './publicsans-500.woff2', './publicsans-600.woff2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' })))));
