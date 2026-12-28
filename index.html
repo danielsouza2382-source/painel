@@ -832,6 +832,8 @@ form[data-m=bank] .cf-total,form[data-m=total] .cf-bank{display:none}
 .bktx .txm b{overflow-wrap:break-word}
 @media(max-width:400px){.bktx{gap:9px}.bktx .ti{width:30px;height:30px;font-size:13px;border-radius:9px}}
 .bkext{display:flex;gap:10px;align-items:flex-start;background:var(--sf2);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:14px}.bkext svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--mu)}.bkext .lnk{min-height:28px;padding:0 4px;font-size:13.5px;text-decoration:underline}
+.bkkpis{margin-bottom:12px}.bkkpis .kpi b{white-space:nowrap;font-size:clamp(14px,11.5cqi,28px)}.bkkpis .kpi small{display:block;line-height:1.35;margin-top:2px}
+.bkinv.ok{border-color:color-mix(in srgb,var(--fin) 45%,var(--ln));background:color-mix(in srgb,var(--fin) 8%,var(--sf))}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1393,6 +1395,9 @@ function bkCardDetail(c,m){
 function bkFinHTML(){
   const B=BKd(),t=T(),m=ui.finM||t.slice(0,7),cur=m===t.slice(0,7),mi=pd(m+'-01').getMonth(),X=bkMonth(m),P=bkMonth(addM(m,-1)),day=+t.slice(8);
   const Pc=cur?bkMonth(addM(m,-1),day):P,c=cfg(),bud=+c.budget||0,bp=bud?X.out/bud*100:0,bal=r2(X.inn-X.out);
+  const inv0=Math.max(0,X.inv),livre=r2(bal-inv0),cash=r2(Object.values(B.A).filter(a=>a.kind==='bank').reduce((x,a)=>x+(+a.bal||0),0)),fat=r2(bkCards().reduce((x,c)=>x+c.open+(c.closed?c.closed.v:0),0)),caixa=r2(cash-fat);
+  const can=cur?Math.max(0,Math.min(livre,caixa)):Math.max(0,livre);
+  const why=livre<=0?(inv0>0.5?`você já investiu ${Rn(inv0)}${cur?', mais do que sobrou':''}`:cur?'não sobrou nada até agora':'não sobrou'):!cur?(inv0>0.5?`já tirando ${Rn(inv0)} investidos`:'sobrou e ficou na conta'):caixa<=0?'primeiro cubra o cheque especial e as faturas':caixa<livre?'é o que tem nas contas, já tirando as faturas':inv0>0.5?`sobrou ${Rn(bal)}, menos ${Rn(inv0)} já investidos`:'livre nas contas, já tirando as faturas';
   const first=B.from||B.months[0]||m,early=m<(first||'').slice(0,7),partial=(first||'').slice(0,7)===m&&+(first||'').slice(8)>1;
   // frase do mês, em português simples
   const okCmp=addM(m,-1)>=bkFirstFull(),dv=okCmp?bkPct(X.out,Pc.out):null,bits=[];
@@ -1417,11 +1422,16 @@ function bkFinHTML(){
   return `<div class="tbar"><button class="iconbtn" data-act="finshift" data-k="-1" aria-label="Mês anterior" ${m<=(B.months[0]||m)?'disabled':''}>${ic('left')}</button><h2 style="flex:0 1 auto">${cap(MOF[mi])} ${m.slice(0,4)}</h2><button class="iconbtn" data-act="finshift" data-k="1" aria-label="Próximo mês" ${cur?'disabled':''}>${ic('right')}</button></div>
   <p class="bksrc"><span class="dot" style="--c:var(--fin)"></span>Direto do banco · ${h([...new Set(Object.values(B.A).map(a=>a.inst))].join(', '))} · atualizado ${bkAgo(at)}${partial?` · dados desde ${bkDay(first)}`:''}</p>
   ${early?'<p class="empty">Os dados do banco começam em '+bkDay(first)+'.</p>':''}
-  <section class="card bkhero"><div class="bkk3">
-    <div class="bkk"><span>Entrou</span><b class="pos">${R(X.inn)}</b></div>
-    <div class="bkk"><span>Saiu</span><b>${R(X.out)}</b></div>
-    <div class="bkk"><span>${bal>=0?'Sobrou':'Faltou'}</span><b class="${bal<0?'neg':''}">${R(Math.abs(bal))}</b></div></div>
-    <div class="bkvs" aria-hidden="true"><div><span>Entrou</span><i style="--c:var(--fin);width:${(X.inn/Math.max(0.01,X.inn,X.out)*100).toFixed(1)}%"></i></div><div><span>Saiu</span><i style="--c:var(--trab);width:${(X.out/Math.max(0.01,X.inn,X.out)*100).toFixed(1)}%"></i></div></div>
+  <div class="kpis bkkpis">
+    <div class="kpi"><span>Entrou</span><b class="pos">${R(X.inn)}</b><small>${src.length?'maior: '+h(src[0][0]):'nada ainda'}</small></div>
+    <div class="kpi"><span>Saiu</span><b>${R(X.out)}</b><small>${bud?`${Math.round(bp)}% do orçamento`:X.card>0?`${R(X.card)} no cartão`:'gastos do mês'}</small></div>
+    <div class="kpi hero ${bal<0?'neg':''}"><span>${bal>=0?'Sobrou':'Faltou'}</span><b>${R(Math.abs(bal))}</b><small>entrou − saiu</small></div>
+    <div class="kpi bkinv ${can>0?'ok':''}"><span>${cur?'Dá para investir':'Sobrou sem investir'}</span><b class="${can>0?'pos':''}">${R(can)}</b><small>${why}</small></div>
+  </div>
+  <section class="card bkhero">
+    <h4 class="mh4" style="margin-top:0">Do que entrou em ${mName(m)}</h4>
+    ${X.inn>0?segbar([{name:'Gastos',v:Math.min(X.out,X.inn),c:'var(--trab)'},{name:'Investido',v:Math.min(inv0,Math.max(0,X.inn-X.out)),c:'var(--c1)'},{name:cur?'Livre':'Sobrou',v:Math.max(0,X.inn-X.out-inv0),c:'var(--fin)'}].filter(x=>x.v>=0.01),R):'<p class="empty">Nenhuma entrada neste mês ainda.</p>'}
+    ${X.inn>0&&X.out+inv0>X.inn+0.5?`<p class="hint" style="margin:6px 0 0">Você gastou e investiu <b>${Rn(X.out+inv0-X.inn)}</b> a mais do que entrou: esse dinheiro saiu do saldo que já tinha${X.xin>0.5?' ou da sua outra conta':''}.</p>`:''}
     ${bits.length?`<p class="bkp">${bits.join(' ')}</p>`:''}
     ${bud?`<div class="bkbud"><div class="bkbt"><b>Orçamento do mês</b><span><b>${R(X.out)}</b> de ${R(bud)}</span></div><div class="bar" style="--c:${bp>100?'var(--bad)':bp>85?'var(--fac)':'var(--fin)'}"><i style="width:${Math.min(100,bp).toFixed(1)}%"></i></div><small class="${bp>100?'neg':''}">${bp>100?`Passou ${Rn(X.out-bud)} do orçamento (${Math.round(bp)}%).`:cur?`Ainda cabem ${Rn(bud-X.out)} até o fim do mês.`:`Sobraram ${Rn(bud-X.out)} do orçamento.`}</small></div>`:''}
     ${X.xin>0.5||X.xout>0.5?`<p class="bkp bkext">${ic('globe')}<span>${X.xin>0.5?`<b>${R(X.xin)}</b> vieram de outra conta sua que não está ligada ao app`:''}${X.xin>0.5&&X.xout>0.5?' e ':''}${X.xout>0.5?`<b>${R(X.xout)}</b> foram para uma conta sua fora do app`:''}. Isso não conta como entrada nem como gasto. <button class="lnk" data-act="bkf" data-f="hide" data-go="1">ver quais</button></span></p>`:''}
