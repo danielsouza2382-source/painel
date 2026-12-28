@@ -834,6 +834,11 @@ form[data-m=bank] .cf-total,form[data-m=total] .cf-bank{display:none}
 .bkext{display:flex;gap:10px;align-items:flex-start;background:var(--sf2);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:14px}.bkext svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--mu)}.bkext .lnk{min-height:28px;padding:0 4px;font-size:13.5px;text-decoration:underline}
 .bkkpis{margin-bottom:12px}.bkkpis .kpi b{white-space:nowrap;font-size:clamp(14px,11.5cqi,28px)}.bkkpis .kpi small{display:block;line-height:1.35;margin-top:2px}
 .bkinv.ok{border-color:color-mix(in srgb,var(--fin) 45%,var(--ln));background:color-mix(in srgb,var(--fin) 8%,var(--sf))}
+.mconf .mcs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 10px}.mconf .mcs div{background:var(--sf2,color-mix(in srgb,var(--ink) 5%,var(--sf)));border-radius:12px;padding:9px 11px;min-width:0}.mconf .mcs span{display:block;font-size:13px}.mconf .mcs b{font-size:19px}
+.mcf{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line,color-mix(in srgb,var(--ink) 12%,transparent));flex-wrap:wrap}.mcf .mci{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;flex:none;background:color-mix(in srgb,var(--ink) 8%,var(--sf))}.mcf.warn .mci{background:color-mix(in srgb,var(--bad) 18%,var(--sf));color:var(--bad)}
+.mcf .mct{flex:1 1 180px;min-width:0}.mcf .mct b{display:block;font-size:15px;overflow-wrap:anywhere}.mcf .mct span{display:block;font-size:13.5px;color:var(--mu,var(--gray))}.mcf .mcv{font-weight:800;white-space:nowrap}.mcf .btn{margin-left:auto}
+.mok{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--good,var(--fin));margin:6px 0}.mok svg{width:18px;height:18px}
+@media (max-width:420px){.mconf .mcs{grid-template-columns:1fr}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1629,6 +1634,7 @@ function nudges(){
   {const w=falStats().rows.filter(o=>o.pc!=null&&o.pc>=.75).sort((a,b)=>b.pc-a.pc)[0];if(w)add('falt',w.cnt>w.lim?90:w.pc>=1?85:70,w.cnt>w.lim?`Faltômetro: <b>${h(w.s.name)}</b> passou do limite de faltas (${w.cnt} de ${w.lim}).`:w.cnt===w.lim?`Faltômetro: <b>${h(w.s.name)}</b> chegou ao limite de faltas (${w.cnt} de ${w.lim}). Não dá para faltar mais.`:`Faltômetro: <b>${h(w.s.name)}</b> está com ${w.cnt} de ${w.lim} faltas. Dá para faltar só mais ${plural(w.lim-w.cnt,'falta','faltas')}.`,{l:'Ver',a:'gofac'})}
   {const m=t.slice(0,7),lim=cpLim(m);if(lim>0){const v=cpSum(m);if(v>lim+0.5)add('cpover',52,`Compras passaram do limite: <b>${R(v)}</b> de ${R(lim)} em ${mName(m)}.`,{l:'Ver',a:'gofin'});else if(v>=lim*0.8)add('cp80',40,`Compras: <b>${R(v)}</b> de ${R(lim)} (${Math.round(v/lim*100)}%). Cabem mais ${R(lim-v)} este mês.`,{l:'Ver',a:'gofin'})}
     const w=des().items.filter(x=>x&&x.n&&!x.st&&wDays(x)>=30).sort((a,b)=>a.ts-b.ts)[0];if(w)add('w30',23,`“${h(w.n)}” está na sua lista de desejos há ${wDays(w)} dias. Ainda faz sentido comprar?`,{l:'Ver',a:'gofin'})}
+  {const m=t.slice(0,7);(()=>{const C=merConf(m);if(C&&C.bad)add('merconf',50,`Mercado não bate com o banco: ${[C.dif.length?plural(C.dif.length,'compra com valor diferente','compras com valor diferente'):'',C.miss.length?plural(C.miss.length,'compra que não achei no banco','compras que não achei no banco'):'',C.extra.length?plural(C.extra.length,'gasto do banco sem registro','gastos do banco sem registro'):''].filter(Boolean).join(', ')}.`,{l:'Conferir',a:'gomer'})})();}
   {const m=t.slice(0,7),mx=merMax(m);if(mx>0){const sp=merSpent(m);if(sp>mx+0.5)add('merover',54,`Mercado passou do teto: <b>${R(sp)}</b> de ${R(mx)} em ${mName(m)}.`,{l:'Ver',a:'gomer'});else if(sp>=mx*0.8)add('mer80',42,`Mercado: já foram <b>${R(sp)}</b> de ${R(mx)} (${Math.round(sp/mx*100)}%). Sobram ${R(mx-sp)} até o fim do mês.`,{l:'Ver',a:'gomer'})}}
   {const m=t.slice(0,7),M=metaOf(m),day=+t.slice(8),mn=mName(m);
     if(M&&M.goal>0){if(!M.hit&&day>=20){const av=metaAvail(m);add('metfal',day>=26?60:46,`Faltam <b>${R(M.falta)}</b> para a meta de investimento de ${mn}${av?`; você tem ${R(av.v)} ${av.txt}`:''}.`,inv().items.length?{l:'Aportar',a:'apnew',d:{v:M.falta}}:{l:'Ver',a:'gofin'})}}
@@ -1895,7 +1901,7 @@ function txEffect(tx,sg){
   else{if(!num(b.bal))return false;b.bal=r2(b.bal+(tx.k==='in'?v:-v))}
   return true;
 }
-const accName=tx=>{const b=tx&&tx.acc?findBk(tx.acc):null;return b?b.name+(tx.via==='c'?' · crédito':' · conta'):tx&&tx.pm==='mb'?'Mumbuca':''};
+const accName=tx=>{if(tx&&tx.bka){const B=BKd();return B&&B.A[tx.bka]?bkAccName(B.A[tx.bka]):'cartão ou conta'}if(tx&&tx.ex)return 'Dinheiro vivo';const b=tx&&tx.acc?findBk(tx.acc):null;return b?b.name+(tx.via==='c'?' · crédito':' · conta'):tx&&tx.pm==='mb'?'Mumbuca':''};
 function ctWaterfall(t){
   const rows=[['Dinheiro nas contas',0,t.pos,'var(--fin)','+']];
   if(t.neg>0)rows.push(['Cheque especial usado',t.pos-t.neg,t.pos,'var(--bad)','−']);
@@ -2154,7 +2160,45 @@ function mlParse(raw){
 }
 const merMax=m=>{const h=mer().maxh&&typeof mer().maxh==='object'?mer().maxh:{},ks=Object.keys(h).filter(k=>/^\d{4}-\d{2}$/.test(k)&&k<=m).sort();return ks.length?Math.max(0,+h[ks[ks.length-1]]||0):0};
 const merTx=m=>txMonth(m).filter(x=>x&&x.mk&&x.k!=='in');
-const merSpent=m=>BKd()?r2(bkMonth(m).G.mercado.v):r2(merTx(m).reduce((a,x)=>a+(+x.v||0),0));
+const merSpent=m=>r2(merTx(m).filter(x=>!x.au).reduce((a,x)=>a+(+x.v||0),0));
+/* conferência com o banco: compras que ele registrou x gastos de mercado que vieram do banco */
+const merWay=x=>x.pm==='mb'?'mb':x.ex?'cash':x.bka?'bk':x.acc?'acc':'?';
+function merConf(m){
+  const B=BKd();if(!B)return null;const R0=merTx(m).filter(x=>!x.au).sort((a,b)=>a.d.localeCompare(b.d)),t=T();
+  const pool=B.tx.filter(x=>x.kind==='out'&&x.d>=addD(m+'-01',-3)&&x.d<=addD(m+'-'+String(new Date(+m.slice(0,4),+m.slice(5,7),0).getDate()).padStart(2,'0'),3)),used=new Set();
+  const ok=[],dif=[],wait=[],miss=[],off={mb:0,cash:0,n:0};
+  const near=(x,y,tol)=>Math.abs(y.v-x.v)<=tol&&Math.abs(dd(y.d,x.d))<=3&&(!x.bka||y.a===x.bka);
+  const pick=(x,tol)=>{let best=null;for(const y of pool){if(used.has(y.id)||!near(x,y,tol))continue;if(!best||Math.abs(dd(y.d,x.d))<Math.abs(dd(best.d,x.d)))best=y}return best};
+  for(const x of R0){const w=merWay(x);if(w==='mb'||w==='cash'){off[w]+=+x.v||0;off.n++;continue}
+    let y=pick(x,0.05);if(y){used.add(y.id);ok.push({x,y});continue}
+    y=pick(x,Math.max(1,x.v*0.03));if(y&&(y.g==='mercado'||(x.pl&&nrm(y.who).includes(nrm(x.pl).split(' ')[0])))){used.add(y.id);dif.push({x,y});continue}
+    (dd(x.d,t)<=3?wait:miss).push(x)}
+  const extra=B.tx.filter(y=>y.kind==='out'&&y.g==='mercado'&&y.d.startsWith(m)&&!used.has(y.id)).sort((a,b)=>b.d.localeCompare(a.d));
+  const regBk=R0.filter(x=>!['mb','cash'].includes(merWay(x))).reduce((a,x)=>a+(+x.v||0),0),bankMer=B.tx.filter(y=>y.kind==='out'&&y.g==='mercado'&&y.d.startsWith(m)).reduce((a,y)=>a+y.v,0);
+  return{ok,dif,wait,miss,extra,off,regBk:r2(regBk),bankMer:r2(bankMer),upd:B.upd,bad:dif.length+miss.length+extra.length};
+}
+function merConfHTML(m){
+  const C=merConf(m);if(!C)return '';const mn=mName(m);
+  const row=(ic_,cl,a,b,v,act)=>`<div class="mcf ${cl}"><span class="mci">${ic_}</span><span class="mct"><b>${a}</b><span>${b}</span></span><span class="mcv">${v}</span>${act||''}</div>`;
+  const acn=x=>x.bka?bkAccName((BKd()||{A:{}}).A[x.bka]):x.acc?accName(x):'cartão ou conta';
+  let o=`<section class="card mconf"><header><h3>Conferência com o banco</h3><span class="mu">${C.upd?'banco de '+fShort(String(C.upd).slice(0,10)):''}</span></header>`;
+  o+=`<div class="mcs"><div><span class="mu">Você registrou no cartão ou na conta</span><b>${R(C.regBk)}</b></div><div><span class="mu">O banco mostra em mercado</span><b>${R(C.bankMer)}</b></div></div>`;
+  if(!C.bad&&!C.wait.length&&C.ok.length)o+=`<p class="mok">${ic('check')} Tudo bate: ${plural(C.ok.length,'compra conferida','compras conferidas')} com o banco em ${mn}.</p>`;
+  else if(C.ok.length)o+=`<p class="mu" style="margin:6px 0">${ic('check')} ${plural(C.ok.length,'compra bate','compras batem')} com o banco.</p>`;
+  for(const {x,y} of C.dif)o+=row('≠','warn',`${h_(x)} · valor diferente`,`Você pôs ${R(x.v)}; no banco saiu ${R(y.v)} (${h(y.who)}, ${fShort(y.d)}).`,`${y.v>x.v?'+':'−'} ${R(Math.abs(y.v-x.v))}`,`<button class="btn sm ghost" data-act="buyopen" data-id="${h(x.id)}">Corrigir</button>`);
+  for(const x of C.miss)o+=row('?','warn',`${h_(x)} · não achei no banco`,`${R(x.v)} em ${fShort(x.d)}, pago com ${h(acn(x))}. Foi no Mumbuca ou no dinheiro? Então mude o “Pago com”.`,R(x.v),`<button class="btn sm ghost" data-act="buyopen" data-id="${h(x.id)}">Abrir</button>`);
+  for(const y of C.extra)o+=row('!','warn',`${h(y.who)} · no banco, sem registro aqui`,`${fShort(y.d)} · ${h(bkAccName(y.acc))}`,R(y.v),`<button class="btn sm" data-act="buybank" data-id="${h(y.id)}">${ic('plus')}Registrar</button>`);
+  for(const x of C.wait)o+=row('…','',`${h_(x)} · ainda não apareceu no banco`,`${R(x.v)} em ${fShort(x.d)}. Compras recentes podem levar alguns dias para aparecer.`,R(x.v),'');
+  if(C.off.n)o+=`<p class="hint" style="margin:10px 0 0">Fora do banco, sem como conferir: ${[C.off.mb?'Mumbuca '+R(C.off.mb):'',C.off.cash?'dinheiro vivo '+R(C.off.cash):''].filter(Boolean).join(' · ')}.</p>`;
+  if(!C.ok.length&&!C.bad&&!C.wait.length&&!C.off.n)o+=`<p class="empty">Registre as compras de ${mn} e eu confiro com o que passou no cartão e na conta.</p>`;
+  return o+'</section>';
+}
+const h_=x=>h(x.pl||x.desc||'Mercado');
+function merPaySel(t){const B=BKd(),A=B?B.raw.acc.filter(a=>a&&a.id):[];
+  const cur=t?(t.pm==='mb'?'mumbuca|m':t.ex?'cash|x':t.bka?'bk|'+t.bka:t.acc?t.acc+'|'+(t.via||'d'):''):(ui.lastMer||'');
+  const o=(v,l)=>`<option value="${h(v)}" ${cur===v?'selected':''}>${h(l)}</option>`;
+  const bank=A.length?A.map(a=>o('bk|'+a.id,bkAccName(a))).join(''):ctas().banks.map(b=>o(b.id+'|c',b.name+' · cartão de crédito')+o(b.id+'|d',b.name+' · conta (débito/Pix)')).join('');
+  return `<label class="fld"><span>Pago com</span><select name="acc">${o('','Não informar')}${bank}${o('mumbuca|m','Mumbuca')}${o('cash|x','Dinheiro vivo')}</select></label><p class="hint" style="margin-top:-8px">Com cartão ou conta, eu confiro com o banco. Mumbuca e dinheiro ficam só aqui.</p>`}
 var MPR=null;
 function mPrices(){
   if(MPR)return MPR;const P={};
@@ -2219,7 +2263,7 @@ VR.mercado=()=>{
   const B=merTx(m).filter(x=>!x.au).sort((a,b)=>b.d.localeCompare(a.d));
   const buys=`<section class="card"><header><h3>Compras de ${mn}</h3><a class="lnk" href="#financas">ver em Finanças</a></header>
   ${B.length?B.map(x=>`<button class="tx" data-act="buyopen" data-id="${h(x.id)}"><span class="ti" style="--c:var(--mer)">${ic('cart')}</span><span class="txm"><b>${h(x.desc||'Mercado')}</b><span>${cap(fShort(x.d))}${Array.isArray(x.it)&&x.it.length?' · '+plural(x.it.length,'item','itens'):''}${accName(x)?' · '+h(accName(x)):''}</span>${buyBar(x)}</span><span class="tv">− ${R(x.v)}</span></button>`).join(''):'<p class="empty">Nenhuma compra registrada neste mês. Depois do mercado, toque em “Importar nota” para ler a nota fiscal, ou em “Registrar compra” para lançar só o total.</p>'}</section>`;
-  return hero+`<div class="g2">${list}<div>${fixos}${buys}</div></div>`;
+  return hero+merConfHTML(m)+`<div class="g2">${list}<div>${fixos}${buys}</div></div>`;
 };
 WR.mer=()=>{
   const m=T().slice(0,7),sp=merSpent(m),mx=merMax(m),L=mer().list.filter(x=>x&&x.n&&!x.ck);
@@ -2263,16 +2307,17 @@ function nfBanner(P){
   ${Math.abs(sum-P.v)>=0.05?`<p class="hint" style="margin:4px 0 0">A soma dos itens dá ${R(sum)}${P.disc?` (a nota tem ${R(P.disc)} de desconto)`:''}. Uso o total da nota.</p>`:''}${P.d?'':'<p class="hint" style="margin:4px 0 0">Não achei a data na nota: confira abaixo.</p>'}</div>
   ${P.rm&&P.rm.length?`<div class="nfm"><span class="lbl">Da sua lista, saem ao salvar:</span><div class="opts">${P.rm.map(x=>`<label class="opt"><input type="checkbox" name="rm" value="${h(x.id)}" checked><span>${h(x.n)}</span></label>`).join('')}</div></div>`:''}`;
 }
+let BUYPRE=null;
 function buyForm(id,fromList,pre){
-  const f=id?findTx(id):null,t=f?f.tx:null;if(id&&!t)return;const P=!t&&pre?pre:null;
+  const f=id?findTx(id):null,t=f?f.tx:null;if(id&&!t)return;const P=!t&&pre?pre:null,Q=!t&&!P?BUYPRE:null;BUYPRE=null;
   const its=t&&Array.isArray(t.it)?t.it:P?P.it:fromList?mer().list.filter(x=>x&&x.ck).map(x=>({n:x.n,q:x.q||'',p:mPrice(x.n)||''})):[];
   const rows=its.length?its:[null,null,null],places=[...new Set(Object.keys(DOCS).filter(k=>/^fin-\d{4}$/.test(k)).flatMap(k=>(DOCS[k].tx||[]).filter(x=>x&&x.mk&&x.pl).map(x=>x.pl)))].slice(0,20);
   const est=fromList?its.reduce((a,x)=>a+(+x.p||0),0):0;
   open(`<form data-form="tx" data-k="out" class="buyf"><h2>${t?'Compra de mercado':P?'Nota fiscal lida':'Registrar compra de mercado'}</h2>${P?nfBanner(P):''}${P||t&&t.nf?'<input type="hidden" name="nf" value="1">':''}
   <input type="hidden" name="id" value="${h(id||'')}"><input type="hidden" name="k" value="out"><input type="hidden" name="mk" value="1"><input type="hidden" name="rc" value=""><input type="hidden" name="cout" value="${h(t&&COUT.includes(t.cat)?t.cat:'Alimentação')}"><input type="hidden" name="desc" value="${h(t?t.desc:'')}">${fromList?'<input type="hidden" name="fromlist" value="1">':''}
-  <div class="row2"><label class="fld"><span>Total pago (R$)</span><input type="text" inputmode="decimal" name="v" value="${t?mfmt(t.v):P&&P.v?mfmt(P.v):''}" placeholder="${est?'~'+mfmt(est):'0,00'}" autocomplete="off"></label><label class="fld"><span>Data</span><input type="date" name="d" required value="${h(t?t.d:P&&P.d?P.d:T())}" max="${T()}"></label></div>
-  <label class="fld"><span>Mercado (opcional)</span><input type="text" name="pl" maxlength="40" value="${h(t?t.pl||'':P?P.pl||'':'')}" placeholder="Ex.: Assaí, Guanabara" autocomplete="off" list="mplaces"></label>${places.length?`<datalist id="mplaces">${places.map(p=>`<option value="${h(p)}">`).join('')}</datalist>`:''}
-  ${BKd()?bkPaySel(t):`<label class="fld"><span>Pago com</span><select name="acc"><option value="">Não informar</option>${ctas().banks.map(b=>`<option value="${h(b.id)}|c" ${(t?t.acc===b.id&&t.via==='c':ui.lastAcc===b.id+'|c')?'selected':''}>${h(b.name)} · cartão de crédito</option><option value="${h(b.id)}|d" ${(t?t.acc===b.id&&t.via!=='c':ui.lastAcc===b.id+'|d')?'selected':''}>${h(b.name)} · conta (débito/Pix)</option>`).join('')}<option value="mumbuca|m" ${(t?t.pm==='mb':ui.lastAcc==='mumbuca|m')?'selected':''}>Mumbuca</option></select></label>`}
+  <div class="row2"><label class="fld"><span>Total pago (R$)</span><input type="text" inputmode="decimal" name="v" value="${t?mfmt(t.v):P&&P.v?mfmt(P.v):Q?mfmt(Q.v):''}" placeholder="${est?'~'+mfmt(est):'0,00'}" autocomplete="off"></label><label class="fld"><span>Data</span><input type="date" name="d" required value="${h(t?t.d:P&&P.d?P.d:Q?Q.d:T())}" max="${T()}"></label></div>
+  <label class="fld"><span>Mercado (opcional)</span><input type="text" name="pl" maxlength="40" value="${h(t?t.pl||'':P?P.pl||'':Q?Q.pl:'')}" placeholder="Ex.: Assaí, Guanabara" autocomplete="off" list="mplaces"></label>${places.length?`<datalist id="mplaces">${places.map(p=>`<option value="${h(p)}">`).join('')}</datalist>`:''}
+  ${merPaySel(t||Q)}
   <div class="fld"><span class="lbl">Itens (opcional)</span><div class="byits">${byRowsH(rows)}</div><button type="button" class="lnk" data-act="byrow">${ic('plus')}Mais um item</button></div>
   <p class="hint">Se deixar o total em branco, uso a soma dos preços dos itens. Com preço, o painel aprende quanto cada item custa.</p>
   ${actsRow(!!t,'tx',id)}</form>`);
@@ -3228,7 +3273,7 @@ SUB.tx=fd=>{
   if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return toast('Informe a data.');
   const id=fd.get('id')||nid(),pl=mk?str(fd,'pl').slice(0,40):'',ds=str(fd,'desc'),o={id,k,v,d,desc:mk?(pl?'Mercado · '+pl:ds&&!/^Mercado( · |$)/.test(ds)?ds:'Mercado'):ds,cat:k==='in'?fd.get('cin'):fd.get('cout')};
   if(mk){o.mk=1;if(pl)o.pl=pl;if(its.length)o.it=its;if(fd.get('nf'))o.nf=1}else if(k==='out'&&(fd.get('mkc')||(!fd.get('id')&&o.cat==='Alimentação'&&/(^|\s)(super)?mercado|atacad|hortifr|sacol[aã]o/i.test(o.desc))))o.mk=1;
-  const acc=String(fd.get('acc')||''),[bid,via]=acc.split('|');if(bid&&findBk(bid)){o.acc=bid;o.via=via==='c'?'c':'d'}else if(bid==='mumbuca')o.pm='mb';else if(bid==='cash')o.ex=1;
+  const acc=String(fd.get('acc')||''),[bid,via]=acc.split('|');if(bid==='bk'&&via)o.bka=via;else if(bid&&findBk(bid)){o.acc=bid;o.via=via==='c'?'c':'d'}else if(bid==='mumbuca')o.pm='mb';else if(bid==='cash')o.ex=1;if(mk&&!fd.get('rc')){ui.lastMer=acc;}
   if(fd.get('rc'))o.rc=String(fd.get('rc'));
   else{ui.lastAcc=o.acc?o.acc+'|'+o.via:o.pm==='mb'?'mumbuca|m':o.ex?'cash|x':'';saveUi()}
   const old=findTx(id);let ch=false;if(old){ch=txEffect(old.tx,-1)||ch;DOCS[old.k].tx.splice(old.i,1);save(old.k)}
@@ -3521,6 +3566,7 @@ const ACT={
   mermax0:()=>{const M=mer();if(!M.maxh||typeof M.maxh!=='object')M.maxh={};M.maxh[T().slice(0,7)]=0;save('mer');fin('Teto removido')},
   buynew:el=>buyForm(null,el&&el.dataset&&el.dataset.fl==='1'),
   buyopen:el=>buyForm(el.dataset.id),
+  buybank:el=>{const B=BKd(),y=B&&B.tx.find(x=>x.id===el.dataset.id);if(!y)return;BUYPRE={v:y.v,d:y.d,pl:String(y.who||'').slice(0,40),bka:y.a};buyForm(null,false)},
   byrow:el=>{const box=el.closest('form').querySelector('.byits'),i=box.querySelectorAll('.byr').length;if(i>=200)return;box.insertAdjacentHTML('beforeend',byRowH(i,null));box.lastElementChild.querySelector('input').focus()},
   dedit:()=>{ui.dashEdit=!ui.dashEdit;render()},
   wmv:el=>setDash(d=>{const vis=d.order.filter(k=>!d.hide.includes(k)),i=vis.indexOf(el.dataset.w),o=vis[i+(+el.dataset.d)];if(i<0||!o)return;const a=d.order.indexOf(el.dataset.w),b=d.order.indexOf(o);[d.order[a],d.order[b]]=[d.order[b],d.order[a]]}),
