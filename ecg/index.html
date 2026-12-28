@@ -347,119 +347,87 @@ button,.chip{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #appbar button.x{background:none;color:var(--muted);padding:0;width:40px;font-size:20px}
 #appbar[hidden],#appbar [hidden]{display:none!important}
 /* ===== abertura ===== */
-#intro{position:fixed;inset:0;z-index:999;display:none;overflow:hidden;cursor:pointer;background-color:var(--ecg-bg);
-  background-image:linear-gradient(var(--ecg-g2) 1px,transparent 1px),linear-gradient(90deg,var(--ecg-g2) 1px,transparent 1px),linear-gradient(var(--ecg-g1) 1px,transparent 1px),linear-gradient(90deg,var(--ecg-g1) 1px,transparent 1px);
-  background-size:40px 40px,40px 40px,8px 8px,8px 8px;background-position:center;-webkit-user-select:none;user-select:none}
+#intro{position:fixed;inset:0;z-index:999;display:none;overflow:hidden;cursor:pointer;background:radial-gradient(circle at 50% 38%,#15232b 0,#0b1216 62%);-webkit-user-select:none;user-select:none}
 #intro.on{display:block}
 html.abrindo,html.abrindo body{overflow:hidden}
-#intro svg{position:absolute;left:50%;top:47%;width:min(100vw,540px,82vh);aspect-ratio:360/430;transform:translate(-50%,-50%);overflow:visible}
+#intro svg{position:absolute;left:50%;top:48%;width:min(100vw,520px,80vh);aspect-ratio:360/430;transform:translate(-50%,-50%);overflow:visible}
 #intro .l{fill:none;stroke-linecap:round;stroke-linejoin:round}
-#intro text{text-anchor:middle;font-family:var(--f-display);font-weight:700}
-#intro .frase{font:500 15px var(--f-body);fill:var(--fg-2)}
-#intro .pular{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));text-align:center;font-size:13px;color:var(--fg-2);margin:0}
-.brand>svg{cursor:pointer}
+#intro text{text-anchor:middle}
+#iN{font:600 27px var(--f-display);fill:#f3efe9}
+#iP{font:400 12.5px var(--f-body);fill:#9fb0ba;letter-spacing:.04em}
+#intro .eixo{font:400 9.5px var(--f-mono);fill:#8397a3}
+#intro .pular{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));text-align:center;font-size:12.5px;color:#8397a3;margin:0}
 @media (max-height:520px){#intro .pular{left:auto;right:calc(16px + env(safe-area-inset-right,0px));text-align:right}}
+.brand>svg{cursor:pointer}
 </style>
 </head>
 <body>
 <div id="intro" role="button" tabindex="0" aria-label="Pular a abertura">
 <svg viewBox="0 0 360 430" aria-hidden="true">
-  <path id="iT" class="l" stroke="var(--accent)" stroke-width="4"/>
-  <g id="iR"><circle class="l" cx="180" cy="130" r="50" stroke="var(--accent)" stroke-width="4"/><circle class="l" cx="180" cy="130" r="50" stroke="var(--accent)" stroke-width="4"/></g>
-  <g class="l" stroke-width="4">
-    <path class="iw" pathLength="1" d="M146 160C120 205 74 165 74 222" stroke="#d8352a"/>
-    <path class="iw" pathLength="1" d="M180 178C186 194 174 204 180 222" stroke="#e8a800"/>
-    <path class="iw" pathLength="1" d="M214 160C240 205 286 165 286 222" stroke="#1f9a55"/>
-  </g>
-  <g id="iS"></g>
-  <g class="ie"><circle r="31" fill="#fff" stroke="#d8352a" stroke-width="6"/><rect x="-7" y="-41" width="14" height="13" rx="4" fill="#d8352a"/><text y="13" font-size="36" fill="#d8352a">E</text></g>
-  <g class="ie"><circle r="31" fill="#fff" stroke="#e8a800" stroke-width="6"/><rect x="-7" y="-41" width="14" height="13" rx="4" fill="#e8a800"/><text y="13" font-size="36" fill="#b98500">C</text></g>
-  <g class="ie"><circle r="31" fill="#fff" stroke="#1f9a55" stroke-width="6"/><rect x="-7" y="-41" width="14" height="13" rx="4" fill="#1f9a55"/><text y="13" font-size="36" fill="#1f9a55">G</text></g>
-  <g id="iH">
-    <g class="l" stroke="#7d1711" stroke-width="4.5">
-      <g id="iL1"><path d="M-9 -18V-3H-3"/></g><g id="iL2"><path d="M9 -18V-3H15"/></g>
-      <g id="iA1"><path d="M-25 -38Q-36 -34 -37 -25"/></g><g id="iA2"><path d="M25 -38Q36 -34 37 -25"/></g>
-    </g>
-    <g id="iB">
-      <path d="M0 -12C-13 -21 -31 -32 -31 -50C-31 -61 -23 -68 -14 -68C-7 -68 -2 -64 0 -59C2 -64 7 -68 14 -68C23 -68 31 -61 31 -50C31 -32 13 -21 0 -12Z" fill="#e23b30" stroke="#7d1711" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M-23 -51C-23 -57 -19 -60 -15 -60" class="l" stroke="#fff" stroke-opacity=".75" stroke-width="4"/>
-      <g fill="#ff9c8f"><ellipse cx="-17" cy="-38" rx="4.5" ry="3"/><ellipse cx="17" cy="-38" rx="4.5" ry="3"/></g>
-      <g id="iO" fill="#3a0a07"><ellipse cx="-9" cy="-46" rx="3.6" ry="5"/><ellipse cx="9" cy="-46" rx="3.6" ry="5"/><circle cx="-7.8" cy="-48" r="1.4" fill="#fff"/><circle cx="10.2" cy="-48" r="1.4" fill="#fff"/></g>
-      <g id="iF" class="l" stroke="#3a0a07" stroke-width="3"><path d="M-14 -44Q-9 -51 -4 -44M4 -44Q9 -51 14 -44"/></g>
-      <path id="iM1" class="l" d="M-5 -36Q0 -31 5 -36" stroke="#3a0a07" stroke-width="2.6"/>
-      <path id="iM2" d="M-7 -38H7Q6 -28 0 -28T-7 -38Z" fill="#3a0a07"/>
-    </g>
-  </g>
-  <text id="iN" font-size="30" fill="var(--fg)">Laboratório do ECG</text>
-  <text id="iP" class="frase" x="180" y="418"></text>
+  <g id="iC" transform="translate(20 -2)"><g class="l" stroke="#6f8794" stroke-width=".7" stroke-opacity=".38"><path d="M56.0 118.0L264.0 118.0"/><path d="M69.9 66.0L250.1 170.0"/><path d="M108.0 27.9L212.0 208.1"/><path d="M160.0 14.0L160.0 222.0"/><path d="M212.0 27.9L108.0 208.1"/><path d="M250.1 66.0L69.9 170.0"/><circle cx="160" cy="118" r="104"/><path d="M264.0 118.0L270.0 118.0"/><path d="M262.4 136.1L265.4 136.6"/><path d="M257.7 153.6L260.5 154.6"/><path d="M250.1 170.0L255.3 173.0"/><path d="M239.7 184.8L242.0 186.8"/><path d="M226.8 197.7L228.8 200.0"/><path d="M212.0 208.1L215.0 213.3"/><path d="M195.6 215.7L196.6 218.5"/><path d="M178.1 220.4L178.6 223.4"/><path d="M160.0 222.0L160.0 228.0"/><path d="M141.9 220.4L141.4 223.4"/><path d="M124.4 215.7L123.4 218.5"/><path d="M108.0 208.1L105.0 213.3"/><path d="M93.2 197.7L91.2 200.0"/><path d="M80.3 184.8L78.0 186.8"/><path d="M69.9 170.0L64.7 173.0"/><path d="M62.3 153.6L59.5 154.6"/><path d="M57.6 136.1L54.6 136.6"/><path d="M56.0 118.0L50.0 118.0"/><path d="M57.6 99.9L54.6 99.4"/><path d="M62.3 82.4L59.5 81.4"/><path d="M69.9 66.0L64.7 63.0"/><path d="M80.3 51.2L78.0 49.2"/><path d="M93.2 38.3L91.2 36.0"/><path d="M108.0 27.9L105.0 22.7"/><path d="M124.4 20.3L123.4 17.5"/><path d="M141.9 15.6L141.4 12.6"/><path d="M160.0 14.0L160.0 8.0"/><path d="M178.1 15.6L178.6 12.6"/><path d="M195.6 20.3L196.6 17.5"/><path d="M212.0 27.9L215.0 22.7"/><path d="M226.8 38.3L228.8 36.0"/><path d="M239.7 51.2L242.0 49.2"/><path d="M250.1 66.0L255.3 63.0"/><path d="M257.7 82.4L260.5 81.4"/><path d="M262.4 99.9L265.4 99.4"/></g><text class="eixo" x="284.0" y="121.0">D1</text><text class="eixo" x="222.0" y="228.4">D2</text><text class="eixo" x="160.0" y="245.0">aVF</text><text class="eixo" x="98.0" y="228.4">D3</text><text class="eixo" x="267.4" y="59.0">aVL</text><text class="eixo" x="52.6" y="59.0">aVR</text></g>
+  <path class="l iq" stroke="#7fc4e0" stroke-width="1.8"/><path class="l iq" stroke="#ff8a7a" stroke-width="2.2"/><path class="l iq" stroke="#8fd6ae" stroke-width="1.8"/>
+  <path id="iV" class="l" stroke="#f3efe9" stroke-width="1.1" stroke-opacity=".7"/>
+  <path id="iT" class="l" stroke="#f3efe9" stroke-width="2"/>
+  <g id="iD1" fill="#fff"><circle r="9" fill-opacity=".12"/><circle r="5" fill-opacity=".25"/><circle r="2.4"/></g>
+  <g id="iD2" fill="#fff"><circle r="9" fill-opacity=".12"/><circle r="5" fill-opacity=".25"/><circle r="2.4"/></g>
+  <text id="iN" x="180" y="386">Laboratório do ECG</text>
+  <text id="iP" x="180" y="411">Vetor, ritmo e traçado em 12 derivações</text>
 </svg>
 <p class="pular">Toque para pular</p>
 </div>
 <script>
-/* abertura: tudo sai de desenha(t); t em segundos */
+/* abertura: o vetor cardíaco percorre as alças P, QRS e T e a projeção dele em aVF vira o traçado */
 window.Abertura=(function(){
   var $=function(i){return document.getElementById(i)},el=$('intro'),svg=el.querySelector('svg'),raf=0,fim=null,t=0,ult=0,vivo=false;
-  var W=el.querySelectorAll('.iw'),E=el.querySelectorAll('.ie'),R=$('iR').children,EX=[74,180,286],BASE=335,X0,X1,cum=[],tot=0,TOTAL=4.9,SAI=4.35;
-  var ESP=['Passando o gel nos eletrodos…','Respire normal e não se mexa…','Procurando a onda P…','Calibrando: 25 mm/s, 10 mm/mV…'];
-  var OK=['Sinal limpo. Bora ler esse traçado!','Tudo conectado. Vamos nessa!','P, QRS e T a postos!','Coração pronto. E você?'];
-  var esp,ok,cl=function(v){return v<0?0:v>1?1:v},p=function(a,b){return cl((t-a)/(b-a))};
-  var out=function(v){return 1-Math.pow(1-v,3)},io=function(v){return v*v*(3-2*v)},back=function(v){return v<=0?0:1+2.7*Math.pow(v-1,3)+1.7*Math.pow(v-1,2)};
-  function u(x){return ((x-40)%150+150)%150}
+  var Q=el.querySelectorAll('.iq'),LQ=[],CX=180,CY=116,BASE=328,X0,X1,cum=[],tot=0,SAI=3.75,TOTAL=4.3,K;
+  var ON=[[110,138],[164,192],[214,262]];
+  var cl=function(v){return v<0?0:v>1?1:v},p=function(a,b){return cl((t-a)/(b-a))},io=function(v){return v*v*(3-2*v)},out=function(v){return 1-Math.pow(1-v,3)};
   function g(v,c,s){v=(v-c)/s;return Math.exp(-v*v)}
-  function alt(x){var v=u(x);return 9*g(v,30,8)-7*g(v,58,3)+52*g(v,66,3.6)-14*g(v,74,3.4)+15*g(v,108,11)}
-  function set(e,x,y,s,r,s2){e.setAttribute('transform','translate('+x.toFixed(2)+' '+y.toFixed(2)+') rotate('+(r||0).toFixed(1)+') scale('+s.toFixed(3)+' '+(s2==null?s:s2).toFixed(3)+')')}
-  function op(e,v){e.style.opacity=v}
-  function medir(){
-    var b=svg.getBoundingClientRect(),k=360/b.width,m=(innerWidth-b.width)/2*k;X0=Math.floor(-m-50);X1=Math.ceil(360+m+10);
-    var d='',a=null;cum=[];tot=0;
-    for(var x=X0;x<=X1;x++){var y=BASE-alt(x);if(a!=null)tot+=Math.hypot(1,y-a);cum.push(tot);a=y;d+=(x>X0?'L':'M')+x+' '+y.toFixed(1)}
-    $('iT').setAttribute('d',d);$('iT').style.strokeDasharray=tot+' '+(tot+20);
-    var s='';for(var i=0;i<14;i++)s+=i%2?'<circle r="4.5" fill="'+['#d8352a','#e8a800','#1f9a55'][i%3]+'"/>':'<path d="M0 5C-8 -1 -5 -7 0 -3C5 -7 8 -1 0 5Z" fill="'+['#d8352a','#e8a800','#1f9a55'][i%3]+'"/>';
-    $('iS').innerHTML=s;
+  /* [esquerda do paciente, para baixo] de cada alça, s de 0 a 1 */
+  function vet(n,s){
+    var a=Math.pow(Math.sin(Math.PI*s),2),b=Math.sin(2*Math.PI*s),f=Math.min(1,s*20,(1-s)*20);
+    if(n===0)return[11*a-4*b,15*a];
+    if(n===1)return[52*a+17*b-9*g(s,.12,.07)*f,86*a-(13*g(s,.12,.07)+15*g(s,.9,.06))*f];
+    return[19*a+8*b,30*a];
   }
+  function onda(x){for(var n=0;n<3;n++)if(x>=ON[n][0]&&x<=ON[n][1])return{n:n,s:(x-ON[n][0])/(ON[n][1]-ON[n][0])};return null}
+  function alt(x){var o=onda(x);return o?vet(o.n,o.s)[1]*.68:0}
+  /* o tempo desacelera no QRS */
+  function xt(){
+    if(t<=K[0][0])return K[0][1];
+    for(var i=1;i<K.length;i++)if(t<=K[i][0]){
+      var d=function(j){return(K[j+1][1]-K[j][1])/(K[j+1][0]-K[j][0])},m=function(j){return j<=0?d(0):j>=K.length-1?d(K.length-2):2*d(j-1)*d(j)/(d(j-1)+d(j))};
+      var a=K[i-1],b=K[i],h=b[0]-a[0],u=(t-a[0])/h,u2=u*u,u3=u2*u;
+      return(2*u3-3*u2+1)*a[1]+(u3-2*u2+u)*h*m(i-1)+(3*u2-2*u3)*b[1]+(u3-u2)*h*m(i);
+    }
+    return X1;
+  }
+  function medir(){
+    var b=svg.getBoundingClientRect(),k=360/b.width,m=(innerWidth-b.width)/2*k;X0=-m-12;X1=360+m+12;
+    K=[[.25,X0],[.75,110],[1.1,138],[1.25,164],[2.0,192],[2.15,214],[2.6,262],[2.95,X1]];
+    var d='',a=null;cum=[];tot=0;
+    for(var x=X0;x<=X1;x+=.5){var y=BASE-alt(x);if(a!=null)tot+=Math.hypot(.5,y-a);cum.push(tot);a=y;d+=(d?'L':'M')+x.toFixed(1)+' '+y.toFixed(2)}
+    $('iT').setAttribute('d',d);$('iT').style.strokeDasharray=tot+' '+(tot+20);
+    for(var n=0;n<3;n++){var q='',o=null,c=[],s=0;for(var i=0;i<=120;i++){var v=vet(n,i/120);if(o)s+=Math.hypot(v[0]-o[0],v[1]-o[1]);c.push(s);o=v;q+=(i?'L':'M')+(CX+v[0]).toFixed(2)+' '+(CY+v[1]).toFixed(2)}
+      LQ[n]=c;Q[n].setAttribute('d',q);Q[n].style.strokeDasharray=s+' '+(s+10)}
+  }
+  function pos(e,x,y,o){e.setAttribute('transform','translate('+x.toFixed(2)+' '+y.toFixed(2)+')');e.style.opacity=o}
   function desenha(){
-    var c=p(0.1,1.75),corr=c<1,x=X0+15+(165-X0)*(c*.75+io(c)*.25),i=Math.max(0,Math.min(cum.length-1,Math.round((corr?x:180+(X1-180)*out(p(1.75,2.5)))-X0)));
-    $('iT').style.strokeDashoffset=tot-cum[i];op($('iT'),1-.45*p(1.9,2.4));
-    /* corrida: salta o QRS */
-    var v=u(x),q=(v-66)/34,pulo=Math.abs(q)<1?74*(1-q*q):0,y=BASE-2-Math.max(alt(x)*(Math.abs(v-66)>14?1:0),pulo),sx=1,sy=1,rot=0;
-    var ar=pulo>0,f=t*26;
-    if(corr){ if(ar){sy=1.08;sx=.94;rot=q*9}else{sy=1+.05*Math.sin(f*2);sx=2-sy;rot=5} }
-    var L1=corr?(ar?38:Math.sin(f)*48):0,L2=corr?(ar?-38:-Math.sin(f)*48):0,A=corr?(ar?-95:Math.sin(f)*35):0,esc=1;
-    /* salto para o centro */
-    var s=p(1.75,2.25);
-    if(!corr){
-      var ag=Math.sin(Math.PI*p(1.7,1.85));esc=1+.85*back(s);y=BASE-2+(208-BASE+2)*io(s)-46*Math.sin(Math.PI*s);x=180;
-      sy=1-.16*ag;sx=1+.12*ag;rot=360*io(s);L1=14;L2=-14;A=-20;
-    }
-    /* batimentos: tum-tá */
-    var bt=0;[3.0,3.75].forEach(function(b){bt+=g(t,b,.07)+.6*g(t,b+.2,.07)});
-    esc*=1+.11*bt;if(t>2.95)A=-100-12*Math.sin(t*14);
-    var gx=0,gy=0;if(!corr){var ra=rot*Math.PI/180;gx=-42*esc*Math.sin(ra);gy=42*esc*(Math.cos(ra)-1)}
-    set($('iH'),x+gx,y+gy+(corr?0:bt*3),esc*sx,rot%360,esc*sy);
-    $('iL1').setAttribute('transform','rotate('+L1+' -9 -18)');$('iL2').setAttribute('transform','rotate('+L2+' 9 -18)');
-    $('iA1').setAttribute('transform','rotate('+(-A)+' -25 -38)');$('iA2').setAttribute('transform','rotate('+(corr&&!ar?-A:A)+' 25 -38)');
-    var fe=t>2.95||ar&&corr,pisc=t>2.45&&t<2.55;op($('iF'),fe||pisc?1:0);op($('iO'),fe||pisc?0:1);op($('iM2'),fe?1:0);op($('iM1'),fe?0:1);
-    /* eletrodos e fios */
-    for(var n=0;n<3;n++){
-      var e=p(2.15+n*.14,2.6+n*.14),de=[-260,0,260][n],dy=[60,260,60][n],o=back(e),pu=1+.07*bt;
-      set(E[n],EX[n]+de*(1-out(e)),254+dy*(1-out(e)),Math.max(.01,o)*pu,(1-out(e))*[-200,120,200][n]);op(E[n],e>0?1:0);
-      var w=p(2.5+n*.12,2.8+n*.12);W[n].style.strokeDasharray='1 2';W[n].style.strokeDashoffset=1-w;op(W[n],w>0?1:0);
-    }
-    /* ondas e confete */
-    [3.0,3.75].forEach(function(b,n){var r=p(b,b+.7);R[n].setAttribute('r',52+150*out(r));op(R[n],r>0&&r<1?.5*(1-r):0)});
-    var k=p(3,4.1),cs=$('iS').children;for(n=0;n<cs.length;n++){var an=n/cs.length*6.283+.2,ds=60+(95+n%4*18)*out(k);set(cs[n],180+Math.cos(an)*ds,130+Math.sin(an)*ds*.8+60*k*k,1.3*back(p(3,3.2)),k*220*(n%2?1:-1));op(cs[n],k>0?1-p(3.7,4.1):0)}
-    /* textos */
-    var h=p(2.95,3.35);set($('iN'),180,392,Math.max(.01,back(h)));op($('iN'),cl(h*3));
-    var fr=t<2.95?esp:ok,P=$('iP');if(P.textContent!==fr)P.textContent=fr;op(P,t<2.95?p(.15,.5)*(1-p(2.75,2.95)):p(3.15,3.45));
-    /* saída: a tela fecha em círculo no coração */
-    var z=p(SAI,TOTAL);
-    if(z>0){var b=svg.getBoundingClientRect(),cx=innerWidth/2,cy=b.top+b.height*130/430,rr=Math.hypot(innerWidth/2,Math.max(cy,innerHeight-cy))+10,cp='circle('+(rr*(1-io(z))).toFixed(1)+'px at '+cx+'px '+cy.toFixed(1)+'px)';el.style.clipPath=cp;el.style.webkitClipPath=cp}
-    else{el.style.clipPath='none';el.style.webkitClipPath='none'}
+    var x=xt(),i=Math.max(0,Math.min(cum.length-1,Math.round((x-X0)*2))),o=onda(x),fd=1-p(2.65,2.95);
+    $('iC').style.opacity=io(p(0,.6));
+    $('iT').style.strokeDashoffset=tot-cum[i];
+    pos($('iD1'),x,BASE-alt(x),t>.25?fd:0);
+    for(var n=0;n<3;n++){var s=cl((x-ON[n][0])/(ON[n][1]-ON[n][0])),c=LQ[n],j=s*120,j0=Math.floor(j),l=c[j0]+(c[Math.min(120,j0+1)]-c[j0])*(j-j0);Q[n].style.strokeDashoffset=c[120]-l;Q[n].style.opacity=s>0?1:0}
+    var v=o?vet(o.n,o.s):[0,0];pos($('iD2'),CX+v[0],CY+v[1],p(.35,.7)*fd);
+    $('iV').setAttribute('d','M'+CX+' '+CY+'L'+(CX+v[0]).toFixed(2)+' '+(CY+v[1]).toFixed(2));$('iV').style.opacity=o?1:0;
+    var h=out(p(2.45,3.15)),h2=out(p(2.7,3.35));
+    $('iN').style.opacity=h;$('iN').style.letterSpacing=(.16*(1-h)).toFixed(4)+'em';$('iP').style.opacity=h2;
+    svg.style.opacity=el.querySelector('.pular').style.opacity=1-io(p(SAI,SAI+.25));el.style.opacity=1-io(p(SAI+.18,TOTAL));
   }
   function passo(a){if(!vivo)return;t+=ult?Math.min(.05,(a-ult)/1000):0;ult=a;if(t>=TOTAL){fecha();return}desenha();raf=requestAnimationFrame(passo)}
   function fecha(){if(!vivo)return;vivo=false;cancelAnimationFrame(raf);el.classList.remove('on');document.documentElement.classList.remove('abrindo');var w=document.querySelector('.wrap');if(w)w.inert=false;if(fim)fim()}
   function abre(cb){
-    if(vivo)return;esp=ESP[Math.random()*ESP.length|0];ok=OK[Math.random()*OK.length|0];fim=cb||fim;t=0;ult=0;vivo=true;
+    if(vivo)return;fim=cb||fim;t=0;ult=0;vivo=true;
     el.classList.add('on');document.documentElement.classList.add('abrindo');medir();desenha();raf=requestAnimationFrame(passo);
   }
   function pula(){if(vivo&&t<SAI)t=SAI}
