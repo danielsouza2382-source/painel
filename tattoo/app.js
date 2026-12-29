@@ -5,7 +5,7 @@ const TONS=['#f1d3bd','#e6bd9f','#d9a986','#c68f69','#a8724d','#875538','#5f3a28
 let des=[...PADRAO],tat=[],body={alt:175,mus:80,pes:-35,tom:'#d9a986'},sel=null,arm=null,hist=[],show=true,ready=false;
 let msgT;const msg=(t,ms)=>{clearTimeout(msgT);$('msg').textContent=t;$('msg').hidden=!t;if(ms)msgT=setTimeout(()=>{$('msg').hidden=true},ms)};
 // ---------- cena
-const R=new T.WebGLRenderer({canvas:$('cv'),antialias:true,alpha:true,preserveDrawingBuffer:true});
+let R;try{R=new T.WebGLRenderer({canvas:$('cv'),antialias:true,alpha:true,preserveDrawingBuffer:true})}catch(e){msg('Este navegador está sem suporte a 3D (WebGL). Abra no Chrome ou no Safari atualizado.');throw e}
 R.setPixelRatio(Math.min(2,devicePixelRatio));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.02;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.localClippingEnabled=true;
 const sc=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.05,30),ct=new T.OrbitControls(cam,$('cv'));
 ct.enableDamping=true;ct.dampingFactor=.12;ct.minDistance=.3;ct.maxDistance=6;ct.maxPolarAngle=2.6;ct.zoomSpeed=1.1;
