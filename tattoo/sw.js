@@ -1,7 +1,7 @@
 // Deixa o Provador de tattoos abrir sem internet. Os dados (API do GitHub) nunca passam por aqui.
-const CACHE = 'tattoo-v4';
+const CACHE = 'tattoo-v5';
 const FONTS = 'tattoo-fontes-v1';
-const ASSETS = ['./', './OrbitControls.js', './app.js', './avatar.js', './corpo.js', './corpo.json', './index.html', './pele.jpg', './sync.js', './t-and1.png', './t-and2.png', './t-anjo.png', './t-borb.png', './t-icaro.png', './t-n1969.png', './t-ramo.png', './t-sil.png', './t-sol.png', './three.min.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png'];
+const ASSETS = ['./', './OrbitControls.js', './app.js', './avatar.js', './corpo.js', './corpo.json', './index.html', './pele.jpg', './sync.js', './pose.js', './pose.json', './t-and1.png', './t-and2.png', './t-anjo.png', './t-borb.png', './t-icaro.png', './t-n1969.png', './t-ramo.png', './t-sil.png', './t-sol.png', './three.min.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' })))));
   self.skipWaiting();

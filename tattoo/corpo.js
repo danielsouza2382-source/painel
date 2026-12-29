@@ -36,7 +36,7 @@ shape(cm,mus,pes){
   const{n,m,ne,N,f,fe,eA,eF,base,mo}=this,w=[Math.max(0,mus),Math.max(0,-mus),Math.max(0,pes),Math.max(0,-pes)],b=new Float32Array(n*3);
   let lo=9;for(let i=0;i<n*3;i++){let x=base[i];for(let k=0;k<4;k++)if(w[k])x+=w[k]*mo[k][i];b[i]=x/this.j.q;if(i%3==1&&b[i]<lo)lo=b[i]}
   let hi=0;for(let i=1;i<n*3;i+=3){b[i]-=lo;hi=Math.max(hi,b[i])}
-  const s=cm/100/hi;this.s=s;for(let i=0;i<n*3;i++)b[i]*=s;
+  const s=cm/100/hi;this.s=s;for(let i=0;i<n*3;i++)b[i]*=s;this.b=b;
   const P=new Float32Array(N*3),cF=n+ne;
   for(let q=0;q<m;q++)for(let c=0;c<3;c++)P[(cF+q)*3+c]=(b[f[q*4]*3+c]+b[f[q*4+1]*3+c]+b[f[q*4+2]*3+c]+b[f[q*4+3]*3+c])/4;
   const v=new Float32Array(n),Q=new Float32Array(n*3),R=new Float32Array(n*3),bs=new Float32Array(n*3),bc=new Uint8Array(n);
@@ -50,16 +50,18 @@ shape(cm,mus,pes){
 normals(P,T){const R=new Float32Array(P.length);for(let i=0;i<T.length;i+=3){const a=T[i]*3,b=T[i+1]*3,c=T[i+2]*3,x=P[b]-P[a],y=P[b+1]-P[a+1],z=P[b+2]-P[a+2],u=P[c]-P[a],v=P[c+1]-P[a+1],w=P[c+2]-P[a+2],X=y*w-z*v,Y=z*u-x*w,Z=x*v-y*u;for(const k of[a,b,c]){R[k]+=X;R[k+1]+=Y;R[k+2]+=Z}}
   for(let i=0;i<R.length;i+=3){const l=Math.hypot(R[i],R[i+1],R[i+2])||1;R[i]/=l;R[i+1]/=l;R[i+2]/=l}return R},
 split(A){const o=new Float32Array(this.rp.length*3);for(let i=0;i<this.rp.length;i++){const p=this.rp[i]*3;o[i*3]=A[p];o[i*3+1]=A[p+1];o[i*3+2]=A[p+2]}return o},
-// Bermuda: casca alisada sobre quadril e coxas
-bermuda(){
-  const{P,Nr,pt,N,ni,nb,j}=this,H=P.reduce((a,x,i)=>i%3==1&&x>a?x:a,0),ok=j.regs.map(r=>/Quadril|Coxa|Abd|lombar|Costela/.test(r)),inn=new Uint8Array(N);
-  for(let i=0;i<N;i++){const y=P[i*3+1]/H;inn[i]=ok[this.reg[i]]&&y>.36&&y<.64?1:0}
+// Cueca slim: casca fina e alisada sobre o quadril; o recorte é feito por cobre()
+cueca(){
+  const{P,Nr,pt,N,ni,nb}=this,H=this.H=P.reduce((a,x,i)=>i%3==1&&x>a?x:a,0),inn=new Uint8Array(N);
+  let yc=9;for(let i=0;i<N;i++){const y=P[i*3+1]/H,x=Math.abs(P[i*3]);if(x<.006*H&&y>.4&&y<.56&&y<yc)yc=y;inn[i]=y>.42&&y<.61&&x<.15*H&&!/Mão|Ante/.test(this.j.regs[this.reg[i]])?1:0}this.yc=yc;
   const T=[];for(let i=0;i<pt.length;i+=3)if(inn[pt[i]]&&inn[pt[i+1]]&&inn[pt[i+2]])T.push(pt[i],pt[i+1],pt[i+2]);
-  let S=new Float32Array(P.length);for(let i=0;i<P.length;i++)S[i]=P[i]+Nr[i]*.009;
-  for(let it=0;it<90;it++){const Z=S.slice();for(let i=0;i<N;i++){if(!inn[i])continue;let x=0,y=0,z=0,c=0;for(let k=ni[i];k<ni[i+1];k++){const q=nb[k];x+=S[q*3];y+=S[q*3+1];z+=S[q*3+2];c++}const o=i*3;x/=c;y/=c;z/=c;
-    const d=(x-P[o])*Nr[o]+(y-P[o+1])*Nr[o+1]+(z-P[o+2])*Nr[o+2],g=Math.max(0,.0055-d);Z[o]=x+Nr[o]*g;Z[o+1]=y+Nr[o+1]*g;Z[o+2]=z+Nr[o+2]*g}S=Z}
+  let S=new Float32Array(P.length);for(let i=0;i<P.length;i++)S[i]=P[i]+Nr[i]*.0026;
+  for(let it=0;it<7;it++){const Z=S.slice();for(let i=0;i<N;i++){if(!inn[i])continue;let x=0,y=0,z=0,c=0;for(let k=ni[i];k<ni[i+1];k++){const q=nb[k];x+=S[q*3];y+=S[q*3+1];z+=S[q*3+2];c++}const o=i*3;x/=c;y/=c;z/=c;
+    const d=(x-P[o])*Nr[o]+(y-P[o+1])*Nr[o+1]+(z-P[o+2])*Nr[o+2],g=Math.max(0,.0018-d);Z[o]=x+Nr[o]*g;Z[o+1]=y+Nr[o+1]*g;Z[o+2]=z+Nr[o+2]*g}S=Z}
   return{P:S,T:Uint32Array.from(T),H};
 },
+// o ponto (no corpo de braços abertos) está debaixo da cueca? mesma conta do shader em app.js
+cobre(x,y,z){const H=this.H,s=(v,a,b)=>{v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)};x=Math.abs(x)/H;y/=H;z/=H;const k=s(z,-.02,.02),top=.583-.011*k,u=Math.min(1,Math.max(0,(x-.012)/.08)),lo=this.yc+.003,h=.553;return y<top&&y>lo+(h-lo)*((1-k)*Math.pow(u,2.1)+k*Math.pow(u,.85))},
 // Mapa exponencial: caminha pela pele a partir do ponto e devolve o desenho embrulhado
 wrap(tr,bu,bv,w,h,rot,flip){
   const{P,Nr,pt,N,ni,nb}=this,[i0,i1,i2]=[pt[tr*3],pt[tr*3+1],pt[tr*3+2]],bw=1-bu-bv,L=A=>[0,1,2].map(c=>A[i0*3+c]*bw+A[i1*3+c]*bu+A[i2*3+c]*bv);
@@ -80,11 +82,11 @@ wrap(tr,bu,bv,w,h,rot,flip){
     st[q]=1;got.push(q);
     for(let k=ni[q];k<ni[q+1];k++){const r=nb[k];if(st[r])continue;const nd=dq+Math.hypot(P[r*3]-P[q*3],P[r*3+1]-P[q*3+1],P[r*3+2]-P[q*3+2]);if(nd<D[r]){D[r]=nd;push(nd,r)}}}
   // rx: uv do desenho
-  const c=Math.cos(rot),s=Math.sin(rot),id=new Map(),pos=[],nor=[],uv=[],ix=[],tl=[],uq=q=>{const x=X[q]*c+Y[q]*s,y=-X[q]*s+Y[q]*c;return[(flip?-x:x)/w+.5,y/h+.5]};
-  const vt=q=>{let i=id.get(q);if(i===undefined){i=id.size;id.set(q,i);pos.push(P[q*3],P[q*3+1],P[q*3+2]);nor.push(Nr[q*3],Nr[q*3+1],Nr[q*3+2]);uv.push(...uq(q))}return i};
+  const c=Math.cos(rot),s=Math.sin(rot),id=new Map(),ids=[],pos=[],nor=[],uv=[],ix=[],tl=[],uq=q=>{const x=X[q]*c+Y[q]*s,y=-X[q]*s+Y[q]*c;return[(flip?-x:x)/w+.5,y/h+.5]};
+  const vt=q=>{let i=id.get(q);if(i===undefined){i=id.size;id.set(q,i);ids.push(q);pos.push(P[q*3],P[q*3+1],P[q*3+2]);nor.push(Nr[q*3],Nr[q*3+1],Nr[q*3+2]);uv.push(...uq(q))}return i};
   for(let i=0;i<pt.length;i+=3){const a=pt[i],b=pt[i+1],e=pt[i+2];if(!(st[a]&&st[b]&&st[e]))continue;
     let bad=0;for(const[g,k]of[[a,b],[b,e],[e,a]]){const l3=Math.hypot(P[g*3]-P[k*3],P[g*3+1]-P[k*3+1],P[g*3+2]-P[k*3+2]);if(Math.hypot(X[g]-X[k],Y[g]-Y[k])>l3*2.2+.002)bad=1}if(bad)continue;
     const ua=uq(a),ub=uq(b),uc=uq(e);if(Math.min(ua[0],ub[0],uc[0])>1||Math.max(ua[0],ub[0],uc[0])<0||Math.min(ua[1],ub[1],uc[1])>1||Math.max(ua[1],ub[1],uc[1])<0)continue;
     ix.push(vt(a),vt(b),vt(e));tl.push(i/3)}
-  return{pos,nor,uv,ix,tl};
+  return{pos,nor,uv,ix,tl,ids};
 }};

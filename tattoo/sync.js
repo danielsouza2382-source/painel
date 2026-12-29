@@ -35,7 +35,7 @@ const agenda=()=>{clearTimeout(tm);tm=setTimeout(sync,1500)};
 return{
  set(k,v){const up=Math.max(Date.now(),(S.items[k]?.up||0)+1);if(v===null){if(!S.items[k])return;delete S.items[k];S.del[k]=up}else{const old=S.items[k]?.v;if(old&&stable(old)===stable(v))return;S.items[k]={v,up};delete S.del[k]}persist();agenda()},
  imgPut,
- async tudo(){const o={tat:[],des:[],body:S.items['config/corpo']?.v};for(const k in S.items){const v=S.items[k].v;if(k.startsWith('tattoos/'))o.tat.push({...v});else if(k.startsWith('designs/')){const src=await imgGet(k.slice(8));if(src)o.des.push({...v,src})}}o.tat.sort((a,b)=>(a.ord||0)-(b.ord||0));o.des.sort((a,b)=>(a.em||0)-(b.em||0));return o},
+ async tudo(){const o={tat:[],des:[],ver:[],body:S.items['config/corpo']?.v,pose:S.items['config/pose']?.v};for(const k in S.items){const v=S.items[k].v;if(k.startsWith('tattoos/'))o.tat.push({...v});else if(k.startsWith('versoes/'))o.ver.push(JSON.parse(JSON.stringify(v)));else if(k.startsWith('designs/')){const src=await imgGet(k.slice(8));if(src)o.des.push({...v,src})}}o.ver.sort((a,b)=>(a.em||0)-(b.em||0));o.tat.sort((a,b)=>(a.ord||0)-(b.ord||0));o.des.sort((a,b)=>(a.em||0)-(b.em||0));return o},
  liga(h){ui=h;sync();ui.av?.();addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(tm);sync()}else if(Date.now()-last>5000)sync()});setInterval(()=>{if(!document.hidden&&GH.token&&Date.now()-last>28000)sync()},15000)},
  // corpo pessoal: só existe no repositório privado; fica guardado no aparelho para abrir sem internet
  async avatar(){const a=await imgGet('_avatar');return a&&a.j?a:null},
