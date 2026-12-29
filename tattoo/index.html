@@ -64,8 +64,8 @@ h2{font-size:20px;margin:0 0 8px}h2:not(:first-child){margin-top:18px}
 <div id="ctl" hidden><label class="s">Tamanho<input id="size" type="range" min="2" max="60" step=".5"><output id="oSize"></output></label><label class="s">Girar<input id="rot" type="range" min="-180" max="180" step="1"><output id="oRot"></output></label><label class="s">Intensidade<input id="op" type="range" min="30" max="100"><output id="oOp"></output></label>
 <div class="row"><button id="flip">Espelhar</button><button id="dup">Duplicar</button><button id="see">Ver de frente</button><button id="del">Remover</button></div><p class="hint">Arraste a tatuagem no corpo para mudar de lugar.</p></div></div>
 <div class="tab" id="t-are" hidden><p class="hint" style="margin:0 0 10px">Toque em uma área para aproximar. Direito e esquerdo são os do seu corpo, não os do espelho.</p><div class="row" id="areas"></div></div>
-<div class="tab" id="t-cor" hidden><h2>Medidas</h2><label class="s">Altura<input id="alt" type="range" min="150" max="205"><output id="oAlt"></output></label><label class="s">Músculos<input id="mus" type="range" min="-100" max="100"><output id="oMus"></output></label><label class="s">Peso<input id="pes" type="range" min="-100" max="100"><output id="oPes"></output></label>
-<h2>Tom de pele</h2><div id="sw"></div><div class="row"><button id="tom">Pegar tom de uma foto</button></div><input id="file2" type="file" accept="image/*" hidden><p class="hint">Prefira uma foto com luz natural. Luz colorida muda o tom.</p><h2>Salvamento</h2><p class="hint" id="sv" style="margin-top:0"></p><div class="row" style="margin-top:10px"><button id="con">Conexão</button></div></div></section></main>
+<div class="tab" id="t-cor" hidden><div class="row" style="margin-bottom:12px"><button id="neu" hidden>Usar corpo neutro</button></div><p class="hint" id="semav" style="margin:0 0 12px">Para ver o seu corpo e o seu rosto, toque em Conexão, no fim desta aba.</p><h2>Medidas</h2><label class="s">Altura<input id="alt" type="range" min="150" max="205"><output id="oAlt"></output></label><label class="s">Músculos<input id="mus" type="range" min="-100" max="100"><output id="oMus"></output></label><label class="s">Peso<input id="pes" type="range" min="-100" max="100"><output id="oPes"></output></label>
+<div id="pel"><h2 style="margin-top:18px">Tom de pele</h2><div id="sw"></div><div class="row"><button id="tom">Pegar tom de uma foto</button></div><input id="file2" type="file" accept="image/*" hidden><p class="hint">Prefira uma foto com luz natural. Luz colorida muda o tom.</p></div><h2>Salvamento</h2><p class="hint" id="sv" style="margin-top:0"></p><div class="row" style="margin-top:10px"><button id="con">Conexão</button></div></div></section></main>
 <style>
 dialog{border:0;border-radius:10px;padding:18px;width:min(94vw,520px);max-height:94%;overflow:auto;color:var(--ink)}dialog::backdrop{background:#0b1a18cc}
 #pv{display:block;margin:0 auto 8px;max-width:100%;max-height:32vh;touch-action:none;border-radius:6px;background:#d2a888}
@@ -81,6 +81,7 @@ dialog .ck{display:flex;gap:10px;align-items:center;min-height:44px}dialog .ck i
 <script src="three.min.js"></script>
 <script src="OrbitControls.js"></script>
 <script src="corpo.js"></script>
+<script src="avatar.js"></script>
 <script src="sync.js"></script>
 <script src="app.js"></script>
 </body></html>

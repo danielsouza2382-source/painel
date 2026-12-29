@@ -25,22 +25,24 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // ---------- corpo
 const tl=new T.TextureLoader(),pele=new T.MeshStandardMaterial({roughness:.56,metalness:0}),pano=new T.MeshStandardMaterial({color:0x0a0c0e,roughness:.95,side:T.DoubleSide}),cos=new T.MeshStandardMaterial({color:0x1a1f22,roughness:.9,side:T.DoubleSide});
 let mBody,mPano,mCos,olhos=[],alturaM=1.75;
-const tom=()=>{const c=new T.Color(body.tom).convertSRGBToLinear(),m=new T.Color('#d8b496').convertSRGBToLinear();pele.color.setRGB(c.r/m.r,c.g/m.g,c.b/m.b);dirty=2};
+let peleN=null,peleA=null,cab=[];
+const tom=()=>{if(Avatar.on){pele.map=peleA;pele.color.setRGB(1,1,1);pele.needsUpdate=true;dirty=2;return}pele.map=peleN;pele.needsUpdate=true;const c=new T.Color(body.tom).convertSRGBToLinear(),m=new T.Color('#d8b496').convertSRGBToLinear();pele.color.setRGB(c.r/m.r,c.g/m.g,c.b/m.b);dirty=2};
 function geo(P,N,I,uv){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));if(uv)g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(new T.BufferAttribute(I instanceof Uint32Array?I:Uint32Array.from(I),1));return g}
 function molda(){
   Corpo.shape(body.alt,body.mus/100,body.pes/100);alturaM=body.alt/100;const s=Corpo.s;
   const g=geo(Corpo.split(Corpo.P),Corpo.split(Corpo.Nr),Corpo.tri,Corpo.uv);
   if(!mBody){mBody=new T.Mesh(g,pele);mPano=new T.Mesh(new T.BufferGeometry(),pano);mCos=new T.Mesh(new T.BufferGeometry(),cos);for(const m of[mBody,mPano,mCos]){m.castShadow=m.receiveShadow=true;sc.add(m)}mCos.castShadow=false;
     const c=el('canvas');c.width=c.height=256;const x=c.getContext('2d'),gr=x.createRadialGradient(128,128,6,128,128,126);gr.addColorStop(0,'rgba(0,0,0,.6)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(0,0,256,256);const f=new T.Mesh(new T.PlaneGeometry(1.1,.9),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false}));f.rotation.x=-Math.PI/2;f.position.y=-.004;sc.add(f);
-    const o=el('canvas');o.width=512;o.height=256;const y=o.getContext('2d');y.fillStyle='#e9e4df';y.fillRect(0,0,512,256);for(const[r,k]of[[27,'#2a1a12'],[24,'#5b3a24'],[12,'#0b0806']]){y.fillStyle=k;y.beginPath();y.ellipse(128,128,r,r,0,0,7);y.fill()}const ot=new T.CanvasTexture(o);ot.encoding=T.sRGBEncoding;
+    const o=el('canvas');o.width=512;o.height=256;const y=o.getContext('2d');y.fillStyle='#b9aca2';y.fillRect(0,0,512,256);for(const[r,k]of[[37,'#150c08'],[33,'#3a2114'],[15,'#050303']]){y.fillStyle=k;y.beginPath();y.ellipse(128,128,r,r,0,0,7);y.fill()}const ot=new T.CanvasTexture(o);ot.encoding=T.sRGBEncoding;
     olhos=Corpo.j.eye.map(e=>{const m=new T.Mesh(new T.SphereGeometry(1,32,20),new T.MeshStandardMaterial({map:ot,roughness:.18}));m.userData=e;sc.add(m);return m})}
   mBody.geometry.dispose();mBody.geometry=g;
-  olhos.forEach(m=>{const e=m.userData;m.position.set(e[0]*s,e[1]*s,e[2]*s);m.scale.setScalar(e[3]*s)});
+  olhos.forEach(m=>{const e=m.userData;const k=Avatar.on?Avatar.eye[m==olhos[0]?1:0]:[0,0,0];m.position.set((e[0]+k[0])*s,(e[1]+k[1])*s,(e[2]+k[2])*s);m.scale.setScalar(e[3]*s)});
+  for(const m of cab){sc.remove(m);m.geometry.dispose();m.material.dispose()}cab=Avatar.on?[Avatar.cachos(T,alturaM),Avatar.calota(T)]:[];if(cab.length)sc.add(...cab);
   const b=Corpo.bermuda(),bn=Corpo.normals(b.P,b.T);mPano.geometry.dispose();mPano.geometry=geo(b.P,bn,b.T);
   const P2=b.P.slice();for(let i=0;i<P2.length;i++)P2[i]+=bn[i]*.0018;mCos.geometry=geo(P2,bn,b.T);
   const pl=(n,c)=>new T.Plane(new T.Vector3(0,n,0),c);pano.clippingPlanes=[pl(-1,.582*alturaM),pl(1,-.425*alturaM)];pano.clipShadows=true;cos.clippingPlanes=[pl(-1,.584*alturaM),pl(1,-.565*alturaM)];
   key.target.position.set(0,alturaM/2,0);key.position.y=alturaM/2+2;tat.forEach(desenha);dirty=2}
-const frente=()=>go(new T.Vector3(0,alturaM*(cam.aspect<1?.74:.7),0),new T.Vector3(0,.04,1),cam.aspect<1?2.35:2.15);
+const frente=()=>go(new T.Vector3(0,alturaM*(cam.aspect<1?.79:.7),0),new T.Vector3(0,.04,1),cam.aspect<1?2.35:2.15);
 // ---------- tatuagens
 const tex={},vis=new Map();
 function textura(d){return tex[d.id]||(tex[d.id]=new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const t=new T.Texture(im);t.encoding=T.sRGBEncoding;t.anisotropy=R.capabilities.getMaxAnisotropy();t.needsUpdate=true;ok({t,r:im.naturalHeight/im.naturalWidth})};im.onerror=()=>{delete tex[d.id];no(Error('imagem'))};im.src=d.src}))}
@@ -95,7 +97,7 @@ function areas(){const G=Corpo.j.regs.map(()=>[0,0,0,0,0,0,0]),bx=G.map(()=>[9,9
   const L=Corpo.j.regs.map((n,i)=>({n,i})).filter(r=>!/Quadril|Cabeça/.test(r.n)).sort((a,b)=>a.n.localeCompare(b.n,'pt'));
   $('areas').replaceChildren(...el('div',{},el('button',{textContent:'Corpo inteiro',onclick:()=>{go(new T.Vector3(0,alturaM*.5,0),new T.Vector3(0,.05,1),cam.aspect<.8?4.6:3.7);$('area').textContent='Corpo inteiro'}}),el('button',{textContent:'Costas inteiras',onclick:()=>{go(new T.Vector3(0,alturaM*.7,0),new T.Vector3(0,.05,-1),2.1);$('area').textContent='Costas'}})).children,...L.map(r=>el('button',{textContent:r.n,onclick:()=>{const g=G[r.i],q=bx[r.i],t=new T.Vector3((q[0]+q[3])/2,(q[1]+q[4])/2,(q[2]+q[5])/2),d=new T.Vector3(g[3],g[4]*.3,g[5]);const lado=t.x>0?1:-1;if(/Antebra|Ombro|Mão/.test(r.n))d.set(lado*.7,.1,.7);if(/Pesco/.test(r.n)){d.set(.3,0,1);t.set(0,alturaM*.855,.02)}go(t,d,(/Mão|Pé|Pesco/.test(r.n)?.7:1)*(cam.aspect<.8?1.25:1));$('area').textContent=r.n}})))}
 // corpo
-const rc=()=>{$('alt').value=body.alt;$('mus').value=body.mus;$('pes').value=body.pes;$('oAlt').textContent=(body.alt/100).toFixed(2).replace('.',',')+' m';for(const[i,o]of[['mus','oMus'],['pes','oPes']])$(o).textContent=(body[i]>0?'+':'')+body[i];
+const rc=()=>{$('neu').hidden=!meuCorpo;$('neu').textContent=body.neutro?'Usar meu corpo':'Usar corpo neutro';$('pel').hidden=Avatar.on;$('semav').hidden=!!meuCorpo||Guarda.ligado;$('alt').value=body.alt;$('mus').value=body.mus;$('pes').value=body.pes;$('oAlt').textContent=(body.alt/100).toFixed(2).replace('.',',')+' m';for(const[i,o]of[['mus','oMus'],['pes','oPes']])$(o).textContent=(body[i]>0?'+':'')+body[i];
   $('sw').replaceChildren(...[...new Set([...TONS,body.tom])].map(c=>{const b=el('button',{className:c==body.tom?'on':'',onclick:()=>{body.tom=c;tom();rc();grava('config','corpo',body)}});b.style.background=c;b.setAttribute('aria-label','Tom '+c);return b}))};
 let bp=null;for(const i of['alt','mus','pes'])$(i).oninput=()=>{body[i]=+$(i).value;rc();if(!bp)bp=setTimeout(()=>{bp=null;if(ready){molda();areas()}},60);grava('config','corpo',body)};
 // ---------- preparar imagem
@@ -118,19 +120,25 @@ $('ok').onclick=async()=>{const o=tinta(),W=o.width,H=o.height,[cx,cy,cw,ch]=(cr
 let cf=0;$('deld').onclick=async()=>{if(!arm?.meu)return;if(Date.now()-cf>4000){cf=Date.now();$('deld').textContent='Toque de novo para excluir';return}const d=arm;for(const a of tat.filter(x=>x.d==d.id))grava('tattoos',a.id,null);tat=tat.filter(x=>x.d!=d.id);des=des.filter(x=>x!=d);hist=[];$('undo').disabled=true;arm=null;msg('');limpa();grava('designs',d.id,null);Guarda.imgPut(d.id,null);ui();dirty=2;};
 // ---------- início
 const recebe=(o)=>{des=[...PADRAO,...(o.des||[]).filter(d=>d&&d.id&&typeof d.src=='string'&&/^data:image\//.test(d.src))];const nt=Corpo.pt.length/3;tat=(o.tat||[]).filter(a=>a&&Number.isInteger(a.tri)&&a.tri>=0&&a.tri<nt&&Array.isArray(a.b));if(o.body&&o.body.alt)body={...body,...o.body}};
+let meuCorpo=null;
+async function veste(a){meuCorpo=a||null;if(a&&body.av!=a.j.v)body={...body,...a.j.body,av:a.j.v};if(!a||body.neutro){Avatar.tira();return false}Avatar.aplica(a.j);if(!peleA||peleA.userData!=a.sha){const t=await tl.loadAsync(a.pele);t.encoding=T.sRGBEncoding;t.anisotropy=R.capabilities.getMaxAnisotropy();t.userData=a.sha;peleA=t}return true}
+const troca=async a=>{await veste(a);rc();tom();molda();areas()};
+const avatar=async()=>{if(!Guarda.ligado)return rc();if(!meuCorpo)msg('Buscando seu corpo no repositório privado…');try{const a=await Guarda.avatarNovo();if(a){await troca(a);grava('config','corpo',body);frente();msg('Seu corpo está pronto.',2500)}else if(!meuCorpo)msg('')}catch(e){if(!meuCorpo)msg('Não consegui baixar seu corpo agora. Tento de novo na próxima abertura.',4000)}rc()};
 (async()=>{try{
-  const bt=tl.loadAsync('pele.jpg');await Corpo.load(n=>msg('Carregando o corpo… '+Math.round(n/1024)+' KB'));const t=await bt;t.encoding=T.sRGBEncoding;t.anisotropy=8;pele.map=t;
+  const bt=tl.loadAsync('pele.jpg');await Corpo.load(n=>msg('Carregando o corpo… '+Math.round(n/1024)+' KB'));const t=await bt;t.encoding=T.sRGBEncoding;t.anisotropy=8;peleN=t;
+  try{await veste(await Guarda.avatar())}catch(e){console.warn(e)}
   recebe(await Guarda.tudo());
   rc();tom();molda();areas();frente();if(alvo){cam.position.copy(alvo.p);ct.target.copy(alvo.t);alvo=null}ready=true;ui();msg(tat.length?'':'Escolha um desenho e toque no corpo.',5000);
 }catch(e){msg('Não consegui carregar o corpo 3D. Atualize a página.');console.error(e);return}
 $('foto').hidden=false;$('foto').onclick=()=>{R.render(sc,cam);const c=el('canvas');c.width=cv.width;c.height=cv.height;const x=c.getContext('2d'),g=x.createRadialGradient(c.width/2,c.height*.42,0,c.width/2,c.height*.42,Math.max(c.width,c.height)*.6);g.addColorStop(0,'#4b716b');g.addColorStop(1,'#1d3a37');x.fillStyle=g;x.fillRect(0,0,c.width,c.height);x.drawImage(cv,0,0);c.toBlob(b=>{const u=URL.createObjectURL(b),a=el('a',{href:u,download:'minha-tattoo.png'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9000)},'image/png')};
 // chegou alteração de outro aparelho: espera a pessoa soltar o dedo antes de redesenhar
 let mexe=0;addEventListener('pointerdown',()=>{mexe++},true);for(const t of['pointerup','pointercancel'])addEventListener(t,()=>{mexe=0},true);
-const novo=async()=>{while(mexe||$('dlg').open)await new Promise(r=>setTimeout(r,400));const o=await Guarda.tudo(),bd=JSON.stringify(body),ar=arm?.id;recebe(o);hist=[];$('undo').disabled=true;if(ar)arm=des.find(d=>d.id==ar)||null;if(!tat.some(x=>x.id==sel))sel=null;limpa();if(bd!=JSON.stringify(body)){rc();tom();molda();areas()}else tat.forEach(desenha);ui(true);dirty=2};
-Guarda.liga({msg,novo,st:t=>{$('sv').textContent=t}});
+const novo=async()=>{while(mexe||$('dlg').open)await new Promise(r=>setTimeout(r,400));const o=await Guarda.tudo(),bd=JSON.stringify(body),ar=arm?.id;recebe(o);hist=[];$('undo').disabled=true;if(ar)arm=des.find(d=>d.id==ar)||null;if(!tat.some(x=>x.id==sel))sel=null;limpa();if(bd!=JSON.stringify(body)){await veste(meuCorpo);rc();tom();molda();areas()}else tat.forEach(desenha);ui(true);dirty=2};
+Guarda.liga({msg,novo,av:avatar,st:t=>{$('sv').textContent=t}});
 })();
+$('neu').onclick=async()=>{body.neutro=!body.neutro;$('neu').disabled=true;await troca(meuCorpo);$('neu').disabled=false;grava('config','corpo',body)};
 $('con').onclick=()=>{$('gE').textContent='';$('gT').value='';if(Guarda.repo)$('gR').value=Guarda.repo;$('gOff').hidden=!Guarda.ligado;$('ghd').showModal()};
 $('ghf').onsubmit=async e=>{e.preventDefault();$('gGo').disabled=true;$('gE').textContent='Conferindo…';try{await Guarda.conecta($('gR').value,$('gT').value);$('gT').value='';$('ghd').close();msg('Conectado.',2500)}catch(x){$('gE').textContent=x.message}$('gGo').disabled=false};
-$('gX').onclick=()=>$('ghd').close();$('gOff').onclick=()=>{Guarda.desliga();$('ghd').close();msg('Desconectado. Tudo continua neste aparelho.',3000)};
+$('gX').onclick=()=>$('ghd').close();$('gOff').onclick=()=>{Guarda.desliga();troca(null);$('ghd').close();msg('Desconectado. Tudo continua neste aparelho.',3000)};
 }
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
