@@ -39,3 +39,7 @@ Em <https://danielsouza2382-source.github.io/painel/livros/> fica o app de livro
 Em <https://danielsouza2382-source.github.io/painel/trilha/> fica o app da trilha do curso (pasta `trilha/`). Aqui só está o currículo: as notas, as anotações e as aulas ficam no repositório privado de dados, em `trilha/trilha.json` e `trilha/aulas.json`, com o mesmo token do painel. No mesmo navegador do painel ele já entra conectado; também pode ser instalado na tela inicial.
 
 O botão “Atualizar com o PDF do histórico” lê o Histórico Escolar do idUFF no próprio aparelho, com a biblioteca pdf.js (Mozilla, licença Apache 2.0, arquivos `pdf.js` e `pdf.worker.js`). O PDF não é enviado nem guardado.
+
+## Provador de tattoos
+
+Em <https://danielsouza2382-source.github.io/painel/tattoo/> fica o provador de tatuagens em 3D (pasta `tattoo/`). As tatuagens, as medidas e os desenhos enviados ficam no repositório privado de dados, em `tattoo/dados.json` e `tattoo/desenhos/`, com o mesmo token do painel. No mesmo navegador do painel ele já entra conectado; também pode ser instalado na tela inicial. Os desenhos que já vêm no app são públicos, como o resto desta pasta. O corpo e a pele são do MakeHuman (CC0) e o 3D usa three.js (MIT).

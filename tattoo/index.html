@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Provador de tatuagens 3D</title>
+<meta name="description" content="Teste tatuagens em um corpo 3D."><meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d3a37"><meta name="apple-mobile-web-app-title" content="Tattoos">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{--st:#1d3a37;--pp:#fff;--ink:#14211f;--mu:#53625f;--ln:#d5dcda;--red:#b92d1c;--soft:#eef2f1}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--st);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;padding:0 14px;border:1px solid var(--ln);border-radius:6px;background:#fff;font-weight:600;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.4;cursor:default}
+button[aria-pressed=true],button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}
+:focus-visible{outline:3px solid #2f8f86;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#stage{position:relative;flex:1;min-height:0;background:radial-gradient(circle at 50% 42%,#4b716b,#1d3a37 72%);overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#top{position:absolute;left:16px;right:16px;top:12px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;pointer-events:none;color:#fff}
+#top>div:first-child{background:#17302ee0;padding:9px 12px;border-radius:6px}#top h1{font-size:22px;max-width:5.6em}#top p{margin:3px 0 0;font-size:14px;color:#dce8e5}
+#tools{display:flex;flex-direction:column;gap:8px;pointer-events:auto}
+#tools button{white-space:nowrap;background:#17302ee0;color:#fff;border-color:#5f827c;font-size:14px;padding:0 12px}
+#tools button.on{background:#fff;color:var(--ink)}
+#msg{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:#fff;padding:9px 14px;border-radius:6px;font-weight:600;font-size:15px;text-align:center;pointer-events:none}
+</style>
+<main id="app" style="display:contents"><section id="stage" aria-label="Corpo em 3D">
+<canvas id="cv"></canvas>
+<div id="top"><div><h1>Provador de tattoos</h1><p id="area">Arraste para girar</p></div>
+<div id="tools"><button id="undo" disabled>Desfazer</button><button id="ba">Sem tattoo</button><button id="foto" hidden>Salvar foto</button></div></div>
+<div id="msg" role="status">Carregando o corpo…</div></section>
+<style>
+#panel{background:var(--pp);height:min(43%,350px);display:flex;flex-direction:column}
+#tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--ln);flex:none}
+#tabs button{border:0;border-radius:0;border-bottom:3px solid transparent;padding:0 4px;font-size:15px;color:var(--mu)}
+#tabs button[aria-selected=true]{color:var(--ink);border-color:var(--red)}
+.tab{flex:1;overflow-y:auto;padding:14px 16px 20px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hint{color:var(--mu);font-size:14px;margin:10px 0 0}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:12px}
+#grid button{height:112px;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:13px;line-height:1.15;background:#fff}
+#grid button img{max-width:100%;height:72px;object-fit:contain}
+#grid button.on{background:#fff;color:var(--ink);outline:3px solid var(--red);outline-offset:-3px}
+label.s{display:grid;grid-template-columns:104px 1fr 62px;gap:10px;align-items:center;min-height:44px;font-weight:500}
+label.s output{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;accent-color:var(--red)}
+#placed{display:grid;gap:6px;margin-bottom:10px}
+#placed button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;width:100%}
+#placed span{font-weight:500;font-size:14px;opacity:.8;text-align:right}
+#sw{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}#sw button{width:44px;padding:0;border-radius:50%}#sw button.on{outline:3px solid var(--red);outline-offset:2px}
+h2{font-size:20px;margin:0 0 8px}h2:not(:first-child){margin-top:18px}
+@media(min-width:760px){body{flex-direction:row}#panel{width:clamp(320px,34vw,400px);height:100%}#top h1{font-size:32px}}
+@media(max-height:560px) and (min-width:560px){body{flex-direction:row}#panel{width:320px;height:100%}}
+</style>
+<section id="panel"><div id="tabs" role="tablist"></div>
+<div class="tab" id="t-des"><div class="row"><button class="pri" id="up">Enviar desenho</button><button id="sug">Ver sugestão pronta</button><button id="deld" hidden>Excluir desenho</button></div><input id="file" type="file" accept="image/*" hidden><p class="hint" id="dh">Escolha um desenho e toque no corpo onde quer a tatuagem.</p><div id="grid"></div></div>
+<div class="tab" id="t-aju" hidden><div id="placed"></div><p id="none">Nenhuma tatuagem no corpo ainda. Escolha um desenho e toque na pele.</p>
+<div id="ctl" hidden><label class="s">Tamanho<input id="size" type="range" min="2" max="60" step=".5"><output id="oSize"></output></label><label class="s">Girar<input id="rot" type="range" min="-180" max="180" step="1"><output id="oRot"></output></label><label class="s">Intensidade<input id="op" type="range" min="30" max="100"><output id="oOp"></output></label>
+<div class="row"><button id="flip">Espelhar</button><button id="dup">Duplicar</button><button id="see">Ver de frente</button><button id="del">Remover</button></div><p class="hint">Arraste a tatuagem no corpo para mudar de lugar.</p></div></div>
+<div class="tab" id="t-are" hidden><p class="hint" style="margin:0 0 10px">Toque em uma área para aproximar. Direito e esquerdo são os do seu corpo, não os do espelho.</p><div class="row" id="areas"></div></div>
+<div class="tab" id="t-cor" hidden><h2>Medidas</h2><label class="s">Altura<input id="alt" type="range" min="150" max="205"><output id="oAlt"></output></label><label class="s">Músculos<input id="mus" type="range" min="-100" max="100"><output id="oMus"></output></label><label class="s">Peso<input id="pes" type="range" min="-100" max="100"><output id="oPes"></output></label>
+<h2>Tom de pele</h2><div id="sw"></div><div class="row"><button id="tom">Pegar tom de uma foto</button></div><input id="file2" type="file" accept="image/*" hidden><p class="hint">Prefira uma foto com luz natural. Luz colorida muda o tom.</p><h2>Salvamento</h2><p class="hint" id="sv" style="margin-top:0"></p><div class="row" style="margin-top:10px"><button id="con">Conexão</button></div></div></section></main>
+<style>
+dialog{border:0;border-radius:10px;padding:18px;width:min(94vw,520px);max-height:94%;overflow:auto;color:var(--ink)}dialog::backdrop{background:#0b1a18cc}
+#pv{display:block;margin:0 auto 8px;max-width:100%;max-height:32vh;touch-action:none;border-radius:6px;background:#d2a888}
+dialog input[type=text],dialog input[type=password]{width:100%;height:44px;border:1px solid #8b9996;border-radius:6px;padding:0 10px}
+dialog .ck{display:flex;gap:10px;align-items:center;min-height:44px}dialog .ck input{width:22px;height:22px;accent-color:var(--red)}
+</style>
+<dialog id="dlg"><h2 id="dt">Preparar desenho</h2><canvas id="pv"></canvas><p class="hint" id="dn" style="margin:0 0 6px">Arraste sobre a imagem para recortar só a parte que interessa.</p>
+<div id="dc"><label class="s">Limpar fundo<input id="cl" type="range" min="0" max="70" value="12"><output id="oCl"></output></label><label class="s">Contraste<input id="ct" type="range" min="0" max="100" value="45"><output id="oCt"></output></label><label class="ck"><input id="col" type="checkbox">Manter as cores do desenho</label><label>Nome<input id="nm" type="text" maxlength="40"></label></div>
+<div class="row" style="margin-top:14px"><button class="pri" id="ok">Usar desenho</button><button id="all">Imagem inteira</button><button id="no">Cancelar</button></div></dialog>
+<dialog id="ghd" aria-labelledby="gH"><form id="ghf"><h2 id="gH">Conectar ao GitHub</h2><p class="hint" style="margin:0 0 10px">Use o mesmo repositório e o mesmo token do Meu painel. Seus dados ficam só no repositório privado.</p>
+<label>Repositório de dados<input id="gR" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" value="danielsouza2382-source/painel-dados"></label><label style="display:block;margin-top:10px">Token<input id="gT" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+<p class="hint" id="gE" role="alert" style="color:var(--red);font-weight:600"></p><div class="row" style="margin-top:12px"><button class="pri" id="gGo">Conectar</button><button type="button" id="gX">Fechar</button><button type="button" id="gOff">Desconectar</button></div></form></dialog>
+<script src="three.min.js"></script>
+<script src="OrbitControls.js"></script>
+<script src="corpo.js"></script>
+<script src="sync.js"></script>
+<script src="app.js"></script>
+</body></html>

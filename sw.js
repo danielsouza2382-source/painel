@@ -34,7 +34,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (u.origin !== location.origin) return;
-  if (u.pathname.includes('/cinemateca/') || u.pathname.includes('/livros/') || u.pathname.includes('/trilha/') || u.pathname.includes('/ecg/') || u.pathname.includes('/2027/')) return; // cinemateca, biblioteca, trilha, ECG e Meu 2027 têm o próprio service worker
+  if (u.pathname.includes('/cinemateca/') || u.pathname.includes('/livros/') || u.pathname.includes('/trilha/') || u.pathname.includes('/ecg/') || u.pathname.includes('/2027/') || u.pathname.includes('/tattoo/')) return; // cinemateca, biblioteca, trilha, ECG, Meu 2027 e tattoo têm o próprio service worker
   const key = req.mode === 'navigate' ? './index.html' : req;
   e.respondWith(new Promise(resolve => {
     let done = false;
