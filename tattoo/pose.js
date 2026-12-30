@@ -1,6 +1,6 @@
 // Esqueleto, poses e caminhada. Cada osso guarda a rotação global em relação ao corpo de braços abertos.
 const Pose={nome:'relaxado',
-async load(){const r=await fetch('pose.json?v=10');if(!r.ok)throw Error('pose '+r.status);const j=await r.json(),B=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));this.j=j;this.g=Object.fromEntries(j.nome.map((n,i)=>[n,i]));
+async load(){const r=await fetch('pose.json?v=11');if(!r.ok)throw Error('pose '+r.status);const j=await r.json(),B=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));this.j=j;this.g=Object.fromEntries(j.nome.map((n,i)=>[n,i]));
   // pesos da malha original -> malha subdividida
   const{n,m,ne,N,f,eA}=Corpo,K=j.nome.length,W=new Float32Array(N*K),I=B(j.i),w=B(j.w);for(let i=0;i<n;i++)for(let k=0;k<4;k++)W[i*K+I[i*4+k]]+=w[i*4+k];
   const mix=(o,L)=>{for(const q of L)for(let k=0;k<K;k++)W[o*K+k]+=W[q*K+k]/L.length};
@@ -13,16 +13,18 @@ async load(){const r=await fetch('pose.json?v=10');if(!r.ok)throw Error('pose '+
     const mx=(o,L)=>{for(const p of L)for(let c=0;c<3;c++)D[o*3+c]+=D[p*3+c]/L.length};for(let e=0;e<ne;e++)mx(n+e,[eA[e*2],eA[e*2+1]]);for(let q=0;q<m;q++)mx(n+ne+q,[f[q*4],f[q*4+1],f[q*4+2],f[q*4+3]]);return D});this.mi=[.12,0,0]},
 monta(T,sc){const j=this.j,s=Corpo.s,b=Corpo.b;this.J=j.j.map(([r,o])=>{const v=new T.Vector3();for(const i of r)v.add(new T.Vector3(b[i*3],b[i*3+1],b[i*3+2]));return v.divideScalar(r.length).add(new T.Vector3(...o).multiplyScalar(s))});
   if(!this.os){this.T=T;this.os=j.nome.map(()=>new T.Bone());j.pai.forEach((p,i)=>p<0?sc.add(this.os[i]):this.os[p].add(this.os[i]));this.sk=new T.Skeleton(this.os,this.os.map(()=>new T.Matrix4()));this.Q=this.os.map(()=>new T.Quaternion());this.de=this.os.map(()=>new T.Quaternion())}
-  j.pai.forEach((p,i)=>{this.os[i].position.copy(this.J[i]);if(p>=0)this.os[i].position.sub(this.J[p]);this.sk.boneInverses[i].makeTranslation(-this.J[i].x,-this.J[i].y,-this.J[i].z)});this.y0=this.J[0].y;this.aplica(0,1)},
+  j.pai.forEach((p,i)=>{this.os[i].position.copy(this.J[i]);if(p>=0)this.os[i].position.sub(this.J[p]);this.sk.boneInverses[i].makeTranslation(-this.J[i].x,-this.J[i].y,-this.J[i].z)});this.y0=this.J[0].y;this.luz();this.aplica(0,1)},
+// as expressões e o bíceps também mudam a luz: diferença das normais por vértice
+luz(){const N=Corpo.N,P=Corpo.P,s=Corpo.s,n0=Corpo.normals(P,Corpo.pt);this.mn=this.md.map(D=>{const Q=new Float32Array(N*3);for(let i=0;i<N*3;i++)Q[i]=P[i]+D[i]*s;const n=Corpo.normals(Q,Corpo.pt);for(let i=0;i<N*3;i++)n[i]-=n0[i];return n})},
 // atributos de osso para uma geometria cujos vértices são ids da malha
-liga(g,ids){const n=ids.length,a=new Uint8Array(n*4),w=new Float32Array(n*4);for(let i=0;i<n;i++)for(let k=0;k<4;k++){a[i*4+k]=this.si[ids[i]*4+k];w[i*4+k]=this.sw[ids[i]*4+k]}g.setAttribute('skinIndex',new this.T.BufferAttribute(a,4));g.setAttribute('skinWeight',new this.T.BufferAttribute(w,4));g.ids=ids;g.morphTargetsRelative=true;g.morphAttributes.position=this.md.map(D=>{const p=new Float32Array(n*3);for(let i=0;i<n;i++)for(let c=0;c<3;c++)p[i*3+c]=D[ids[i]*3+c]*Corpo.s;return new this.T.BufferAttribute(p,3)});return g},
+liga(g,ids){const n=ids.length,a=new Uint8Array(n*4),w=new Float32Array(n*4);for(let i=0;i<n;i++)for(let k=0;k<4;k++){a[i*4+k]=this.si[ids[i]*4+k];w[i*4+k]=this.sw[ids[i]*4+k]}g.setAttribute('skinIndex',new this.T.BufferAttribute(a,4));g.setAttribute('skinWeight',new this.T.BufferAttribute(w,4));g.ids=ids;g.morphTargetsRelative=true;g.morphAttributes.position=this.md.map(D=>{const p=new Float32Array(n*3);for(let i=0;i<n;i++)for(let c=0;c<3;c++)p[i*3+c]=D[ids[i]*3+c]*Corpo.s;return new this.T.BufferAttribute(p,3)});g.morphAttributes.normal=this.mn.map(D=>{const p=new Float32Array(n*3);for(let i=0;i<n;i++)for(let c=0;c<3;c++)p[i*3+c]=D[ids[i]*3+c];return new this.T.BufferAttribute(p,3)});return g},
 LISTA:[['relaxado','Relaxado'],['caminhar','Caminhar'],['aberto','Braços abertos'],['pronado','Antebraços pronados'],['supinado','Antebraços supinados'],['flex','Flexionando'],['cabeca','Mãos na cabeça'],['cintura','Mãos na cintura'],['modelo','Modelo'],['frente','Braço à frente'],['alto','Braço erguido']],
 // alvo: rotação global por osso
 alvo(nome,t){const T=this.T,g=this.g,J=this.J,V=(...a)=>new T.Vector3(...a),Q=this.Q,E=(x,y,z)=>new T.Quaternion().setFromEuler(new T.Euler(x,y,z,'YXZ')),I=new T.Quaternion();
   const P={cor:[0,0,0],lom:[0,0,0],tor:[0,0,0],cab:[0,0,0],L:{},R:{}},res=Math.sin(t*1.5)*.006;
   const baixo={a:[.22,-1,-.03],f:[.11,-1,.2],pr:.3},perna={c:[.085,-1,.02],p:[.05,-1,-.05],y:.12};
   for(const S of'LR')P[S]={...baixo,...perna};
-  if(nome=='flex')for(const S of'LR')Object.assign(P[S],{a:[1,.04,.16],f:[-.62,1,.1],palma:[-1,-.1,-.3],punho:1});
+  if(nome=='flex')for(const S of'LR')Object.assign(P[S],{a:[1,-.2,.2],f:[-.5,1,.1],palma:[-1,-.1,-.3],punho:1});
   if(nome=='pronado'||nome=='supinado')for(const S of'LR')Object.assign(P[S],{a:[.5,-1,.04],f:[.42,-1,.2],palma:[nome=='pronado'?.12:0,0,nome=='pronado'?-1:1]});
   if(nome=='cabeca')for(const S of'LR')Object.assign(P[S],{a:[.85,.62,.12],f:[-1,.4,-.55],pr:0});
   if(nome=='cintura')for(const S of'LR')Object.assign(P[S],{a:[.72,-.8,-.22],f:[-.5,-.78,.2],pr:0});
@@ -47,7 +49,7 @@ alvo(nome,t){const T=this.T,g=this.g,J=this.J,V=(...a)=>new T.Vector3(...a),Q=th
     Q[o('ante')].copy(L.palma?R(f,pr*.22):I).multiply(fa);Q[o('at')].copy(R(f,pr*.62)).multiply(fa);Q[o('mao')].copy(R(f,pr)).multiply(fa);
     const mq=Q[o('mao')],ex=V(...this.j.nos[S=='L'?0:1]).applyQuaternion(mq),d1=L.punho?1.4:.12,d2=L.punho?3.05:.3,d3=L.punho?3.95:.42;Q[o('dt')].copy(R(ex,d3)).multiply(mq);Q[o('ded')].copy(R(ex,d1)).multiply(mq);Q[o('dd')].copy(R(ex,d2)).multiply(mq);Q[o('pol')].copy(mq);if(L.punho){const h=J[o('ded')].clone().sub(J[o('mao')]).normalize(),e=V(...this.j.nos[S=='L'?0:1]),n=e.clone().cross(h),l=e.multiplyScalar(m),c=(a,b,d)=>l.clone().multiplyScalar(a).addScaledVector(h,b).addScaledVector(n,d).normalize();const pd=this.j.pd[S=='L'?0:1],qv=(a,b)=>new T.Quaternion().setFromUnitVectors(V(...a),b);Q[o('po2')].copy(mq).multiply(qv(pd[1],c(.93,.3,.05)));Q[o('pol')].multiply(qv(pd[0],c(.12,.88,.5)))}else Q[o('po2')].copy(mq)
     const rz=Q[g.raiz],cx=mira(o('coxa'),o('perna'),rz,D(L.c));Q[o('coxa')].copy(cx);Q[o('perna')].copy(mira(o('perna'),o('pe'),cx,D(L.p)));Q[o('pe')].copy(E(-(L.pe||0),(L.y-.2)*m,0));Q[o('dpe')].copy(E(Math.min(0,-(L.pe||0))*0,(L.y-.2)*m,0)).slerp(Q[o('pe')],(L.pe||0)<0?.25:1)}},
-aplica(t,k){const j=this.j,bi=this.nome=='flex'?1:0;if(k==0||this.bi0===undefined)this.bi0=this.mi[2];this.mi[2]=this.bi0+(bi-this.bi0)*k;this.alvo(this.nome,t);const q=new this.T.Quaternion();j.pai.forEach((p,i)=>{q.copy(this.Q[i]);if(p>=0)q.premultiply(this.Q[p].clone().invert());this.os[i].quaternion.copy(this.de[i]).slerp(q,k)});
+aplica(t,k){const j=this.j,bi=this.nome=='flex'?1:this.nome=='cabeca'?.35:0;if(k==0||this.bi0===undefined)this.bi0=this.mi[2];this.mi[2]=this.bi0+(bi-this.bi0)*k;this.alvo(this.nome,t);const q=new this.T.Quaternion();j.pai.forEach((p,i)=>{q.copy(this.Q[i]);if(p>=0)q.premultiply(this.Q[p].clone().invert());this.os[i].quaternion.copy(this.de[i]).slerp(q,k)});
   const r=this.os[0];r.position.y=this.y0;r.updateMatrixWorld(true);let lo=9;const v=new this.T.Vector3();for(const S of'LR'){const p=this.os[this.g['pe'+S]],d=this.os[this.g['dpe'+S]],a=this.J[this.g['pe'+S]].y,b=this.J[this.g['dpe'+S]].y;lo=Math.min(lo,v.set(0,-a,-.045).applyMatrix4(p.matrixWorld).y,v.set(0,-b,0).applyMatrix4(d.matrixWorld).y,v.set(0,-b,.05).applyMatrix4(d.matrixWorld).y)}
   r.position.y-=lo-(this.sola||0);r.updateMatrixWorld(true);this.velha=true},
 muda(n){this.bi0=this.mi[2];this.os.forEach((o,i)=>this.de[i].copy(o.quaternion));this.nome=n},
