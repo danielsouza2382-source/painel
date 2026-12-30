@@ -1,6 +1,6 @@
 // Esqueleto, poses e caminhada. Cada osso guarda a rotação global em relação ao corpo de braços abertos.
 const Pose={nome:'relaxado',
-async load(){const r=await fetch('pose.json');if(!r.ok)throw Error('pose '+r.status);const j=await r.json(),B=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));this.j=j;this.g=Object.fromEntries(j.nome.map((n,i)=>[n,i]));
+async load(){const r=await fetch('pose.json?v=8');if(!r.ok)throw Error('pose '+r.status);const j=await r.json(),B=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));this.j=j;this.g=Object.fromEntries(j.nome.map((n,i)=>[n,i]));
   // pesos da malha original -> malha subdividida
   const{n,m,ne,N,f,eA}=Corpo,K=j.nome.length,W=new Float32Array(N*K),I=B(j.i),w=B(j.w);for(let i=0;i<n;i++)for(let k=0;k<4;k++)W[i*K+I[i*4+k]]+=w[i*4+k];
   const mix=(o,L)=>{for(const q of L)for(let k=0;k<K;k++)W[o*K+k]+=W[q*K+k]/L.length};
@@ -20,7 +20,7 @@ alvo(nome,t){const T=this.T,g=this.g,J=this.J,V=(...a)=>new T.Vector3(...a),Q=th
   const P={cor:[0,0,0],lom:[0,0,0],tor:[0,0,0],cab:[0,0,0],L:{},R:{}},res=Math.sin(t*1.5)*.006;
   const baixo={a:[.22,-1,-.03],f:[.11,-1,.2],pr:.3},perna={c:[.085,-1,.02],p:[.05,-1,-.05],y:.12};
   for(const S of'LR')P[S]={...baixo,...perna};
-  if(nome=='flex')for(const S of'LR')Object.assign(P[S],{a:[1,.04,.16],f:[-.62,1,.1],palma:[-1,-.1,-.55],punho:1});
+  if(nome=='flex')for(const S of'LR')Object.assign(P[S],{a:[1,.04,.16],f:[-.62,1,.1],palma:[-1,-.1,-.3],punho:1});
   if(nome=='cabeca')for(const S of'LR')Object.assign(P[S],{a:[.85,.62,.12],f:[-1,.4,-.55],pr:0});
   if(nome=='cintura')for(const S of'LR')Object.assign(P[S],{a:[.72,-.8,-.22],f:[-.5,-.78,.2],pr:0});
   if(nome=='modelo'){Object.assign(P.L,{c:[.16,-1,.12],p:[.1,-1,-.12],y:.4});Object.assign(P.R,{a:[.72,-.8,-.22],f:[-.5,-.78,.2],pr:0});P.cor=[0,.08,-.035];P.tor=[0,-.12,.06];P.cab=[0,-.1,.02]}
@@ -42,7 +42,7 @@ alvo(nome,t){const T=this.T,g=this.g,J=this.J,V=(...a)=>new T.Vector3(...a),Q=th
     if(L.palma){const t=D(L.palma).applyQuaternion(tx);t.addScaledVector(f,-t.dot(f)).normalize();ph.addScaledVector(f,-ph.dot(f)).normalize();pr=Math.atan2(ph.clone().cross(t).dot(f),ph.dot(t));this.giro=pr}
     
     Q[o('ante')].copy(L.palma?R(f,pr*.22):I).multiply(fa);Q[o('at')].copy(R(f,pr*.62)).multiply(fa);Q[o('mao')].copy(R(f,pr)).multiply(fa);
-    const mq=Q[o('mao')],ex=V(...this.j.nos[S=='L'?0:1]).applyQuaternion(mq),d1=L.punho?1.4:.12,d2=L.punho?3.05:.3,d3=L.punho?3.95:.42;Q[o('dt')].copy(R(ex,d3)).multiply(mq);Q[o('ded')].copy(R(ex,d1)).multiply(mq);Q[o('dd')].copy(R(ex,d2)).multiply(mq);Q[o('pol')].copy(mq);if(L.punho){const h=J[o('ded')].clone().sub(J[o('mao')]).normalize(),e=V(...this.j.nos[S=='L'?0:1]),n=e.clone().cross(h),l=e.multiplyScalar(m),c=(a,b,d)=>l.clone().multiplyScalar(a).addScaledVector(h,b).addScaledVector(n,d).normalize();Q[o('pol')].multiply(new T.Quaternion().setFromUnitVectors(V(...this.j.pd[S=='L'?0:1]),c(.3,.86,.4)))}
+    const mq=Q[o('mao')],ex=V(...this.j.nos[S=='L'?0:1]).applyQuaternion(mq),d1=L.punho?1.4:.12,d2=L.punho?3.05:.3,d3=L.punho?3.95:.42;Q[o('dt')].copy(R(ex,d3)).multiply(mq);Q[o('ded')].copy(R(ex,d1)).multiply(mq);Q[o('dd')].copy(R(ex,d2)).multiply(mq);Q[o('pol')].copy(mq);if(L.punho){const h=J[o('ded')].clone().sub(J[o('mao')]).normalize(),e=V(...this.j.nos[S=='L'?0:1]),n=e.clone().cross(h),l=e.multiplyScalar(m),c=(a,b,d)=>l.clone().multiplyScalar(a).addScaledVector(h,b).addScaledVector(n,d).normalize();const pd=this.j.pd[S=='L'?0:1],qv=(a,b)=>new T.Quaternion().setFromUnitVectors(V(...a),b);Q[o('po2')].copy(mq).multiply(qv(pd[1],c(.93,.3,.05)));Q[o('pol')].multiply(qv(pd[0],c(.12,.88,.5)))}else Q[o('po2')].copy(mq)
     const rz=Q[g.raiz],cx=mira(o('coxa'),o('perna'),rz,D(L.c));Q[o('coxa')].copy(cx);Q[o('perna')].copy(mira(o('perna'),o('pe'),cx,D(L.p)));Q[o('pe')].copy(E(-(L.pe||0),(L.y-.2)*m,0));Q[o('dpe')].copy(E(Math.min(0,-(L.pe||0))*0,(L.y-.2)*m,0)).slerp(Q[o('pe')],(L.pe||0)<0?.25:1)}},
 aplica(t,k){const j=this.j,bi=this.nome=='flex'?1:0;if(k==0||this.bi0===undefined)this.bi0=this.mi[2];this.mi[2]=this.bi0+(bi-this.bi0)*k;this.alvo(this.nome,t);const q=new this.T.Quaternion();j.pai.forEach((p,i)=>{q.copy(this.Q[i]);if(p>=0)q.premultiply(this.Q[p].clone().invert());this.os[i].quaternion.copy(this.de[i]).slerp(q,k)});
   const r=this.os[0];r.position.y=this.y0;r.updateMatrixWorld(true);let lo=9;const v=new this.T.Vector3();for(const S of'LR'){const p=this.os[this.g['pe'+S]],d=this.os[this.g['dpe'+S]],a=this.J[this.g['pe'+S]].y,b=this.J[this.g['dpe'+S]].y;lo=Math.min(lo,v.set(0,-a,-.045).applyMatrix4(p.matrixWorld).y,v.set(0,-b,0).applyMatrix4(d.matrixWorld).y,v.set(0,-b,.05).applyMatrix4(d.matrixWorld).y)}

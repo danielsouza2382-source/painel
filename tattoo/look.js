@@ -3,7 +3,7 @@ const Look={
 CIMA:[['','Nada'],['regata','Regata'],['camiseta','Camiseta']],BAIXO:[['','Cueca'],['bermuda','Bermuda'],['calca','Calça']],PES:[['','Descalço'],['tenis','Tênis']],
 ACC:[['escuro','Óculos escuros'],['grau','Óculos de grau'],['corrente','Corrente'],['relogio','Relógio'],['brinco','Brincos']],
 CORES:[['#ece9e2','Branco'],['#1a1c20','Preto'],['#74797d','Cinza'],['#22304f','Azul-marinho'],['#4c668c','Jeans'],['#6a1f29','Vinho'],['#48573d','Verde-militar'],['#b49a74','Bege']],
-prep(T,H){this.T=T;this.H=H;const g=Pose.g,b=['L','R'].flatMap(S=>['braco','bt','ante','at','mao','ded','dd','dt','pol'].map(k=>g[k+S])),N=Corpo.N,A=this.arm=new Float32Array(N),B=new Set(b);for(let i=0;i<N;i++)for(let k=0;k<4;k++)if(B.has(Pose.si[i*4+k]))A[i]+=Pose.sw[i*4+k];this.cob=new Float32Array(N).fill(-1);const c=Corpo.j.regs.map(r=>/Cabe/.test(r));this.cab=Uint8Array.from(Corpo.reg,r=>c[r]?1:0)},
+prep(T,H){this.T=T;this.H=H;const g=Pose.g,b=['L','R'].flatMap(S=>['braco','bt','ante','at','mao','ded','dd','dt','pol','po2'].map(k=>g[k+S])),N=Corpo.N,A=this.arm=new Float32Array(N),B=new Set(b);for(let i=0;i<N;i++)for(let k=0;k<4;k++)if(B.has(Pose.si[i*4+k]))A[i]+=Pose.sw[i*4+k];this.cob=new Float32Array(N).fill(-1);const c=Corpo.j.regs.map(r=>/Cabe/.test(r));this.cab=Uint8Array.from(Corpo.reg,r=>c[r]?1:0)},
 // distância até a borda da peça (positivo = tecido)
 campo(k){const T=this.T,H=this.H,P=Corpo.P,N=Corpo.N,J=Pose.J,g=Pose.g,f=new Float32Array(N),A=this.arm,p=new T.Vector3(),cima=k=='camiseta'||k=='regata',nz=J[g.pesc].z+.012,
   gola=k=='regata'?[new T.Vector3(0,.868*H,nz+.012),.112]:[new T.Vector3(0,.864*H,nz),.083],bra=['L','R'].map(S=>{const o=J[g['braco'+S]],u=J[g['ante'+S]].clone().sub(o),L=u.length();return{o,u:u.normalize(),L}});

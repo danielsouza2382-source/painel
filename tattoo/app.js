@@ -239,6 +239,12 @@ let mexe=0;addEventListener('pointerdown',()=>{mexe++},true);cv.addEventListener
 const novo=async()=>{while(mexe||$('dlg').open||$('txd').open)await new Promise(r=>setTimeout(r,400));const o=await Guarda.tudo(),bd=JSON.stringify(body),ar=arm?.id;recebe(o);hist=[];$('undo').disabled=true;if(ar)arm=des.find(d=>d.id==ar)||null;if(!tat.some(x=>x.id==sel))sel=null;limpa();if(bd!=JSON.stringify(body)){await veste(meuCorpo);rc();tom();molda();areas()}else tat.forEach(desenha);ui(true);dirty=2};
 Guarda.liga({msg,novo,av:avatar,st:t=>{$('sv').textContent=t}});
 })();
+// versão nova publicada: troca sozinho se nada estiver sendo editado, senão oferece o botão
+const VS=(/app\.js\?v=(\d+)/.exec(document.documentElement.innerHTML)||[])[1];$('vs').textContent='Versão '+VS+' do app';
+let vt=0;const confere=async()=>{if(document.hidden||Date.now()-vt<60000)return;vt=Date.now();try{const h=await(await fetch('index.html?t='+Date.now(),{cache:'no-store'})).text(),n=(/app\.js\?v=(\d+)/.exec(h)||[])[1];if(!n||+n<=+VS)return;
+  const vai=()=>{try{sessionStorage['tattoo-vs']=n}catch{}location.reload()};let ja;try{ja=sessionStorage['tattoo-vs']==n}catch{}
+  if(ready&&!ja&&!sel&&!arm&&!swap&&!aberta&&!$('dlg').open&&!$('txd').open&&!$('ghd').open)return vai();msg('Tem uma versão nova do app.');$('msg').classList.add('b');$('msg').append(el('button',{textContent:'Atualizar',onclick:vai}))}catch{}};
+setTimeout(confere,2500);document.addEventListener('visibilitychange',confere);setInterval(confere,300000);
 $('neu').onclick=async()=>{body.neutro=!body.neutro;$('neu').disabled=true;await troca(meuCorpo);$('neu').disabled=false;grava('config','corpo',body)};
 $('con').onclick=()=>{$('gE').textContent='';$('gT').value='';if(Guarda.repo)$('gR').value=Guarda.repo;$('gOff').hidden=!Guarda.ligado;$('ghd').showModal()};
 $('ghf').onsubmit=async e=>{e.preventDefault();$('gGo').disabled=true;$('gE').textContent='Conferindo…';try{await Guarda.conecta($('gR').value,$('gT').value);$('gT').value='';$('ghd').close();msg('Conectado.',2500)}catch(x){$('gE').textContent=x.message}$('gGo').disabled=false};

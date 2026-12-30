@@ -1,5 +1,5 @@
 // Deixa o Provador de tattoos abrir sem internet. Os dados (API do GitHub) nunca passam por aqui.
-const CACHE = 'tattoo-v7';
+const CACHE = 'tattoo-v8';
 const FONTS = 'tattoo-fontes-v1';
 const ASSETS = ['./', './OrbitControls.js', './app.js', './avatar.js', './corpo.js', './corpo.json', './index.html', './pele.jpg', './sync.js', './pose.js', './look.js', './pose.json', './t-and1.png', './t-and2.png', './t-anjo.png', './t-borb.png', './t-icaro.png', './t-n1969.png', './t-ramo.png', './t-sil.png', './t-sol.png', './three.min.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png'];
 self.addEventListener('install', e => {
@@ -25,8 +25,8 @@ self.addEventListener('fetch', e => {
     let done = false;
     const cached = () => caches.open(CACHE).then(c => c.match(key, { ignoreSearch: true }));
     const fallback = () => cached().then(r => { if (!done && r) { done = true; resolve(r); } return r; });
-    const timer = setTimeout(fallback, 3000);
-    fetch(req).then(r => {
+    const timer = setTimeout(fallback, 7000);
+    fetch(req.url, { cache: 'no-cache' }).then(r => {
       clearTimeout(timer);
       if (r && r.ok) { const cp = r.clone(); caches.open(CACHE).then(c => c.put(key, cp)); }
       if (!done) { done = true; resolve(r); }
