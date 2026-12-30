@@ -1,14 +1,16 @@
 // Esqueleto, poses e caminhada. Cada osso guarda a rotação global em relação ao corpo de braços abertos.
 const Pose={nome:'relaxado',
-async load(){const r=await fetch('pose.json?v=8');if(!r.ok)throw Error('pose '+r.status);const j=await r.json(),B=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));this.j=j;this.g=Object.fromEntries(j.nome.map((n,i)=>[n,i]));
+async load(){const r=await fetch('pose.json?v=10');if(!r.ok)throw Error('pose '+r.status);const j=await r.json(),B=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));this.j=j;this.g=Object.fromEntries(j.nome.map((n,i)=>[n,i]));
   // pesos da malha original -> malha subdividida
   const{n,m,ne,N,f,eA}=Corpo,K=j.nome.length,W=new Float32Array(N*K),I=B(j.i),w=B(j.w);for(let i=0;i<n;i++)for(let k=0;k<4;k++)W[i*K+I[i*4+k]]+=w[i*4+k];
   const mix=(o,L)=>{for(const q of L)for(let k=0;k<K;k++)W[o*K+k]+=W[q*K+k]/L.length};
   for(let e=0;e<ne;e++)mix(n+e,[eA[e*2],eA[e*2+1]]);for(let q=0;q<m;q++)mix(n+ne+q,[f[q*4],f[q*4+1],f[q*4+2],f[q*4+3]]);
   this.si=new Uint8Array(N*4);this.sw=new Float32Array(N*4);for(let i=0;i<N;i++){let s=0;for(let c=0;c<4;c++){let b=0,v=-1;for(let k=0;k<K;k++)if(W[i*K+k]>v){v=W[i*K+k];b=k}this.si[i*4+c]=b;this.sw[i*4+c]=Math.max(0,v);s+=Math.max(0,v);W[i*K+b]=-1}for(let c=0;c<4;c++)this.sw[i*4+c]/=s}
+  // quanto cada ponto pertence ao braço (recorte das roupas)
+  const br=B(j.br);this.br=new Float32Array(N);for(let i=0;i<n;i++)this.br[i]=br[i]/255;for(let e=0;e<ne;e++)this.br[n+e]=(this.br[eA[e*2]]+this.br[eA[e*2+1]])/2;for(let q=0;q<m;q++)this.br[n+ne+q]=(this.br[f[q*4]]+this.br[f[q*4+1]]+this.br[f[q*4+2]]+this.br[f[q*4+3]])/4;
   // expressões: piscar, meio sorriso e bíceps contraído (diferenças por vértice, na unidade da malha)
   this.md=j.mf.map(([q,a,b])=>{const I=new Uint16Array(B(a).buffer),V=new Int16Array(B(b).buffer),D=new Float32Array(N*3);for(let k=0;k<I.length;k++)for(let c=0;c<3;c++)D[I[k]*3+c]=V[k*3+c]/q;
-    const mx=(o,L)=>{for(const p of L)for(let c=0;c<3;c++)D[o*3+c]+=D[p*3+c]/L.length};for(let e=0;e<ne;e++)mx(n+e,[eA[e*2],eA[e*2+1]]);for(let q=0;q<m;q++)mx(n+ne+q,[f[q*4],f[q*4+1],f[q*4+2],f[q*4+3]]);return D});this.mi=[.12,.22,0]},
+    const mx=(o,L)=>{for(const p of L)for(let c=0;c<3;c++)D[o*3+c]+=D[p*3+c]/L.length};for(let e=0;e<ne;e++)mx(n+e,[eA[e*2],eA[e*2+1]]);for(let q=0;q<m;q++)mx(n+ne+q,[f[q*4],f[q*4+1],f[q*4+2],f[q*4+3]]);return D});this.mi=[.12,0,0]},
 monta(T,sc){const j=this.j,s=Corpo.s,b=Corpo.b;this.J=j.j.map(([r,o])=>{const v=new T.Vector3();for(const i of r)v.add(new T.Vector3(b[i*3],b[i*3+1],b[i*3+2]));return v.divideScalar(r.length).add(new T.Vector3(...o).multiplyScalar(s))});
   if(!this.os){this.T=T;this.os=j.nome.map(()=>new T.Bone());j.pai.forEach((p,i)=>p<0?sc.add(this.os[i]):this.os[p].add(this.os[i]));this.sk=new T.Skeleton(this.os,this.os.map(()=>new T.Matrix4()));this.Q=this.os.map(()=>new T.Quaternion());this.de=this.os.map(()=>new T.Quaternion())}
   j.pai.forEach((p,i)=>{this.os[i].position.copy(this.J[i]);if(p>=0)this.os[i].position.sub(this.J[p]);this.sk.boneInverses[i].makeTranslation(-this.J[i].x,-this.J[i].y,-this.J[i].z)});this.y0=this.J[0].y;this.aplica(0,1)},
@@ -38,7 +40,7 @@ alvo(nome,t){const T=this.T,g=this.g,J=this.J,V=(...a)=>new T.Vector3(...a),Q=th
     // o cotovelo só dobra para um lado: gira o braço no ombro até a dobra apontar para onde o antebraço vai
     const u0=J[o('ante')].clone().sub(J[o('braco')]).normalize(),c0=J[o('mao')].clone().sub(J[o('ante')]);c0.addScaledVector(u0,-c0.dot(u0)).normalize().applyQuaternion(up);
     const c=f.clone().addScaledVector(dir,-f.dot(dir)),k=Math.min(1,Math.max(0,(c.length()-.1)/.3));c.normalize();const gi=Math.atan2(c0.clone().cross(c).dot(dir),c0.dot(c))*k;
-    Q[o('braco')].copy(R(dir,gi*.45)).multiply(up);Q[o('bt')].copy(R(dir,gi)).multiply(up);const fa=mira(o('ante'),o('mao'),Q[o('bt')],f),ph=V(...this.j.nos[S=='L'?0:1]).cross(J[o('ded')].clone().sub(J[o('mao')]).normalize()).applyQuaternion(fa);let pr=(L.pr||0)*m;
+    Q[o('braco')].copy(R(dir,gi*.45)).multiply(up);Q[o('om')].copy(Q[o('clav')]).slerp(up,.5);Q[o('bt')].copy(R(dir,gi)).multiply(up);const fa=mira(o('ante'),o('mao'),Q[o('bt')],f),ph=V(...this.j.nos[S=='L'?0:1]).cross(J[o('ded')].clone().sub(J[o('mao')]).normalize()).applyQuaternion(fa);let pr=(L.pr||0)*m;
     // palma: gira o antebraço (pronação e supinação) até a palma olhar para o lado pedido
     if(L.palma){const t=D(L.palma).applyQuaternion(tx);t.addScaledVector(f,-t.dot(f)).normalize();ph.addScaledVector(f,-ph.dot(f)).normalize();pr=Math.atan2(ph.clone().cross(t).dot(f),ph.dot(t));this.giro=pr}
     
