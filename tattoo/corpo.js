@@ -61,7 +61,7 @@ cueca(){
   return{P:S,T:Uint32Array.from(T),H};
 },
 // o ponto (no corpo de braços abertos) está debaixo da cueca? mesma conta do shader em app.js
-cobre(x,y,z){const H=this.H,s=(v,a,b)=>{v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)};x=Math.abs(x)/H;y/=H;z/=H;const k=s(z,-.02,.02),top=.583-.011*k,u=Math.min(1,Math.max(0,(x-.012)/.08)),lo=this.yc+.003,h=.553;return y<top&&y>lo+(h-lo)*((1-k)*Math.pow(u,2.1)+k*Math.pow(u,.85))},
+cobre(x,y,z){const H=this.H,s=(v,a,b)=>{v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)};x=Math.abs(x)/H;y/=H;z/=H;const k=s(z,-.02,.02),top=.583-.011*k,u=Math.min(1,Math.max(0,(x-.012)/.08)),l0=this.yc+.003,h=.553,lo=l0-.0075*(1-s(x,.014,.027));return y<top&&y>lo+(h-l0)*((1-k)*Math.pow(u,2.1)+k*Math.pow(u,.85))},
 // Mapa exponencial: caminha pela pele a partir do ponto e devolve o desenho embrulhado
 wrap(tr,bu,bv,w,h,rot,flip){
   const{P,Nr,pt,N,ni,nb}=this,[i0,i1,i2]=[pt[tr*3],pt[tr*3+1],pt[tr*3+2]],bw=1-bu-bv,L=A=>[0,1,2].map(c=>A[i0*3+c]*bw+A[i1*3+c]*bu+A[i2*3+c]*bv);
