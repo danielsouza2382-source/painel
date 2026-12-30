@@ -3,7 +3,7 @@
 const Avatar={
  aplica(j){const B=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer)};
   const d=B(j.d,Int16Array),q=Corpo.j.q;Corpo.base0=Corpo.base0||Corpo.base;const n=new Float32Array(Corpo.base0);if(d.length!=n.length)throw Error('avatar');for(let i=0;i<n.length;i++)n[i]+=d[i]/j.q*q;Corpo.base=n;
-  this.eye=j.eye;this.hair=B(j.hair,Float32Array);this.cap=B(j.cap,Uint32Array);this.on=true},
+  this.eye=j.eye;this.hair=B(j.hair,Float32Array);this.cap=B(j.cap,Uint32Array);this.capv=j.capv?B(j.capv,Int8Array):null;this.on=true},
  tira(){if(Corpo.base0)Corpo.base=Corpo.base0;this.on=false},
  // fios pintados numa faixa; cada cacho é uma fita enrolada com essa textura
  fios(T){if(this.tx)return this.tx;const c=document.createElement('canvas');c.width=128;c.height=512;const x=c.getContext('2d');let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;x.lineCap='round';
@@ -40,5 +40,9 @@ const Avatar={
   const o1=(NS+1)*(NT+1);for(const L of[0,1])for(let i=0;i<NS;i++)for(let j=0;j<NT;j++){const q=L*o1+i*(NT+1)+j,w=q+NT+1;L?ix.push(q,q+1,w,w,q+1,w+1):ix.push(q,w,q+1,w,w+1,q+1)}for(let i=0;i<NS;i++){const q=i*(NT+1)+NT,w=q+NT+1;ix.push(q,w,q+o1,w,w+o1,q+o1)}faz(pos,null,ix,ml);
   const bt=new T.Mesh(new T.SphereGeometry(.0075*k,16,10),ml);bt.scale.y=.5;bt.position.set(0,top+.001,cz);g.add(bt);g.aba=aba;return g},
  calota(T){const P=Corpo.P,N=Corpo.Nr,pt=Corpo.pt,id=new Map(),pos=[],nor=[],ix=[];for(const t of this.cap)for(let k=0;k<3;k++){const v=pt[t*3+k];let i=id.get(v);if(i===undefined){i=id.size;id.set(v,i);const h=.004+.002*Math.sin(v*12.9);for(let c=0;c<3;c++){pos.push(P[v*3+c]+N[v*3+c]*h);nor.push(N[v*3+c])}}ix.push(i)}
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(nor,3));g.setIndex(ix);const m=new T.Mesh(g,new T.MeshStandardMaterial({color:new T.Color(.012,.009,.007),roughness:1,envMapIntensity:.2}));m.receiveShadow=true;m.frustumCulled=false;return m}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(nor,3));g.setIndex(ix);const mt=new T.MeshStandardMaterial({color:new T.Color(.012,.009,.007),roughness:1,envMapIntensity:.2}),m=new T.Mesh(g,mt);
+  // a borda do corte termina em fios finos, e não no recorte dos triângulos
+  if(this.capv&&this.capv.length==id.size){g.setAttribute('borda',new T.BufferAttribute(Float32Array.from(this.capv,v=>v/8),1));mt.onBeforeCompile=h=>{h.vertexShader='attribute float borda;varying float vB;varying vec3 vO;\n'+h.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvB=borda;vO=position;');
+    h.fragmentShader='varying float vB;varying vec3 vO;\nfloat rz(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\n'+h.fragmentShader.replace('#include <map_fragment>','float ga=atan(vO.x,vO.z-.03)*170.+vO.y*260.;float fi=mix(rz(vec2(floor(ga),floor(vO.y*130.))),rz(vec2(floor(ga*2.3+7.),floor(vO.y*170.+3.))),.5);if(vB<mix(-.3,6.5,fi))discard;')};mt.customProgramCacheKey=()=>'calota'}
+  m.receiveShadow=true;m.frustumCulled=false;return m}
 };
