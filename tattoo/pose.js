@@ -14,13 +14,14 @@ monta(T,sc){const j=this.j,s=Corpo.s,b=Corpo.b;this.J=j.j.map(([r,o])=>{const v=
   j.pai.forEach((p,i)=>{this.os[i].position.copy(this.J[i]);if(p>=0)this.os[i].position.sub(this.J[p]);this.sk.boneInverses[i].makeTranslation(-this.J[i].x,-this.J[i].y,-this.J[i].z)});this.y0=this.J[0].y;this.aplica(0,1)},
 // atributos de osso para uma geometria cujos vértices são ids da malha
 liga(g,ids){const n=ids.length,a=new Uint8Array(n*4),w=new Float32Array(n*4);for(let i=0;i<n;i++)for(let k=0;k<4;k++){a[i*4+k]=this.si[ids[i]*4+k];w[i*4+k]=this.sw[ids[i]*4+k]}g.setAttribute('skinIndex',new this.T.BufferAttribute(a,4));g.setAttribute('skinWeight',new this.T.BufferAttribute(w,4));g.ids=ids;g.morphTargetsRelative=true;g.morphAttributes.position=this.md.map(D=>{const p=new Float32Array(n*3);for(let i=0;i<n;i++)for(let c=0;c<3;c++)p[i*3+c]=D[ids[i]*3+c]*Corpo.s;return new this.T.BufferAttribute(p,3)});return g},
-LISTA:[['relaxado','Relaxado'],['caminhar','Caminhar'],['aberto','Braços abertos'],['flex','Flexionando'],['cabeca','Mãos na cabeça'],['cintura','Mãos na cintura'],['modelo','Modelo'],['frente','Braço à frente'],['alto','Braço erguido']],
+LISTA:[['relaxado','Relaxado'],['caminhar','Caminhar'],['aberto','Braços abertos'],['pronado','Antebraços pronados'],['supinado','Antebraços supinados'],['flex','Flexionando'],['cabeca','Mãos na cabeça'],['cintura','Mãos na cintura'],['modelo','Modelo'],['frente','Braço à frente'],['alto','Braço erguido']],
 // alvo: rotação global por osso
 alvo(nome,t){const T=this.T,g=this.g,J=this.J,V=(...a)=>new T.Vector3(...a),Q=this.Q,E=(x,y,z)=>new T.Quaternion().setFromEuler(new T.Euler(x,y,z,'YXZ')),I=new T.Quaternion();
   const P={cor:[0,0,0],lom:[0,0,0],tor:[0,0,0],cab:[0,0,0],L:{},R:{}},res=Math.sin(t*1.5)*.006;
   const baixo={a:[.22,-1,-.03],f:[.11,-1,.2],pr:.3},perna={c:[.085,-1,.02],p:[.05,-1,-.05],y:.12};
   for(const S of'LR')P[S]={...baixo,...perna};
   if(nome=='flex')for(const S of'LR')Object.assign(P[S],{a:[1,.04,.16],f:[-.62,1,.1],palma:[-1,-.1,-.3],punho:1});
+  if(nome=='pronado'||nome=='supinado')for(const S of'LR')Object.assign(P[S],{a:[.5,-1,.04],f:[.42,-1,.2],palma:[nome=='pronado'?.12:0,0,nome=='pronado'?-1:1]});
   if(nome=='cabeca')for(const S of'LR')Object.assign(P[S],{a:[.85,.62,.12],f:[-1,.4,-.55],pr:0});
   if(nome=='cintura')for(const S of'LR')Object.assign(P[S],{a:[.72,-.8,-.22],f:[-.5,-.78,.2],pr:0});
   if(nome=='modelo'){Object.assign(P.L,{c:[.16,-1,.12],p:[.1,-1,-.12],y:.4});Object.assign(P.R,{a:[.72,-.8,-.22],f:[-.5,-.78,.2],pr:0});P.cor=[0,.08,-.035];P.tor=[0,-.12,.06];P.cab=[0,-.1,.02]}
