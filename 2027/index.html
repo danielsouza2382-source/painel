@@ -189,10 +189,11 @@ const copyP=key=>navigator.clipboard.writeText('Hoje é '+today()+'. Responda em
 
 /* metas */
 const AREAS=['Dinheiro','Saúde','Estudos','Trabalho','Pessoal'];
+const kind=g=>g.kind||(g.unit==='R$'?'din':'num'),KIND={uma:'Concluir uma vez',num:'Contar ao longo do ano',din:'Dinheiro (R$)'};
 const amt=(g,v)=>g.unit==='R$'?brl(v):num(v)+' '+(Math.abs(v)===1?g.unit.replace(/s$/,''):g.unit);
 const got=g=>all('gp').filter(p=>p.g===g.id).reduce((a,p)=>a+p.v,0);
 const frac=()=>{const a=new Date(Y,0,1),b=new Date(Y+1,0,1);return Math.min(1,Math.max(0,(new Date()-a)/(b-a)))};
-const PRE=[{name:'Guardar dinheiro',area:'Dinheiro',target:12000,unit:'R$',step:100},{name:'Treinar 3x por semana',area:'Saúde',target:156,unit:'treinos',step:1},{name:'Estudar inglês',area:'Estudos',target:100,unit:'horas',step:1},{name:'Ler 12 livros',area:'Pessoal',target:12,unit:'livros',step:1}];
+const PRE=[{name:'Tirar a carteira de motorista',area:'Pessoal',kind:'uma'},{name:'Guardar dinheiro',area:'Dinheiro',target:12000,unit:'R$',step:100},{name:'Treinar 3x por semana',area:'Saúde',target:156,unit:'treinos',step:1},{name:'Estudar inglês',area:'Estudos',target:100,unit:'horas',step:1},{name:'Ler 12 livros',area:'Pessoal',target:12,unit:'livros',step:1}];
 const advice={};
 function drawGoals(){
   const gs=all('goal').sort((a,b)=>a.at-b.at),f=frac(),avg=gs.length?gs.reduce((a,g)=>a+Math.min(1,got(g)/g.target),0)/gs.length:0;
@@ -200,7 +201,10 @@ function drawGoals(){
   const mx=Math.max(1,...m),days=Math.ceil((new Date(Y,0,1)-new Date())/864e5);
   if(tab==='metas')$('hero').innerHTML=`<div class="big">${Math.round(avg*100)}%</div><p class="mut">${days>0?`${days===1?'Falta 1 dia':`Faltam ${days} dias`} para ${Y} começar`:`${Math.round(f*100)}% do ano já passou`}</p>
    <div class="mon" role="img" aria-label="Avanços registrados por mês">${m.map((n,i)=>`<div class="${n?'on':''}"><b style="height:${n?Math.max(12,n/mx*66):6}px"></b>${'JFMAMJJASOND'[i]}</div>`).join('')}</div>`;
-  $('goals').innerHTML=gs.map(g=>{const v=got(g),p=v/g.target,gap=g.target*f-v;
+  $('goals').innerHTML=gs.map(g=>{if(kind(g)==='uma'){const ok=got(g)>=1,late=!ok&&g.due&&g.due<iso();
+    return `<div class="card"><div class="task" style="border:0;padding:0"><input type="checkbox" class="chk" data-gdone="${g.id}" aria-label="Concluir ${h(g.name)}" ${ok?'checked':''}><div><h3 class="${ok?'done':''}">${h(g.name)}</h3><p class="mut">${h(g.area)}${g.due?` · até ${dm(g.due)}/${g.due.slice(0,4)}`:''}</p></div></div>
+    ${ok?'<p><b>Meta concluída</b></p>':late?'<p class="bad">O prazo passou. Conclua ou mude a data.</p>':''}<div class="row"><button class="tx" data-edit="${g.id}">Editar</button></div></div>`}
+   const v=got(g),p=v/g.target,gap=g.target*f-v;
    return `<div class="card"><div class="row sp"><h3 style="flex:1">${h(g.name)}</h3><b style="font-size:22px">${Math.round(p*100)}%</b></div>
    <div class="bar"><i style="width:${Math.min(100,Math.max(0,p*100))}%"></i></div>
    <p class="mut">${h(amt(g,v))} de ${h(amt(g,g.target))} · ${h(g.area)}</p>
@@ -306,27 +310,31 @@ function drawSubs(){
 
 /* formulário */
 const F={
- goal:['meta',[['name','Meta'],['area','Área',AREAS],['target','Total no ano','n'],['unit','Unidade (R$, treinos, horas…)'],['step','Quanto cada toque soma','n']],()=>({area:'Dinheiro',unit:'R$',step:1})],
+ goal:['meta',[['name','Meta'],['kind','Como acompanhar',KIND],['area','Área',AREAS],['due','Prazo','date','opt','uma'],['unit','O que você vai contar? (treinos, livros, horas…)','','','num'],['target','Total no ano','n','','num din'],['step','Quanto cada toque soma','n','','num din']],()=>({area:'Pessoal',kind:'uma'})],
  gp:['avanço',[['v','Quanto avançou (use - para corrigir)','n'],['d','Dia','date']],()=>({d:iso()})],
  log:['registro',[['name','Atividade'],['d','Dia','date'],['min','Minutos','n']],()=>({d:iso()})],
  win:['conquista',[['type','Tipo',T],['t','O que aconteceu','area'],['from','Quem viu ou elogiou','','opt'],['d','Dia','date'],['shown','Já mostrei para alguém','bool']],()=>({type:'entrega',d:iso()})],
  sub:['assinatura',[['name','Nome'],['v','Valor','n'],['cycle','Cobrança',{mensal:'Mensal',anual:'Anual'}],['day','Dia da cobrança','n','opt']],()=>({cycle:'mensal',st:'manter'})]};
 let cur=null;
 function openD(k,id,pre){
-  const [n,fs,def]=F[k],v={...def(),...(id?D[id]:{}),...pre};cur={k,id,pre:pre||{}};
+  const [n,fs,def]=F[k],v={...def(),...(id?D[id]:{}),...pre};cur={k,id,pre:pre||{}};if(k==='goal'){v.kind=id?kind(D[id]):pre?kind(pre):'uma';if(v.kind==='uma')v.target=v.unit='';v.step||=''}
   $('dlgT').textContent=(id?'Editar ':k==='gp'||k==='log'?'Novo ':'Nova ')+n;$('del').hidden=!id;$('dlgE').hidden=true;
   $('fields').innerHTML=fs.map(([f,l,t,o])=>{const x=v[f]??'',a=`id="f-${f}"`;
    if(t==='bool')return `<label class="c"><input type="checkbox" class="chk" ${a} ${x?'checked':''}>${l}</label>`;
    if(t==='area')return `<label>${l}<textarea rows="3" ${a}>${h(x)}</textarea></label>`;
    if(t&&typeof t==='object')return `<label>${l}<select ${a}>${(Array.isArray(t)?t.map(y=>[y,y]):Object.entries(t)).map(([y,z])=>`<option value="${y}" ${y===x?'selected':''}>${z}</option>`).join('')}</select></label>`;
    return `<label>${l}${o?' (opcional)':''}<input ${a} ${t==='date'?'type="date"':t==='n'?'inputmode="'+(k==='gp'?'text':'decimal')+'"':''} autocomplete="off" value="${h(t==='n'&&x!==''?String(x).replace('.',','):x)}"></label>`}).join('');
+  if(k==='goal'){const fit=()=>{const t=$('f-kind').value;for(const [f,,,,w] of fs)if(w)$('f-'+f).closest('label').hidden=!w.split(' ').includes(t);
+     $('f-target').previousSibling.textContent=t==='din'?'Quanto no ano (R$)':'Total no ano';$('f-step').previousSibling.textContent=t==='din'?'Quanto cada toque soma (R$)':'Quanto cada toque soma'};
+    $('f-kind').onchange=()=>{fit();const t=$('f-kind').value;if(t==='uma')return;if($('f-unit').value==='R$')$('f-unit').value='';$('f-step').value=t==='din'?'50':'1'};fit()}
   if(!$('dlg').open)$('dlg').showModal();
 }
 $('form').onsubmit=e=>{e.preventDefault();const {k,id,pre}=cur,o={...(id?D[id]:{k,at:Date.now(),...F[k][2]()}),...pre};
-  for(const [f,l,t,opt] of F[k][1]){const el=$('f-'+f);let x=t==='bool'?el.checked:el.value.trim();
+  for(const [f,l,t,opt,w] of F[k][1]){const el=$('f-'+f);if(w&&!w.split(' ').includes($('f-kind').value)){delete o[f];continue}let x=t==='bool'?el.checked:el.value.trim();
     if(t==='n'&&x!==''){x=parseN(x);if(!isFinite(x)||x===0||(x<0&&k!=='gp'))return bad(l,el)}
     if(x===''&&!opt)return bad(l,el);o[f]=x}
   if(o.day&&o.day>31)return bad('Dia da cobrança',$('f-day'));
+  if(k==='goal'){if(o.kind==='uma'){o.target=1;o.unit='';o.step=1}if(o.kind==='din')o.unit='R$'}
   o.k=k;if(id&&!D[id])return $('dlg').close();write(id||uid(),o);$('dlg').close()};
 const bad=(l,el)=>{$('dlgE').textContent='Confira o campo: '+l;$('dlgE').hidden=false;el.focus()};
 $('cancel').onclick=()=>$('dlg').close();$('dlg').onclose=()=>cur=null;
@@ -345,7 +353,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('main [data-new],
   else if(d.st)write(d.id,{...D[d.id],st:d.st});
   else if(d.yes){const c=cands.find(x=>x.key===d.yes);add({k:'sub',name:c.name,v:c.v,cycle:'mensal',day:c.day,st:'manter',key:c.key,at:Date.now()})}
   else if(d.no){const id=add({k:'ign',key:d.no});toast('Ignorada',()=>write(id,null))}});
-document.addEventListener('change',e=>{const i=e.target.dataset?.done;if(i)write(i,{...D[i],done:e.target.checked})});
+document.addEventListener('change',e=>{const gd=e.target.dataset?.gdone;if(gd){const old=all('gp').filter(x=>x.g===gd);if(e.target.checked)add({k:'gp',g:gd,v:1,d:iso(),at:Date.now()});else old.forEach(x=>write(x.id,null));return}const i=e.target.dataset?.done;if(i)write(i,{...D[i],done:e.target.checked})});
 
 const draws={metas:drawGoals,prioridades:drawTasks,tempo:drawTime,carreira:drawWins,assinaturas:drawSubs};
 function render(){if(ready)draws[tab]();tick()}

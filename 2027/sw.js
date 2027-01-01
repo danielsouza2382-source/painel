@@ -1,5 +1,5 @@
 // Deixa o Meu 2027 abrir sem internet. Os dados (API do GitHub) nunca passam por aqui.
-const CACHE = 'meu2027-v1';
+const CACHE = 'meu2027-v2';
 const FONTS = 'meu2027-fontes-v1';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png'];
 self.addEventListener('install', e => {
